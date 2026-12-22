@@ -1,8 +1,9 @@
-import { MotionConfig } from "framer-motion";
-import { useEffect } from "react";
+import { AnimatePresence, MotionConfig } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { Preloader } from "./components/Preloader";
 import { StartOverlay } from "./components/StartOverlay";
 import { legalDocs } from "./data/legal";
 import { initSmoothScroll, refreshScroll, scrollToTarget, scrollToTop } from "./lib/smooth";
@@ -62,8 +63,26 @@ function LinkRouter() {
   return null;
 }
 
+const SEEN = "ow:preloaded";
+
 export default function App() {
   useEffect(() => initSmoothScroll(), []);
+  // The opening screen plays once per visit (per browser tab session).
+  const [loading, setLoading] = useState(() => {
+    try {
+      return !sessionStorage.getItem(SEEN);
+    } catch {
+      return false;
+    }
+  });
+  const finish = () => {
+    try {
+      sessionStorage.setItem(SEEN, "1");
+    } catch {
+      /* private mode: just skip remembering */
+    }
+    setLoading(false);
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -87,6 +106,7 @@ export default function App() {
           <StartOverlay />
         </>
       )}
+      <AnimatePresence>{loading && <Preloader key="preloader" onDone={finish} />}</AnimatePresence>
       <div className="grain" aria-hidden />
     </MotionConfig>
   );

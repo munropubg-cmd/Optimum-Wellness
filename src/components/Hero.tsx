@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { media } from "../data/content";
 import { ease } from "../lib/motion";
+import { PRELOADED_EVENT } from "./Preloader";
 import { SplitReveal } from "./Reveal";
 import { openStart } from "../lib/start";
 import { Arrow } from "./ui";
@@ -20,6 +21,19 @@ export function Hero() {
   const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // When the opening screen lifts, start the film from its four-slice opening so the reveal lands on it.
+  useEffect(() => {
+    const restart = () => {
+      const v = video.current;
+      if (!v) return;
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    };
+    window.addEventListener(PRELOADED_EVENT, restart);
+    return () => window.removeEventListener(PRELOADED_EVENT, restart);
+  }, []);
 
   return (
     <section ref={ref} id="top" className="relative isolate overflow-hidden bg-navy text-cloud">
@@ -32,6 +46,7 @@ export function Hero() {
       >
         <motion.div className="absolute inset-0" style={reduce ? undefined : { y: videoY }}>
           <video
+            ref={video}
             className="absolute inset-0 h-full w-full object-cover"
             src={media.heroVideo}
             poster={media.heroPoster}

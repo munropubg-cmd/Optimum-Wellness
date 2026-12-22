@@ -150,13 +150,15 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
       <div
         ref={track}
         onScroll={measure}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] pb-2 pl-[var(--gutter)] pr-[calc(var(--gutter)-1rem)]"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] pb-2 pl-[var(--gutter)] pr-[calc(var(--gutter)-1rem)] min-[1060px]:grid min-[1060px]:grid-cols-3 min-[1060px]:overflow-visible min-[1060px]:px-[var(--gutter)]"
       >
         {products.map((p, i) => (
           <ProductCard key={p.slug} product={p} category={category} index={i} onDetails={() => onDetails(p)} />
         ))}
-        {/* keeps the gutter after the last card */}
-        <span aria-hidden className="w-px shrink-0" />
+        {/* Fewer than three treatments: a guide card in the same style fills the row */}
+        {products.length < 3 && <GuideCard category={category} products={products} index={products.length} />}
+        {/* keeps the gutter after the last card on the phone slider */}
+        <span aria-hidden className="w-px shrink-0 min-[1060px]:hidden" />
       </div>
 
       {state.overflow && (
@@ -170,13 +172,83 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
   );
 }
 
-/** Fixed-width card: tinted steel glass with a cobalt light behind the product, so it carries colour, not just blur. */
+const CARD =
+  "group relative flex w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] border border-cloud/[0.12] p-5 backdrop-blur-xl md:w-[390px] md:p-6 min-[1060px]:w-auto";
+const CARD_BG = "linear-gradient(165deg, rgba(27,79,138,0.6) 0%, rgba(20,58,96,0.78) 48%, rgba(13,42,71,0.92) 100%)";
+const cardIn = (index: number) => ({
+  hidden: { opacity: 0, y: 50 },
+  show: { opacity: 1, y: 0, transition: { duration: 1.2, ease, delay: 0.3 + Math.min(index, 4) * 0.1 } },
+});
+
+/**
+ * Fills the row when a care area has fewer than three treatments. Same glass card, but it helps people choose:
+ * both options side by side, one intake for all of them, and the provider makes the call.
+ */
+function GuideCard({ category, products, index }: { category: Category; products: Product[]; index: number }) {
+  return (
+    <motion.article className={CARD} style={{ background: CARD_BG }} variants={cardIn(index)}>
+      <div className="relative z-20 flex items-center justify-between gap-2">
+        <span className="rounded-full border border-cloud/25 bg-cloud/10 px-3 py-1 text-[12.5px] font-medium text-cloud">Not sure yet?</span>
+        <span className="text-[12.5px] text-cloud/60">One intake</span>
+      </div>
+
+      <div
+        className="relative my-3 flex h-[240px] flex-col justify-center gap-2.5 rounded-[20px] px-2 md:h-[280px] md:px-4"
+        style={{ background: "radial-gradient(60% 55% at 50% 50%, rgba(42,157,143,0.4) 0%, rgba(42,157,143,0.08) 60%, rgba(42,157,143,0) 80%)" }}
+      >
+        {products.map((p) => (
+          <div key={p.slug} className="flex items-center gap-3 rounded-[16px] border border-cloud/15 bg-navy/45 p-2.5 pr-4 backdrop-blur-md">
+            <span className="grid h-14 w-12 shrink-0 place-items-center">
+              <ProductArt product={p} className="h-full w-full" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[15px] leading-tight tracking-[-0.01em]">{p.name.replace(/^Compounded /, "")}</span>
+              <span className="block truncate text-[12.5px] text-cloud/60">{p.kind}</span>
+            </span>
+          </div>
+        ))}
+        <div className="mx-auto mt-1 flex items-center gap-2 rounded-full bg-cloud px-3.5 py-1.5 text-[12.5px] font-medium text-navy">
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-lime text-white">
+            <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="m2.5 6.2 2.3 2.3 4.7-5" />
+            </svg>
+          </span>
+          Your provider decides
+        </div>
+      </div>
+
+      <div className="relative">
+        <h3 className="text-[23px] leading-tight tracking-[-0.03em]">Not sure which fits?</h3>
+        <p className="mt-1 text-[14.5px] text-cloud/70">
+          Answer a few questions once. A licensed provider reviews your history and decides whether either option is appropriate.
+        </p>
+      </div>
+
+      <div className="relative mt-auto grid grid-cols-[minmax(0,1fr)_auto] gap-2 pt-6">
+        <Button href={category.intakeUrl} variant="lime" size="sm" arrow={false} className="w-full justify-center !px-3 !tracking-[0.04em] whitespace-nowrap">
+          Start my intake
+        </Button>
+        <a
+          href="/faq"
+          className="grid h-10 w-full place-items-center whitespace-nowrap rounded-full border border-cloud/30 px-3 font-label text-[12px] font-medium uppercase tracking-[0.04em] transition-colors duration-500 hover:border-cloud hover:bg-cloud hover:text-navy"
+        >
+          Read the FAQ
+        </a>
+      </div>
+      <div className="relative mt-3 min-h-[18px]">
+        <p className="text-[12.5px] text-cloud/55">Completing an intake does not guarantee treatment.</p>
+      </div>
+    </motion.article>
+  );
+}
+
+/** Product card: tinted steel glass with a cobalt light behind the product, so it carries colour, not just blur. */
 function ProductCard({ product, category, index, onDetails }: { product: Product; category: Category; index: number; onDetails: () => void }) {
   return (
     <motion.article
-      className="group relative flex w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] border border-cloud/[0.12] p-5 backdrop-blur-xl md:w-[390px] md:p-6"
-      style={{ background: "linear-gradient(165deg, rgba(27,79,138,0.6) 0%, rgba(20,58,96,0.78) 48%, rgba(13,42,71,0.92) 100%)" }}
-      variants={{ hidden: { opacity: 0, y: 50 }, show: { opacity: 1, y: 0, transition: { duration: 1.2, ease, delay: 0.3 + Math.min(index, 4) * 0.1 } } }}
+      className={CARD}
+      style={{ background: CARD_BG }}
+      variants={cardIn(index)}
     >
       {/* Tag top left, safety info top right (full Not FDA-approved statement on hover or tap) */}
       <div className="relative z-20 flex items-center justify-between gap-2">
@@ -201,8 +273,8 @@ function ProductCard({ product, category, index, onDetails }: { product: Product
         <Price product={product} className="mt-3" />
       </div>
 
-      <div className="relative mt-auto grid grid-cols-[1.35fr_1fr] gap-2 pt-6">
-        <Button href={category.intakeUrl} variant="lime" size="sm" arrow={false} className="w-full justify-center">
+      <div className="relative mt-auto grid grid-cols-[minmax(0,1fr)_auto] gap-2 pt-6">
+        <Button href={category.intakeUrl} variant="lime" size="sm" arrow={false} className="w-full justify-center !px-3 !tracking-[0.04em] whitespace-nowrap">
           Start treatment
         </Button>
         <DetailsButton onClick={onDetails} />
@@ -219,7 +291,7 @@ function DetailsButton({ onClick, className = "w-full" }: { onClick: () => void;
   return (
     <button
       onClick={onClick}
-      className={`h-10 ${className} whitespace-nowrap rounded-full border border-cloud/30 px-4 font-label text-[12px] font-medium uppercase tracking-[0.07em] transition-colors duration-500 hover:border-cloud hover:bg-cloud hover:text-navy`}
+      className={`h-10 ${className} whitespace-nowrap rounded-full border border-cloud/30 px-3 font-label text-[12px] font-medium uppercase tracking-[0.04em] transition-colors duration-500 hover:border-cloud hover:bg-cloud hover:text-navy`}
     >
       Learn more
     </button>

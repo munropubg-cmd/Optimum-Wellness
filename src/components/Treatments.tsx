@@ -54,8 +54,12 @@ export function Treatments({
         {MORE.map((id, i) => {
           const c = byId(id);
           return (
-            <PillCard key={id} href={`/#${c.id}`} title={c.name} index={i} onOpen={() => openCategory(c.id)}>
-              <ProductArt product={c.products[0]} className="h-[150%] w-[150%] shrink-0" />
+            <PillCard key={id} href={`/#${c.id}`} title={c.name} index={i} onOpen={() => openCategory(c.id)} bare>
+              {/* Whole pack, no circle crop, tilted; it straightens a little on hover */}
+              <ProductArt
+                product={c.products[0]}
+                className="absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] -rotate-12 drop-shadow-[0_10px_14px_rgba(13,42,71,0.28)] transition-transform duration-700 ease-expo group-hover:-rotate-3 group-hover:scale-105"
+              />
             </PillCard>
           );
         })}
@@ -113,7 +117,7 @@ function PhotoCard({ category, index }: { category: Category; index: number }) {
   );
 }
 
-function PillCard({ href, title, index, children, onOpen }: { href: string; title: string; index: number; children: ReactNode; onOpen?: () => void }) {
+function PillCard({ href, title, index, children, onOpen, bare = false }: { href: string; title: string; index: number; children: ReactNode; onOpen?: () => void; bare?: boolean }) {
   return (
     <motion.a
       href={href}
@@ -131,7 +135,7 @@ function PillCard({ href, title, index, children, onOpen }: { href: string; titl
       viewport={inViewOnce}
       transition={{ duration: 0.9, ease, delay: 0.2 + index * 0.08 }}
     >
-      <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#E3EDF9]">{children}</span>
+      <span className={`relative grid h-14 w-14 shrink-0 place-items-center ${bare ? "" : "overflow-hidden rounded-full bg-[#E3EDF9]"}`}>{children}</span>
       <span className="flex-1 text-[17px] font-medium tracking-[-0.02em] text-navy">{title}</span>
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-navy/15 text-navy transition-colors duration-500 group-hover:border-navy group-hover:bg-navy group-hover:text-cloud">
         <Arrow className="h-3 w-3" />

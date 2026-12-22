@@ -72,7 +72,11 @@ export function Header() {
           </div>
 
           <Link to="/" className="justify-self-center px-2" aria-label="Optimum Wellness home">
-            <Logo onDark className="h-[26px] max-w-none md:h-[32px]" />
+            {/* All white over the hero; the client's colour shield once the bar turns to glass. Both are stacked and crossfade. */}
+            <span className="relative block">
+              <Logo onDark className={`h-[26px] max-w-none transition-opacity duration-700 md:h-[32px] ${plain ? "opacity-0" : "opacity-100"}`} />
+              <Logo onDark mono className={`absolute inset-0 h-[26px] max-w-none transition-opacity duration-700 md:h-[32px] ${plain ? "opacity-100" : "opacity-0"}`} />
+            </span>
           </Link>
 
           <div className="flex items-center gap-1 justify-self-end">

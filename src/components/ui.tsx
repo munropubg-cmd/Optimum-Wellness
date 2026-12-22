@@ -17,11 +17,14 @@ export function Logo({
   onDark = false,
   layout = "horizontal",
   className = "h-7",
+  mono = false,
 }: {
   onDark?: boolean;
   layout?: "horizontal" | "stacked";
   className?: string;
   animate?: boolean;
+  /** All-white version (shield and wordmark), for use over photos and video. */
+  mono?: boolean;
 }) {
   if (layout === "stacked") {
     return (
@@ -33,7 +36,7 @@ export function Logo({
   }
   return (
     <img
-      src={onDark ? "/brand/logo-horizontal-white.webp" : "/brand/logo-horizontal.webp"}
+      src={mono ? "/brand/logo-horizontal-mono.webp" : onDark ? "/brand/logo-horizontal-white.webp" : "/brand/logo-horizontal.webp"}
       alt="Optimum Wellness"
       className={`w-auto select-none ${className}`}
       draggable={false}
