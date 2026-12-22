@@ -40,7 +40,7 @@ export function Footer() {
       <div className="relative px-site pb-14 pt-20 md:pt-24">
         <div className="grid gap-y-14 md:grid-cols-12 md:gap-x-8">
           <div className="md:col-span-4">
-            <Logo onDark layout="stacked" className="h-28 md:h-32" />
+            <Logo onDark layout="stacked" className="h-32 md:h-40" />
             <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-cloud/70">
               Optimum Wellness is a healthcare technology platform that connects you with licensed providers and a licensed U.S. pharmacy.
             </p>

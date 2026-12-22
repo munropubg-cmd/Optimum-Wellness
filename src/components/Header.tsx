@@ -72,7 +72,7 @@ export function Header() {
           </div>
 
           <Link to="/" className="justify-self-center px-2" aria-label="Optimum Wellness home">
-            <Logo onDark className="h-[21px] max-w-none md:h-[24px]" />
+            <Logo onDark className="h-[26px] max-w-none md:h-[32px]" />
           </Link>
 
           <div className="flex items-center gap-1 justify-self-end">

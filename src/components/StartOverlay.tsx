@@ -57,7 +57,7 @@ export function StartOverlay() {
                 All goals
               </button>
             ) : (
-              <Logo onDark className="h-[28px] md:h-[32px]" />
+              <Logo onDark className="h-[30px] md:h-[36px]" />
             )}
             <button
               onClick={close}
