@@ -4,7 +4,7 @@ Cuts the hero film from the clips in the user's Downloads folder.
   0.0 - 2.5s : four scenes side by side (each a 480px-wide slice centred on its subject)
   2.5 - 3.3s : the third slice (beach, walking with the mat) widens until it fills the frame, while the
                other slices keep playing underneath; the beach footage never cuts, it just keeps rolling
-  then       : the beach clip continues full width, then five more full-width moments, ~2s each, hard cuts.
+  then       : the beach clip continues full width, then couple, lake, towel, tennis and shower, ~2s each, hard cuts.
                The loop returns to the split.
 
 Output: public/videos/hero.mp4 (1920x1080, 25fps, no audio, H.264, faststart) and public/images/stock/hero-poster.webp
@@ -39,7 +39,8 @@ EXPANDING = 2  # index of the slice that opens up (the beach)
 COLUMNS = [("tennis", 0.0, 0.47), ("lake", 1.0, 0.56), ("beach", 0.0, 0.42), ("couple", 2.0, 0.57)]
 # Full-width moments after the expand. The first one carries on the beach clip from where the expand ends.
 BEACH_ON = COLUMNS[EXPANDING][1] + SPLIT + EXPAND
-SHOTS = [("beach", BEACH_ON, 1.9), ("tennis", 2.6, 2.0), ("shower", 0.2, 2.0), ("towel", 10.8, 2.0), ("couple", 6.0, 2.2), ("lake", 2.8, 2.1)]
+# Order: beach (carries on from the expand), couple, hormone therapy (lake), towel, tennis, shower last.
+SHOTS = [("beach", BEACH_ON, 1.9), ("couple", 6.0, 2.2), ("lake", 2.8, 2.1), ("towel", 10.8, 2.0), ("tennis", 2.6, 2.0), ("shower", 0.2, 2.0)]
 
 NORM = f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
 ENC = ["-an", "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS)]
