@@ -1,3 +1,60 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/jan27",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Jan27",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/friends",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/book",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/hipaa",
+      "destination": "/hipaa-notice",
+      "permanent": true
+    },
+    {
+      "source": "/cancellation",
+      "destination": "/cancellation-refund-policy",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

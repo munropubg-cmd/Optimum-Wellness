@@ -202,7 +202,7 @@ function GuideCard({ category, products, index }: { category: Category; products
               <ProductArt product={p} className="h-full w-full" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[15px] leading-tight tracking-[-0.01em]">{p.name.replace(/^Compounded /, "")}</span>
+              <span className="block truncate text-[15px] leading-tight tracking-[-0.01em]">{p.name}</span>
               <span className="block truncate text-[12.5px] text-cloud/60">{p.kind}</span>
             </span>
           </div>

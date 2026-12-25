@@ -37,7 +37,7 @@ export function ProductPage() {
         id="what-to-expect"
         eyebrow={product.name}
         heading={"What to expect,\nstep by *step.*"}
-        intro={`From your intake to your door, here's how care works for ${product.name.replace(/^Compounded /, "")}. Every decision about treatment is your provider's.`}
+        intro={`From your intake to your door, here's how care works for ${product.name}. Every decision about treatment is your provider's.`}
         tabs={expectTabs(product, category)}
       />
       {needsFdaNote(product) && <Compounded />}
@@ -58,7 +58,7 @@ export function ProductPage() {
 
 /** Product-specific copy for the tab showcase. Descriptive only: no outcomes, no timelines. */
 function expectTabs(product: Product, category: Category): ShowcaseTab[] {
-  const name = product.name.replace(/^Compounded /, "");
+  const name = product.name; // full name, always with "Compounded" where it applies (brief 7.2)
   return [
     {
       label: "Your options",

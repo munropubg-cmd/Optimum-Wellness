@@ -77,6 +77,7 @@ const nav = `<nav aria-label="Main"><a href="/">Optimum Wellness</a> · <a href=
 const disclaimer = `<footer>
 <p>Optimum Wellness is a healthcare technology platform and is not a medical provider or pharmacy. Telehealth services may be available in all 50 states where clinically appropriate and permitted by applicable law. Clinical care is provided by licensed providers affiliated with ${esc(partners.provider.name)}, an independent physician group. Prescriptions, if approved, are fulfilled by ${esc(partners.pharmacy.name)}, a licensed U.S. pharmacy.</p>
 <p>Completing an intake does not guarantee treatment; prescriptions are issued only when a licensed provider determines they are clinically appropriate. Compounded medications are not FDA-approved, and the FDA does not evaluate them for safety, effectiveness or quality. Individual results vary.</p>
+<p>Some images on this website are created or enhanced using AI and are shown for illustration only. They do not depict actual patients, results, providers, or staff.</p>
 <p>Optimum Wellness is not for emergencies. If you are experiencing a medical emergency, call 911.</p>
 <p>${legalDocs.map((d) => `<a href="/${d.slug}">${esc(d.navLabel)}</a>`).join(" · ")}</p>
 </footer>`;

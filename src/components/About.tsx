@@ -68,7 +68,7 @@ export function AreaAvatars({ caption = true }: { caption?: boolean }) {
           </svg>
         </span>
       </div>
-      {caption && <p className="text-[15px] text-slate">Six areas of care, one honest place to start</p>}
+      {caption && <p className="text-[15px] text-slate">Every area of care, one honest place to start</p>}
     </div>
   );
 }
@@ -107,7 +107,7 @@ export function About() {
               </svg>
             </span>
           </div>
-          <p className="text-[15px] text-slate">Six areas of care, one honest place to start</p>
+          <p className="text-[15px] text-slate">Every area of care, one honest place to start</p>
         </FadeUp>
       </div>
 

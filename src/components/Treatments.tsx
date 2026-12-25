@@ -21,7 +21,7 @@ export function Treatments({
   id = "treatments",
   eyebrow = "Areas of care",
   heading = "Start where you\nfeel it *most.*",
-  intro = "Six areas of care, each with its own private intake, read by a licensed provider before anything is prescribed.",
+  intro = "Every area of care has its own private intake, read by a licensed provider before anything is prescribed.",
   className = "bg-cloud pb-24 md:pb-36",
 }: TreatmentsProps = {}) {
   return (

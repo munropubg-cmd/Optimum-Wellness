@@ -1,6 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { StartOverlay } from "./components/StartOverlay";
@@ -13,6 +13,22 @@ import { LegalPage } from "./pages/LegalPage";
 import { NotFound } from "./pages/NotFound";
 import { ProductPage } from "./pages/ProductPage";
 import { SeoManager } from "./seo/SeoManager";
+
+/**
+ * Addresses from the previous website that printed ads, referral cards and Karpa still link to.
+ * vercel.json redirects them on the server; this covers any other host. Offer pages go home until their terms are approved.
+ */
+const OLD_ADDRESSES: Record<string, string> = {
+  "/jan27": "/",
+  "/friends": "/",
+  "/services": "/",
+  "/about": "/",
+  "/book": "/",
+  "/privacy": "/privacy-policy",
+  "/terms": "/terms-of-service",
+  "/hipaa": "/hipaa-notice",
+  "/cancellation": "/cancellation-refund-policy"
+};
 
 /** New page → start at the top, or at the section named in the hash (e.g. /#hair-loss from an inner page). */
 function ScrollManager() {
@@ -80,6 +96,9 @@ export default function App() {
             <Route path="/treatments/:slug" element={<ProductPage />} />
             {legalDocs.map((doc) => (
               <Route key={doc.slug} path={`/${doc.slug}`} element={<LegalPage doc={doc} />} />
+            ))}
+            {Object.entries(OLD_ADDRESSES).map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
             ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
