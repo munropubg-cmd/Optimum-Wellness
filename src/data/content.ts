@@ -155,10 +155,11 @@ export const categories: Category[] = [
     summary:
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
     blurb: "Sermorelin, NAD+ and glutathione",
-    still: "/images/gen/sec-peptides.webp",
+    video: "/videos/sections/peptides.mp4", // bloodstream part of the ice bath film, loops seamlessly
+    still: "/images/stock/sec-peptides-poster.webp",
     card: "/images/gen/care-peptides-glass.webp",
     cardFocus: "50% 50%",
-    focus: "75% 35%",
+    focus: "50% 50%",
     products: [
       {
         slug: "compounded-sermorelin",
@@ -201,10 +202,11 @@ export const categories: Category[] = [
     summary:
       "Hormone replacement therapy (HRT) that begins with a provider evaluation and lab testing where appropriate. You can order labs online before or during your intake.",
     blurb: "Estradiol, progesterone and BIEST",
-    still: "/images/gen/sec-hrt.webp",
+    video: "/videos/sections/hormone.mp4", // sunset lake film
+    still: "/images/stock/sec-hormone-poster.webp",
     card: "/images/gen/care-hormone-b.webp",
     cardFocus: "50% 50%",
-    focus: "68% 45%",
+    focus: "50% 45%",
     secondary: { label: "Order labs", href: links.labOrder },
     note: "HRT requires a provider evaluation and lab testing where appropriate.",
     products: [
@@ -298,11 +300,11 @@ export const categories: Category[] = [
     summary:
       "Topical prescription formulas offered through provider-directed skincare programs. Share your skin history and goals, and a licensed provider decides what's appropriate.",
     blurb: "Tretinoin and compounded creams",
-    video: "/videos/skincare.mp4", // Pexels stock clip 8056187 (free licence)
-    still: "/images/stock/skincare-poster.webp",
+    video: "/videos/sections/skincare.mp4", // wind through her hair
+    still: "/images/stock/sec-skincare-poster.webp",
     card: "/images/gen/care-skin-ref.webp",
     cardFocus: "50% 50%",
-    focus: "50% 30%",
+    focus: "47% 50%",
     products: [
       {
         slug: "tretinoin",
