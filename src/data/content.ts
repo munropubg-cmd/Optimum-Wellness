@@ -156,8 +156,8 @@ export const categories: Category[] = [
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
     blurb: "Sermorelin, NAD+ and glutathione",
     still: "/images/gen/sec-peptides.webp",
-    card: "/images/gen/care-peptides-ref.webp",
-    cardFocus: "50% 50%",
+    card: "/images/gen/care-peptides-man.webp",
+    cardFocus: "42% 40%",
     focus: "75% 35%",
     products: [
       {
@@ -252,7 +252,7 @@ export const categories: Category[] = [
       "Oral and topical prescription options for hair loss, offered through provider-directed programs. A licensed provider reviews your intake before anything is prescribed.",
     blurb: "Finasteride, minoxidil or both",
     still: "/images/gen/sec-hair.webp",
-    card: "/images/gen/care-hair-b.webp",
+    card: "/images/gen/care-hair-man.webp",
     cardFocus: "50% 50%",
     focus: "80% 30%",
     products: [
