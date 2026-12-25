@@ -34,8 +34,8 @@ export const partners = {
 };
 
 export const media = {
-  heroVideo: "/videos/hero.mp4?v=5", // cut by scripts/edit-hero-video.py: four-slice opening, beach slice expands, then full-width moments
-  heroPoster: "/images/stock/hero-poster.webp",
+  heroVideo: "/videos/hero.mp4?v=6", // cut by scripts/edit-hero-video.py: ice bath into the eye and bloodstream, skincare, street, lake
+  heroPoster: "/images/stock/hero-poster.webp?v=6",
   howItWorks: "/images/how-it-works-bg.jpg",
   footer: "/images/banners/5.jpg",
   founder: "/images/founder-placeholder.webp",

@@ -310,7 +310,7 @@ export function headTags(page: PageSeo): string {
     `<meta name="twitter:description" content="${esc(page.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     graph ? `<script type="application/ld+json" id="seo-jsonld">${graph}</script>` : "",
-    page.path === "/" ? `<link rel="preload" as="image" href="/images/stills/hero-poster.jpg" />` : "",
+    page.path === "/" ? `<link rel="preload" as="image" href="/images/stock/hero-poster.webp?v=6" />` : "",
   ]
     .filter(Boolean)
     .join("\n    ");
