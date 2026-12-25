@@ -6,8 +6,8 @@ import { openStart } from "../lib/start";
 import { FadeUp, SplitReveal } from "./Reveal";
 import { Arrow, Eyebrow } from "./ui";
 
-/** Six photo cards, three to a row. Sexual Health sits between Hair and Skincare so the two close-up faces aren't stacked. */
-const CARDS = ["weight-management", "peptides", "hormone-therapy", "hair-loss", "sexual-health", "skincare"];
+/** Six photo cards, three to a row, Skincare in the centre of the second. */
+const CARDS = ["weight-management", "peptides", "hormone-therapy", "hair-loss", "skincare", "sexual-health"];
 
 const byId = (id: string) => categories.find((c) => c.id === id)!;
 
