@@ -473,10 +473,24 @@ JOBS = {
         'Dynamic hair-care campaign photograph, frozen at 1/2000 second, from a slightly high three-quarter angle: the camera is above and in front of his right shoulder, tilted a little diagonally, looking down at him, strong depth. A handsome, fit white American man around 43 stands in a sunlit shower, turning and throwing his head to the side with energy. He has a full head of THICK, healthy, medium-length dark-brown hair, dripping wet, a strong natural hairline, a few subtle natural waves. One hand rakes through the hair on top of his head, the other arm is raised beside it, elbow toward the camera. The movement flings his wet hair sideways and throws a big curved arc of sparkling water across the picture. Eyes closed, relaxed happy smile, short neat stubble, light laugh lines, face clearly visible in three-quarter view and brightly lit. Bare shoulders and upper back, natural athletic build, not a bodybuilder. Framed from just above the water arc to his upper back, close, his hair and face are the main subject, placed slightly left of center. Setting: a very luxurious, bright daytime bathroom: large slabs of white and warm-gray veined marble, a tall window with sheer curtain and green garden light, a brushed-brass rain shower at the upper left, all softly out of focus. Real sunlight streams in from the window on the right as warm visible beams through light steam, makes the water drops sparkle, gives glossy highlights on his wet hair and a glowing rim on his arms and shoulders; soft reflected light keeps his face bright. Fresh, clean, premium, full of movement. Natural daylight color, real skin with pores and water beads, crisp contrast, fine film grain, a few bright blurred drops near the lens, real photograph. No gray hair, no bald spots. Nothing explicit, framed above the waist. No text, no logos.',
         "1024x1280",
     ),
+    "care-peptides-manref": (
+        'Make a man version of this exact photo. Change ONLY the person: the woman becomes a handsome white American man around 40. Keep everything else identical: the same head tilt and head position in the frame, the same face direction and size, the same gaze into the lens, the same raised hand at the upper right, the same camera angle and crop, the same shattered transparent glass-like ice with exactly the same large thin shards, dark teal edges, hairline cracks and sparkling crushed clusters in the same places, the same soft blurred pieces at the bottom, the same icy white-blue daylight, colors, depth of field and film grain. The man: masculine jaw and brow, short light stubble, short wet dark-brown hair with a few wet strands on the forehead, blue-gray eyes, closed natural lips without makeup, natural freckles across the nose and cheeks, soft redness on nose and cheeks, small skin marks, visible pores, fresh wet shine. Photorealistic, sharp eyes. No text, no letters, no logos.',
+        "1024x1280",
+    ),
+    "care-hair-manref": (
+        'Make a man version of this exact photo. Change ONLY the person: the woman becomes a handsome white American man around 42. Keep everything else identical: the same pose seen from behind over his bare back and shoulder, the same head turn with the face in three-quarter profile toward the right, eyes closed, the same gentle smile, the same raised arm with the hand in his hair at the crown on the left and the other raised hand on the right, the same camera angle, crop and position in the frame, the same brass rain shower with running water clearly visible at the upper left, the same marble bathroom, window, curtain, sunbeams, steam, the same arc of water over his head, the same drops near the lens, the same light and colors. The man: thick, healthy, wet dark-brown hair of medium length for a man, reaching about the back of his neck, swinging to the right with the movement and throwing water; masculine face, short stubble, light laugh lines, natural athletic broad back and shoulders, real skin with water beads. Photorealistic. No text, no logos.',
+        "1024x1280",
+    ),
+    "care-hair-manref2": (
+        "Keep this photo exactly the same: same man, same face, same pose, same hands, same brass shower with water, same marble bathroom, window, sunlight, water arc and drops, same crop. Change ONLY the length of his hair: a realistic thick men's medium-length haircut, wet, about 12 centimeters long on top. The swinging hair is short: the wet locks fly out to the right only as far as his forehead and nose, and end well before his raised right hand, in natural chunky separated wet tips with small water drops flying off the ends. Remove all the long thin strands that reach to the hand, past the hand and to the right edge; behind them show the clean marble, window and falling water drops. His forehead and closed eye are a little more visible. Full, dense, healthy hair. Photorealistic. No text.",
+        "1024x1280",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
-REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.png"}
+REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.png",
+        "care-peptides-manref": "ref-peptides.png", "care-hair-manref": "care-hair-day2.jpg",
+        "care-hair-manref2": "care-hair-manref.jpg"}
 
 
 def generate(name: str) -> None:
@@ -486,7 +500,8 @@ def generate(name: str) -> None:
     ref = {}
     if name in REFS:
         raw = (pathlib.Path(__file__).resolve().parents[2] / "image-masters" / REFS[name]).read_bytes()
-        ref = {"image": "data:image/png;base64," + base64.b64encode(raw).decode()}
+        kind = "png" if REFS[name].endswith("png") else "jpeg"
+        ref = {"image": f"data:image/{kind};base64," + base64.b64encode(raw).decode()}
     body = json.dumps({
         **ref,
         "model": MODEL,
