@@ -118,8 +118,8 @@ export const categories: Category[] = [
     summary:
       "A weight management program that begins with your health history, not a one-size plan. A licensed provider decides whether a GLP-1 medication is clinically appropriate for you.",
     blurb: "Compounded Semaglutide and Tirzepatide",
-    still: "/images/gen/sec-weight.webp",
-    card: "/images/gen/care-weight-a.webp",
+    still: "/images/gen/sec-weight-8k.webp",
+    card: "/images/gen/care-weight-8k.webp",
     cardFocus: "50% 50%",
     focus: "62% 30%",
     products: [
@@ -157,7 +157,7 @@ export const categories: Category[] = [
     blurb: "Sermorelin, NAD+ and glutathione",
     video: "/videos/sections/peptides.mp4", // bloodstream part of the ice bath film, loops seamlessly
     still: "/images/stock/sec-peptides-poster.webp",
-    card: "/images/gen/care-peptides-glass.webp",
+    card: "/images/gen/care-peptides-8k.webp",
     cardFocus: "50% 50%",
     focus: "50% 50%",
     products: [
@@ -204,7 +204,7 @@ export const categories: Category[] = [
     blurb: "Estradiol, progesterone and BIEST",
     video: "/videos/sections/hormone.mp4", // sunset lake film
     still: "/images/stock/sec-hormone-poster.webp",
-    card: "/images/gen/care-hormone-b.webp",
+    card: "/images/gen/care-hormone-8k.webp",
     cardFocus: "50% 50%",
     focus: "50% 45%",
     secondary: { label: "Order labs", href: links.labOrder },
@@ -253,8 +253,8 @@ export const categories: Category[] = [
     summary:
       "Oral and topical prescription options for hair loss, offered through provider-directed programs. A licensed provider reviews your intake before anything is prescribed.",
     blurb: "Finasteride, minoxidil or both",
-    still: "/images/gen/sec-hair.webp",
-    card: "/images/gen/care-hair-shower.webp",
+    still: "/images/gen/sec-hair-8k.webp",
+    card: "/images/gen/care-hair-8k.webp",
     cardFocus: "50% 50%",
     focus: "80% 30%",
     products: [
@@ -302,7 +302,7 @@ export const categories: Category[] = [
     blurb: "Tretinoin and compounded creams",
     video: "/videos/sections/skincare.mp4", // wind through her hair
     still: "/images/stock/sec-skincare-poster.webp",
-    card: "/images/gen/care-skin-ref.webp",
+    card: "/images/gen/care-skin-8k.webp",
     cardFocus: "50% 50%",
     focus: "47% 50%",
     products: [
@@ -350,8 +350,8 @@ export const categories: Category[] = [
     summary:
       "Sexual health care for men and women, reviewed privately by a licensed provider. If treatment is prescribed, it ships in plain, discreet packaging.",
     blurb: "Sildenafil, tadalafil and PT-141",
-    still: "/images/gen/sec-sexual.webp",
-    card: "/images/gen/care-sexual-3.webp",
+    still: "/images/gen/sec-sexual-8k.webp",
+    card: "/images/gen/care-sexual-8k.webp",
     cardFocus: "50% 30%",
     focus: "70% 45%",
     products: [
