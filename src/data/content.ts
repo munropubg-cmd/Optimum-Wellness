@@ -156,7 +156,7 @@ export const categories: Category[] = [
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
     blurb: "Sermorelin, NAD+ and glutathione",
     still: "/images/gen/sec-peptides.webp",
-    card: "/images/gen/care-peptides-a.webp",
+    card: "/images/gen/care-peptides-ref.webp",
     cardFocus: "50% 50%",
     focus: "75% 35%",
     products: [
@@ -202,7 +202,7 @@ export const categories: Category[] = [
       "Hormone replacement therapy (HRT) that begins with a provider evaluation and lab testing where appropriate. You can order labs online before or during your intake.",
     blurb: "Estradiol, progesterone and BIEST",
     still: "/images/gen/sec-hrt.webp",
-    card: "/images/gen/care-hormone-a.webp",
+    card: "/images/gen/care-hormone-b.webp",
     cardFocus: "50% 50%",
     focus: "68% 45%",
     secondary: { label: "Order labs", href: links.labOrder },
@@ -252,7 +252,7 @@ export const categories: Category[] = [
       "Oral and topical prescription options for hair loss, offered through provider-directed programs. A licensed provider reviews your intake before anything is prescribed.",
     blurb: "Finasteride, minoxidil or both",
     still: "/images/gen/sec-hair.webp",
-    card: "/images/gen/care-hair-a.webp",
+    card: "/images/gen/care-hair-b.webp",
     cardFocus: "50% 50%",
     focus: "80% 30%",
     products: [
@@ -300,7 +300,7 @@ export const categories: Category[] = [
     blurb: "Tretinoin and compounded creams",
     video: "/videos/skincare.mp4", // Pexels stock clip 8056187 (free licence)
     still: "/images/stock/skincare-poster.webp",
-    card: "/images/gen/care-skin-a.webp",
+    card: "/images/gen/care-skin-ref.webp",
     cardFocus: "50% 50%",
     focus: "50% 30%",
     products: [

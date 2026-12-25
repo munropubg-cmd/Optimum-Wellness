@@ -5,7 +5,7 @@ Usage:  python -I scripts/generate-images.py <job-name> [<job-name> ...]
 Reads BYTEPLUS_API_KEY / BYTEPLUS_MODEL from site/.env.local (never printed).
 Saves to public/images/gen/<job-name>.jpg; record each image and the running total in ../image-credits.md.
 """
-import json, os, sys, urllib.request, datetime, pathlib
+import base64, json, os, sys, urllib.request, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ENV = dict(l.split("=", 1) for l in (ROOT / ".env.local").read_text().splitlines() if "=" in l)
@@ -445,13 +445,38 @@ JOBS = {
         'Fashion editorial EXTREME close-up, her face alone fills two thirds of the picture, of a beautiful white American woman, 46 years old, natural elegant face with soft fine lines at the eyes, light freckles on the nose and cheeks, thick dark natural eyebrows, blue-green eyes, closed full muted-rose lips, glossy luminous dewy skin with real pores, dark-brown wet hair, no gray, pulled back loosely with thin dark strands falling over her forehead. Her head hangs over to one side in a very strong diagonal of 45 degrees: crown of the head toward the upper right corner, chin tucked and pointing to the lower left, forehead slightly closer to the camera than the chin, camera a little above her. In the picture her left-side eye is high near the center, the other eye is lower and further right, the mouth is low and left. Relaxed half-lidded eyes look straight into the lens. Her bare forearm and hand rest above her head at the upper right, out of focus; her bare neck and shoulder run softly to the bottom. In front of her is one big, very thin, perfectly transparent pane, clear as window glass and made of clean ice, that has just broken: the hole in the pane opens around her face. Only a few LARGE broken pieces are still hanging in place, not small scattered triangles. One long pointed shard comes in from the upper left, its thin dark blue-green edge ending at her temple beside the eye. A second huge piece covers the upper right, its edge a long thin dark teal diagonal line running from the top center down to the right border. At the lower left a tall narrow piece with a long, slightly wavy vertical crack meets a flat horizontal broken edge. Fine curved hairline cracks loop through the pieces. Because the panes are transparent you mostly see their thin dark teal edges, faint reflections and soft bending of her skin behind them. Around the broken edges, beside her cheek on the left and under her jaw on the right, hang LOTS of big crumpled, crinkled clusters of crushed clear ice like crystal foil and broken crystal, glittering with hundreds of white sparkles; they fill the whole left edge from her ear to her chin and the whole lower right corner. Many tiny splinters fly in the air. Large pieces of this glittering ice very close to the lens melt into bright white, glowing blur along the bottom and the right side. Very bright, fresh, airy daylight falling directly on her face so her glossy skin glows clean and light, background blown out to soft white and the palest blue, delicate pastel cool colors, muted film tones, gentle contrast with a deeper soft shadow on the right side of her nose and cheek. Shallow depth of field: eyes and nearest edge sharp, everything near the borders melting into blur. 35mm analog film photograph, fine grain, artistic fashion editorial, quiet and expensive. Nothing cuts or touches her, no blood. No ice cubes, no floating confetti triangles, no window frame. No text, no logos.',
         "1024x1280",
     ),
+    "care-peptides-ref1": (
+        'Use the reference photo for the exact composition, camera angle, head tilt and head position, gaze, hand position, lighting, pale icy color grade, film grain and depth of field. Keep the shattered transparent glass-like ice exactly as in the reference: the same large thin clear shards with thin dark teal edges, the long diagonal edge at the upper right, the pointed shard at the upper left, the curved hairline cracks, the crinkled sparkling crushed clusters at the left cheek and under the jaw, and the soft blurred pieces at the bottom. Keep the same kind of skin: natural freckles across nose and cheeks, soft pink redness on the nose and cheeks, visible pores, small marks, fresh dewy shine. Replace the person with a clearly DIFFERENT woman: a white American woman around 42 with her own distinct facial features, soft fine lines around the eyes, a straight slim nose, blue-gray eyes, natural brows, muted rose lips, wet dark-brown hair. Photorealistic, sharp eyes, high detail. No text, no letters, no logos, no watermark.',
+        "1024x1280",
+    ),
+    "care-skin-ref1": (
+        'Use the reference photo for the exact composition, tight crop, low camera angle, head direction and tilt, gaze to the upper left, parted lips, amount and direction of the windblown hair, golden sun from the left, crisp hair shadows on the skin, deep brown shadow side, film grain and depth of field. Keep the same large blurred golden strands sweeping in from the right, the many thin loose strands across the forehead, eyes, nose, cheek and mouth, and the small patch of teal-blue sky at the upper left. The forehead and hair must be clean natural photo detail with no smudges. Same kind of skin: sun-kissed, sparkling wet highlights on nose, cheek, lips and chin, freckles, visible pores. Replace the person with a clearly DIFFERENT woman: a white American woman around 32 with her own distinct facial features, light green-gray eyes, natural brows, chestnut-brown hair. Photorealistic, very high skin detail. No text, no letters, no logos, no watermark.',
+        "1024x1280",
+    ),
+    "care-hair-day1": (
+        'Dynamic hair-care photograph from a LOW three-quarter angle: the camera is low, behind her left shoulder, tilted up diagonally. A white American woman around 35 stands under a round brass rain shower with her head thrown back in a joyful, relaxed way, throat and jawline up toward the light, eyes closed, soft smile, her face seen in three-quarter profile. Both hands run through her very long, thick, glossy wet dark-brown hair and lift it, so the hair arcs down her back in a heavy shining curve with a spray of water flying off the ends. She fills the frame from the top of the shower water to the middle of her back, placed slightly right of center, body line on a diagonal, strong depth, some bright blurred drops close to the lens. Setting: a very luxurious, bright daytime bathroom: large slabs of white and warm-gray veined marble, a tall floor-to-ceiling window with sheer light, brushed-brass fixtures, a hint of green plant outside, everything airy, elegant and softly out of focus. Real sunlight streams in from the window as visible warm beams through light steam, makes the water drops sparkle like diamonds, gives glossy highlights on her wet hair and a glowing rim on her arms and shoulders. Fresh, clean, premium spa mood, natural daylight color, skin true to life with pores and water beads, crisp contrast, editorial hair-care campaign, 1/2000 second shutter, fine film grain, real photograph. Tasteful, bare shoulders and upper back only, no underwear or straps visible, nothing explicit. No text, no logos.',
+        "1024x1280",
+    ),
+    "care-hair-day2": (
+        'Dynamic hair-care photograph from a HIGH three-quarter angle: the camera is above and slightly in front of her right shoulder, tilted diagonally, looking down at her. A white American woman around 35 in a brass rain shower turns her head and swings her very long, thick, glossy wet dark-brown hair to the side: a wide shining fan of hair sweeps across the picture and throws a curved arc of sparkling water. One hand is buried in the hair at her crown, the other follows the lengths. Her eyes are closed, her face relaxed and happy, seen in three-quarter view over her bare shoulder. Close framing from just above her head to her upper back, hair as the main subject, strong movement and depth, blurred bright drops near the lens. Setting: a very luxurious, bright daytime bathroom: large slabs of white and warm-gray veined marble, a tall floor-to-ceiling window with sheer light, brushed-brass fixtures, a hint of green plant outside, everything airy, elegant and softly out of focus. Real sunlight streams in from the window as visible warm beams through light steam, makes the water drops sparkle like diamonds, gives glossy highlights on her wet hair and a glowing rim on her arms and shoulders. Fresh, clean, premium spa mood, natural daylight color, skin true to life with pores and water beads, crisp contrast, editorial hair-care campaign, 1/2000 second shutter, fine film grain, real photograph. Tasteful, bare shoulders and upper back only, no underwear or straps visible, nothing explicit. No text, no logos.',
+        "1024x1280",
+    ),
 }
+
+# Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
+REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.png"}
+
 
 def generate(name: str) -> None:
     scene, size_param = JOBS[name]
     # The bold "care-" set carries its own high-contrast look; the soft TONE would flatten it.
     prompt = scene if name.startswith("care-") else f"{scene} {TONE}"
+    ref = {}
+    if name in REFS:
+        raw = (pathlib.Path(__file__).resolve().parents[2] / "image-masters" / REFS[name]).read_bytes()
+        ref = {"image": "data:image/png;base64," + base64.b64encode(raw).decode()}
     body = json.dumps({
+        **ref,
         "model": MODEL,
         "prompt": prompt,
         "size": size_param,
@@ -474,6 +499,8 @@ def generate(name: str) -> None:
     used = (res.get("usage") or {}).get("generated_images", 1)
     size = res["data"][0].get("size", "?")
     print(f"{name}: saved {dest.name} ({size}), credits {used}")
+    if name in REFS:
+        print("usage", res.get("usage"))
     # The running log is ../image-credits.md; update its table and total after each batch.
     print(f"LOG {datetime.date.today()} | {name} | {size} | {used}")
 
