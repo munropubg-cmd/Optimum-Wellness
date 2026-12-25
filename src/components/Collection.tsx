@@ -40,7 +40,7 @@ type SectionProps = { category: Category; products: Product[]; onDetails: (p: Pr
 /** Treatment sections open with the eyebrow and heading only: no summary, no button. */
 function SectionHeading({ category, center = false, nowrap = !center }: { category: Category; center?: boolean; nowrap?: boolean }) {
   return (
-    <div className={`${center ? "mx-auto max-w-5xl text-center" : ""} [text-shadow:0_2px_28px_rgba(13,42,71,0.55)]`}>
+    <div className={`${center ? "mx-auto max-w-5xl text-center" : ""} [text-shadow:0_2px_28px_rgba(0,0,0,0.45)]`}>
       <FadeUp>
         <Eyebrow onDark>{category.name}</Eyebrow>
       </FadeUp>
@@ -63,7 +63,8 @@ function SectionV1({ category, products, onDetails }: SectionProps) {
     <motion.section
       id={category.id}
       aria-labelledby={`${category.id}-title`}
-      className="relative isolate overflow-hidden bg-navy pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
+      data-tone="dark"
+      className="relative isolate overflow-hidden bg-night pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}
@@ -127,8 +128,8 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
   return (
     <div className={className}>
       <div className="mb-5 flex items-center justify-between px-site">
-        <p className="text-[14px] text-cloud/85 [text-shadow:0_1px_14px_rgba(13,42,71,0.7)]">
-          {products.length} treatments <span className="text-cloud/40">·</span> prescribed only when clinically appropriate
+        <p className="text-[14.5px] font-medium text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.75)]">
+          {products.length} treatments <span className="text-white/60">·</span> prescribed only when clinically appropriate
         </p>
         {state.overflow && (
           <div className="flex gap-2">
@@ -173,8 +174,7 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
 }
 
 const CARD =
-  "group relative flex w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] border border-cloud/[0.12] p-5 backdrop-blur-xl md:w-[390px] md:p-6 min-[1060px]:w-auto";
-const CARD_BG = "linear-gradient(165deg, rgba(27,79,138,0.6) 0%, rgba(20,58,96,0.78) 48%, rgba(13,42,71,0.92) 100%)";
+  "group relative flex w-[320px] shrink-0 snap-start flex-col glass-card overflow-hidden rounded-[26px] p-5 md:w-[390px] md:p-6 min-[1060px]:w-auto";
 const cardIn = (index: number) => ({
   hidden: { opacity: 0, y: 50 },
   show: { opacity: 1, y: 0, transition: { duration: 1.2, ease, delay: 0.3 + Math.min(index, 4) * 0.1 } },
@@ -186,7 +186,7 @@ const cardIn = (index: number) => ({
  */
 function GuideCard({ category, products, index }: { category: Category; products: Product[]; index: number }) {
   return (
-    <motion.article className={CARD} style={{ background: CARD_BG }} variants={cardIn(index)}>
+    <motion.article className={CARD} variants={cardIn(index)}>
       <div className="relative z-20 flex items-center justify-between gap-2">
         <span className="rounded-full border border-cloud/25 bg-cloud/10 px-3 py-1 text-[12.5px] font-medium text-cloud">Not sure yet?</span>
         <span className="text-[12.5px] text-cloud/60">One intake</span>
@@ -194,10 +194,10 @@ function GuideCard({ category, products, index }: { category: Category; products
 
       <div
         className="relative my-3 flex h-[240px] flex-col justify-center gap-2.5 rounded-[20px] px-2 md:h-[280px] md:px-4"
-        style={{ background: "radial-gradient(60% 55% at 50% 50%, rgba(42,157,143,0.4) 0%, rgba(42,157,143,0.08) 60%, rgba(42,157,143,0) 80%)" }}
+        style={{ background: "none" }}
       >
         {products.map((p) => (
-          <div key={p.slug} className="flex items-center gap-3 rounded-[16px] border border-cloud/15 bg-navy/45 p-2.5 pr-4 backdrop-blur-md">
+          <div key={p.slug} className="flex items-center gap-3 rounded-[16px] border border-cloud/15 bg-white/10 p-2.5 pr-4 backdrop-blur-md">
             <span className="grid h-14 w-12 shrink-0 place-items-center">
               <ProductArt product={p} className="h-full w-full" />
             </span>
@@ -242,12 +242,11 @@ function GuideCard({ category, products, index }: { category: Category; products
   );
 }
 
-/** Product card: tinted steel glass with a cobalt light behind the product, so it carries colour, not just blur. */
+/** Product card: clear smoked glass with a soft white light behind the product, so the section's photo shows through. */
 function ProductCard({ product, category, index, onDetails }: { product: Product; category: Category; index: number; onDetails: () => void }) {
   return (
     <motion.article
       className={CARD}
-      style={{ background: CARD_BG }}
       variants={cardIn(index)}
     >
       {/* Tag top left, safety info top right (full Not FDA-approved statement on hover or tap) */}
@@ -259,7 +258,7 @@ function ProductCard({ product, category, index, onDetails }: { product: Product
       <button
         onClick={onDetails}
         className="relative my-3 block h-[240px] rounded-[20px] md:h-[280px]"
-        style={{ background: "radial-gradient(58% 52% at 50% 56%, rgba(42,157,143,0.55) 0%, rgba(42,157,143,0.12) 55%, rgba(42,157,143,0) 75%)" }}
+        style={{ background: "radial-gradient(50% 50% at 50% 52%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.17) 25%, rgba(255,255,255,0.08) 52%, rgba(255,255,255,0.02) 78%, rgba(255,255,255,0) 100%)" }}
         aria-label={`Details for ${product.name}`}
       >
         <ProductArt product={product} className="h-full w-full transition-transform duration-[1200ms] ease-expo group-hover:-translate-y-2 group-hover:scale-[1.04]" />
@@ -308,7 +307,8 @@ function SectionV2({ category, products, onDetails }: SectionProps) {
     <motion.section
       id={category.id}
       aria-labelledby={`${category.id}-title`}
-      className="relative isolate overflow-clip bg-navy pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
+      data-tone="dark"
+      className="relative isolate overflow-clip bg-night pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}
@@ -624,7 +624,8 @@ function SupportCard({ index, intakeUrl }: { index: number; intakeUrl: string })
 
 /**
  * One backdrop for every dark treatment section, so they all read the same: the photo or film covers the top of the
- * section with a slow parallax, the same two navy washes sit over it, and it fades into the section's navy below.
+ * section with a slow parallax under neutral scrims, then melts into a blurred copy of itself that runs behind the cards.
+ * That copy is what gives the glass cards something real to blur.
  */
 function SectionBackdrop({ category }: { category: Category }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -632,6 +633,11 @@ function SectionBackdrop({ category }: { category: Category }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
   return (
+    <>
+    <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
+      <img src={category.still} alt="" loading="lazy" className="h-full w-full scale-125 object-cover blur-[56px] saturate-[1.1]" style={{ objectPosition: category.focus }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black/45" />
+    </div>
     <div
       ref={ref}
       aria-hidden
@@ -645,10 +651,12 @@ function SectionBackdrop({ category }: { category: Category }) {
       </motion.div>
       {/* Scrims only where text sits, so the photo keeps its colour: a soft pool behind the heading (top left),
           a light lift at the very top for the header bar, and a fade toward the cards. Phones get a gentle even wash. */}
-      <div className="absolute inset-0 bg-navy/25 md:hidden" />
-      <div className="absolute inset-0 hidden bg-[radial-gradient(58%_50%_at_10%_16%,rgba(13,42,71,0.72),rgba(13,42,71,0.25)_55%,rgba(13,42,71,0)_80%)] md:block" />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/30 via-transparent via-40% to-navy/55" />
+      <div className="absolute inset-0 bg-black/25 md:hidden" />
+      <div className="absolute inset-0 hidden bg-[radial-gradient(58%_50%_at_10%_16%,rgba(0,0,0,0.5),rgba(0,0,0,0.18)_55%,rgba(0,0,0,0)_80%)] md:block" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/40 via-black/10 via-35% to-transparent to-60% md:block" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-transparent" />
     </div>
+    </>
   );
 }
 

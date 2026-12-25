@@ -12,9 +12,9 @@ const MARQUEE = ["Reviewed by licensed providers", "Filled by a licensed U.S. ph
 
 export function Footer() {
   return (
-    <footer id="contact-footer" className="relative overflow-hidden bg-navy text-cloud">
+    <footer id="contact-footer" data-tone="dark" className="relative overflow-hidden bg-navy text-cloud">
       {/* CTA panel (after LifeMD's closing panel): sits on a light band above the dark footer */}
-      <div className="bg-cloud px-site pb-16 md:pb-24">
+      <div data-tone="light" className="bg-cloud px-site pb-16 md:pb-24">
         <CtaPanel />
       </div>
 

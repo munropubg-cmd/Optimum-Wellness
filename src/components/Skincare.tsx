@@ -21,7 +21,7 @@ export function SkincareSection({ category, products, onDetails }: Props) {
         <div className="relative md:order-1">
           <div className="relative aspect-[4/5] overflow-hidden md:sticky md:top-0 md:aspect-auto md:h-[100svh]">
             <Film category={category} />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             <p className="glass absolute bottom-5 left-5 rounded-full px-4 py-2 text-[13px] text-cloud md:bottom-8 md:left-8">
               {products.length} prescription formulas
             </p>

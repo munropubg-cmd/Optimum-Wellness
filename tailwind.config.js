@@ -7,6 +7,7 @@ export default {
         // Optimum Wellness palette (brief section 5: navy #1B4F8A, teal #2A9D8F, near black, slate, light blue, white).
         // Token names are roles, not hues.
         navy: "#0D2A47", // deep brand navy: primary dark background
+        night: "#0C0E11", // neutral near-black: base behind photos and film, so scrims never tint them
         steel: "#143A60", // navy, one step lighter: secondary dark background
         slate: "#4A5568", // slate gray: muted text on light
         cobalt: "#1F7F74", // deep teal: readable accent on light backgrounds

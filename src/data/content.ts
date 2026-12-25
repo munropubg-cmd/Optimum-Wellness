@@ -34,8 +34,8 @@ export const partners = {
 };
 
 export const media = {
-  heroVideo: "/videos/hero.mp4?v=6", // cut by scripts/edit-hero-video.py: ice bath into the eye and bloodstream, skincare, street, lake
-  heroPoster: "/images/stock/hero-poster.webp?v=6",
+  heroVideo: "/videos/hero.mp4?v=8", // cut by scripts/edit-hero-video.py from scripts/hero-shots.json
+  heroPoster: "/images/stock/hero-poster.webp?v=8",
   howItWorks: "/images/how-it-works-bg.jpg",
   footer: "/images/banners/5.jpg",
   founder: "/images/founder-placeholder.webp",

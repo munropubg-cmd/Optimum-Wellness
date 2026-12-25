@@ -48,7 +48,7 @@ export function Compounded() {
         {CARDS.map((c, i) => (
           <motion.article
             key={c.title}
-            className="group relative flex h-[560px] flex-col items-center overflow-hidden rounded-[28px] bg-navy text-center md:h-[620px]"
+            className="group relative flex h-[560px] flex-col items-center overflow-hidden rounded-[28px] bg-night text-center md:h-[620px]"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={inViewOnce}
@@ -62,9 +62,9 @@ export function Compounded() {
               className="absolute inset-0 h-full w-full select-none object-cover transition-transform duration-[1600ms] ease-expo group-hover:scale-[1.04]"
               style={{ objectPosition: c.focus }}
             />
-            {/* Soft navy at the top for the title and at the bottom for the text */}
-            <div aria-hidden className="absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-navy/45 to-transparent" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-navy/90 via-navy/55 to-transparent" />
+            {/* Soft black at the top for the title and at the bottom for the text */}
+            <div aria-hidden className="absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-black/40 to-transparent" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-black/80 via-black/45 to-transparent" />
 
             <h3 className="display relative mt-10 px-6 text-[clamp(1.8rem,2.6vw,2.5rem)] leading-[1.05] text-white">{c.title}</h3>
 

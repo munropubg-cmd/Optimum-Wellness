@@ -150,7 +150,7 @@ export function CareTabs() {
         </ul>
 
         {/* Photo (desktop) */}
-        <div className="relative hidden overflow-hidden rounded-[26px] bg-navy md:col-span-7 md:block md:min-h-[600px]">
+        <div className="relative hidden overflow-hidden rounded-[26px] bg-night md:col-span-7 md:block md:min-h-[600px]">
           <AnimatePresence initial={false}>
             <motion.img
               key={TABS[active].image}
@@ -163,7 +163,7 @@ export function CareTabs() {
               transition={{ opacity: { duration: 0.9, ease }, scale: { duration: 1.6, ease } }}
             />
           </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
           <AnimatePresence mode="wait">
             <motion.div
               key={active}

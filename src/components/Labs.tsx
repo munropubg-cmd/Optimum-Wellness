@@ -20,12 +20,12 @@ const Tick = () => (
 
 /** Dark glass, as on the reference: smoked, blurred, thin light border. */
 const Glass = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`rounded-[18px] border border-white/15 bg-navy/45 p-4 text-cloud shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] backdrop-blur-xl ${className}`}>
+  <div className={`rounded-[18px] border border-white/15 bg-black/35 p-4 text-cloud shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] backdrop-blur-xl ${className}`}>
     {children}
   </div>
 );
 
-/** Lummi stock photos, graded into the brand navy/teal in CSS. Process wording stays general. */
+/** Lummi stock photos. Process wording stays general. */
 const SLIDES: { title: string; note: string; image: string; focus?: string; ui: ReactNode }[] = [
   {
     title: "Order. Test. Review.",
@@ -177,14 +177,12 @@ export function Labs() {
                 aria-label={`${(k % n) + 1} of ${n}: ${s.title}`}
                 aria-hidden={!on}
                 onClick={() => !on && go(k - (middle + pos))}
-                className={`relative shrink-0 overflow-hidden rounded-[24px] bg-navy ${on ? "" : "cursor-pointer"}`}
+                className={`relative shrink-0 overflow-hidden rounded-[24px] bg-night ${on ? "" : "cursor-pointer"}`}
                 style={{ width: slideW, height: slideH }}
               >
                 <img src={s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: s.focus ?? "50% 50%" }} />
-                {/* Brand grade: pulls every photo into the navy/teal palette, then a soft top and bottom wash for legibility */}
-                <div className="absolute inset-0 bg-[#1B4F8A] opacity-20 mix-blend-color" />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#123E6B]/25 via-transparent to-[#2A9D8F]/10" />
-                <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent via-35% to-navy/35" />
+                {/* Photos keep their own colour; a soft neutral wash top and bottom for legibility */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent via-40% to-black/30" />
 
                 <h3 className="absolute left-7 top-7 max-w-[80%] text-[clamp(2rem,3.6vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white md:left-11 md:top-10">
                   {s.title}

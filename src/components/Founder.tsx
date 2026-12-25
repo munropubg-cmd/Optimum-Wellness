@@ -32,7 +32,7 @@ export function Founder() {
             style={reduce ? undefined : { y }}
             loading="lazy"
           />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
           <div className="glass absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-[18px] px-5 py-4 text-cloud">
             <div>
               <p className="text-[17px] font-medium tracking-[-0.02em]">Founder Name</p>

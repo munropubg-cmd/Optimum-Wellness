@@ -167,7 +167,7 @@ export function StatusTag({ product, onDark = true }: { product: Product; onDark
   const compounded = product.compounded;
   const tone = compounded
     ? onDark
-      ? "border-lime/40 bg-lime/15 text-[#7FD8CC]"
+      ? "border-white/30 bg-white/15 text-white"
       : "border-lime/30 bg-lime/10 text-cobalt"
     : onDark
       ? "border-cloud/25 bg-cloud/10 text-cloud"

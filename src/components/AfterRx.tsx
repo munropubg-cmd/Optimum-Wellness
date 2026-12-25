@@ -163,7 +163,7 @@ export function AfterRx({
           })}
         </ul>
 
-        <div className="relative hidden min-h-[540px] overflow-hidden rounded-[26px] bg-navy md:block">
+        <div className="relative hidden min-h-[540px] overflow-hidden rounded-[26px] bg-night md:block">
           <AnimatePresence initial={false}>
             <motion.img
               key={tabs[active].image}
@@ -176,7 +176,7 @@ export function AfterRx({
               transition={{ opacity: { duration: 0.9, ease }, scale: { duration: 1.6, ease } }}
             />
           </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           <AnimatePresence mode="wait">
             <motion.p
               key={active}

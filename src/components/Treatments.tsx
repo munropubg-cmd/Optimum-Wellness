@@ -70,7 +70,7 @@ function PhotoCard({ category, index }: { category: Category; index: number }) {
         openCategory(category.id);
       }}
       aria-label={`${category.name}: choose a treatment`}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-[20px] bg-navy text-cloud md:rounded-[24px]"
+      className="group relative block aspect-[4/5] overflow-hidden rounded-[20px] bg-night text-cloud md:rounded-[24px]"
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}
@@ -93,7 +93,7 @@ function PhotoCard({ category, index }: { category: Category; index: number }) {
           variants={{ hidden: { scale: 1.18 }, show: { scale: 1, transition: { duration: 1.9, ease } } }}
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent via-35% to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-35% to-transparent" />
       <h3 className="absolute left-4 right-4 top-4 [text-shadow:0_1px_18px_rgba(13,20,35,0.7)] text-[clamp(1.1rem,1.9vw,1.75rem)] font-medium leading-tight tracking-[-0.025em] md:left-6 md:top-6">{category.name}</h3>
       <span className="absolute bottom-4 left-4 grid h-10 w-10 md:h-11 md:w-11 place-items-center rounded-full bg-white text-navy transition-all duration-500 ease-expo group-hover:bg-lime group-hover:text-white md:bottom-6 md:left-6">
         <Arrow className="h-3.5 w-3.5 transition-transform duration-500 ease-expo group-hover:translate-x-0.5" />

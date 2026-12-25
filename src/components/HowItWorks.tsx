@@ -28,7 +28,7 @@ export function HowItWorks() {
   }, [active, inView, paused]);
 
   return (
-    <section ref={ref} id="how-it-works" className="relative isolate overflow-hidden bg-navy text-cloud">
+    <section ref={ref} id="how-it-works" data-tone="dark" className="relative isolate overflow-hidden bg-night text-cloud">
       {/* Backgrounds: crossfade with a slow settle */}
       <div className="absolute inset-0 -z-10">
         <AnimatePresence initial={false}>
@@ -45,8 +45,8 @@ export function HowItWorks() {
           />
         </AnimatePresence>
         {/* Light scrims: top for the heading row, bottom for the step cards; the middle stays clear */}
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/55 via-transparent via-45% to-navy/65" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/35 via-transparent via-40% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent via-45% to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent via-40% to-transparent" />
       </div>
 
       <div className="flex min-h-[100svh] flex-col justify-between gap-16 px-site py-24 md:py-32">
@@ -98,7 +98,7 @@ export function HowItWorks() {
                   }}
                   aria-pressed={on}
                   className={`relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border p-6 text-left backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-700 ease-expo md:min-h-[280px] md:p-7 ${
-                    on ? "border-white/30 bg-white/[0.16]" : "border-white/10 bg-navy/25 hover:bg-white/[0.08]"
+                    on ? "border-white/30 bg-white/[0.16]" : "border-white/10 bg-black/25 hover:bg-white/[0.08]"
                   }`}
                 >
                   <div className="flex items-start justify-between">
