@@ -119,12 +119,12 @@ export function Header() {
                 setOpen(false);
                 openStart();
               }}
-              variant={dark && !scrolled ? "outline-light" : "lime"}
+              variant="lime"
               size="sm"
               arrow={false}
-              className={`ml-1 !h-[42px] !px-4 md:!h-[46px] md:!px-5 ${dark && !scrolled ? "!border-white/45 !bg-transparent hover:!bg-white hover:!text-navy" : "!border !border-transparent hover:!bg-navy hover:!text-white"}`}
+              className={`ml-1 !h-[42px] !px-4 md:!h-[46px] md:!px-5 ${dark ? "hover:!bg-white hover:!text-navy" : "hover:!bg-navy hover:!text-white"}`}
             >
-              <span className="hidden sm:inline">See if I qualify</span>
+              <span className="hidden sm:inline">Start treatment</span>
               <span className="sm:hidden">Start</span>
             </Button>
           </div>

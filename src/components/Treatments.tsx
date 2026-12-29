@@ -1,121 +1,119 @@
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
 import { categories, type Category } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
 import { openStart } from "../lib/start";
 import { FadeUp, SplitReveal } from "./Reveal";
-import { Arrow, Eyebrow } from "./ui";
+import { Arrow, Button, Eyebrow } from "./ui";
 
-/** Seven photo cards: four then three on desktop, two across on phones with the last one full width. */
-const CARDS = ["weight-management", "peptides", "hormone-therapy", "testosterone", "hair-loss", "skincare", "sexual-health"];
+/** Card order: Skincare sits in the centre of the second row. Any care area not listed here is added at the end. */
+const ORDER = ["weight-management", "peptides", "hormone-therapy", "testosterone", "skincare", "hair-loss", "sexual-health"];
+const rank = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
+const CARDS = [...categories].sort((a, b) => rank(a.id) - rank(b.id));
 
-const byId = (id: string) => categories.find((c) => c.id === id)!;
-
-/**
- * Areas of care (after Huel's homepage): centred eyebrow, heading and line; seven photo cards with the title
- * top left and a round arrow bottom left; then a small pill for Lab Testing.
- */
 type TreatmentsProps = { id?: string; eyebrow?: string; heading?: string; intro?: string; className?: string };
 
+/** Areas of care. Rows of three on desktop, two across on tablets, stacked on phones. A card left alone on its row runs full width. */
 export function Treatments({
   id = "treatments",
-  eyebrow = "Areas of care",
-  heading = "Start where you\nfeel it *most.*",
-  intro = "Every area of care has its own private intake, read by a licensed provider before anything is prescribed.",
+  eyebrow = "Treatments",
+  heading = "Seven areas of care,\none simple *start.*",
+  intro = "Choose a care area to start its private online intake. A licensed provider reviews it and talks you through your options.",
   className = "bg-cloud pb-24 md:pb-36",
 }: TreatmentsProps = {}) {
   return (
     <section id={id} className={`${className} px-site`}>
-      <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-        <FadeUp>
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </FadeUp>
-        <h2 className="display mt-6 text-[clamp(2.4rem,4.8vw,4.6rem)] text-navy">
-          <SplitReveal text={heading} />
-        </h2>
-        <FadeUp delay={0.15}>
-          <p className="mx-auto mt-6 max-w-[30rem] text-[16.5px] leading-relaxed text-ink/65">
+      <div className="grid items-end gap-8 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <FadeUp>
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </FadeUp>
+          <h2 className="display mt-6 text-[clamp(2.4rem,4.8vw,4.6rem)] text-navy">
+            <SplitReveal text={heading} />
+          </h2>
+        </div>
+        <FadeUp delay={0.2} className="md:col-span-4 md:col-start-9">
+          <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/70">
             {intro}
           </p>
+          <Button
+            className="mt-6"
+            variant="navy"
+            href="#start"
+            onClick={(e) => {
+              e.preventDefault();
+              openStart();
+            }}
+          >
+            Start your intake
+          </Button>
         </FadeUp>
       </div>
 
-      <div className="mt-14 grid grid-cols-2 gap-2.5 md:mt-20 md:grid-cols-12 md:gap-4">
-        {CARDS.map((id, i) => (
-          <PhotoCard key={id} category={byId(id)} index={i % 4} className={i < 4 ? "aspect-[4/5] md:col-span-3" : i < 6 ? "aspect-[4/5] md:col-span-4 md:aspect-[16/15]" : "col-span-2 aspect-[16/11] md:col-span-4 md:aspect-[16/15]"} />
+      <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-3 lg:gap-5">
+        {CARDS.map((c, i) => (
+          <TreatmentCard key={c.id} category={c} index={i} />
         ))}
-      </div>
-
-      <div className="mx-auto mt-5 max-w-[380px] md:mt-7">
-        <PillCard href="/#labs" title="Lab Testing">
-          <img src="/images/stock/labs-sample.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
-        </PillCard>
       </div>
     </section>
   );
 }
 
-/** Opens the full-screen start chooser on this care area's treatments. */
-function openCategory(id: string) {
-  openStart({ kind: "category", index: categories.findIndex((c) => c.id === id) });
-}
-
-function PhotoCard({ category, index, className }: { category: Category; index: number; className: string }) {
+function TreatmentCard({ category, index }: { category: Category; index: number }) {
+  const delay = (index % 3) * 0.12;
+  const last = index === categories.length - 1;
+  const aloneOfThree = last && categories.length % 3 === 1;
+  const aloneOfTwo = last && categories.length % 2 === 1;
   return (
-    <motion.a
-      href={`/#${category.id}`}
-      onClick={(e) => {
-        e.preventDefault();
-        openCategory(category.id);
-      }}
-      aria-label={`${category.name}: choose a treatment`}
-      className={`group relative block overflow-hidden rounded-[20px] bg-night text-cloud md:rounded-[24px] ${className}`}
-      initial="hidden"
-      whileInView="show"
-      viewport={inViewOnce}
-      variants={{
-        hidden: { clipPath: "inset(14% 0% 0% 0% round 24px)", opacity: 0 },
-        show: { clipPath: "inset(0% 0% 0% 0% round 24px)", opacity: 1, transition: { duration: 1.3, ease, delay: index * 0.1 } },
-      }}
-    >
-      {/* Optional downward shift: the wrapper moves the photo down and scales it just enough that no gap shows at the top. */}
-      <div
-        className="absolute inset-0"
-        style={category.cardShiftY ? { transform: `translateY(${category.cardShiftY}%) scale(${1 + (category.cardShiftY * 2) / 100})` } : undefined}
+    <motion.div initial="hidden" whileInView="show" viewport={inViewOnce} className={`${aloneOfThree ? "lg:col-span-3" : ""} ${aloneOfTwo ? "sm:max-lg:col-span-2" : ""}`}>
+      {/* Each card goes straight to that care area's intake. */}
+      <motion.a
+        href={category.intakeUrl}
+        target="_blank"
+        rel="noopener"
+        aria-label={`Start your ${category.name.toLowerCase()} intake`}
+        className={`group relative block overflow-hidden rounded-[22px] bg-night text-cloud aspect-[4/4.6] ${aloneOfTwo ? "sm:max-lg:aspect-[8/4.6]" : ""} ${aloneOfThree ? "lg:aspect-[3/1.05]" : "lg:aspect-[4/4.4]"}`}
+        variants={{
+          hidden: { clipPath: "inset(100% 0% 0% 0% round 22px)" },
+          show: { clipPath: "inset(0% 0% 0% 0% round 22px)", transition: { duration: 1.4, ease, delay } },
+        }}
       >
-        <motion.img
-          src={category.card}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ease-expo group-hover:scale-[1.05]"
-          style={{ objectPosition: category.cardFocus ?? category.focus }}
-          variants={{ hidden: { scale: 1.18 }, show: { scale: 1, transition: { duration: 1.9, ease } } }}
-        />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-35% to-transparent" />
-      <h3 className="absolute left-4 right-4 top-4 [text-shadow:0_1px_18px_rgba(13,20,35,0.7)] text-[clamp(1.1rem,1.9vw,1.75rem)] font-medium leading-tight tracking-[-0.025em] md:left-6 md:top-6">{category.name}</h3>
-      <span className="absolute bottom-4 left-4 grid h-10 w-10 md:h-11 md:w-11 place-items-center rounded-full bg-white text-navy transition-all duration-500 ease-expo group-hover:bg-lime group-hover:text-white md:bottom-6 md:left-6">
-        <Arrow className="h-3.5 w-3.5 transition-transform duration-500 ease-expo group-hover:translate-x-0.5" />
-      </span>
-    </motion.a>
-  );
-}
+        <motion.div
+          className="absolute inset-0"
+          variants={{ hidden: { scale: 1.25 }, show: { scale: 1, transition: { duration: 2, ease, delay } } }}
+        >
+          <picture>
+            {/* A full-width card uses the area's landscape photo instead of cropping the portrait one */}
+            {aloneOfThree && <source media="(min-width: 1024px)" srcSet={category.cardWide ?? category.still} />}
+            {aloneOfTwo && <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={category.cardWide ?? category.still} />}
+            <img
+              src={category.card}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-[1600ms] ease-expo group-hover:scale-[1.06]"
+              style={{ objectPosition: category.cardFocus ?? category.focus }}
+            />
+          </picture>
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/30" />
 
-function PillCard({ href, title, children }: { href: string; title: string; children: ReactNode }) {
-  return (
-    <motion.a
-      href={href}
-      className="group flex items-center gap-4 rounded-full border border-navy/[0.07] bg-white py-2.5 pl-2.5 pr-3 transition-colors duration-500 hover:border-navy/20"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={inViewOnce}
-      transition={{ duration: 0.9, ease, delay: 0.2 }}
-    >
-      <span className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#E3EDF9]">{children}</span>
-      <span className="flex-1 text-[17px] font-medium tracking-[-0.02em] text-navy">{title}</span>
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-navy/15 text-navy transition-colors duration-500 group-hover:border-navy group-hover:bg-navy group-hover:text-cloud">
-        <Arrow className="h-3 w-3" />
-      </span>
-    </motion.a>
+        <div className="relative z-10 flex h-full flex-col justify-between p-6 md:p-7">
+          <div className="flex items-start justify-between">
+            <span className="glass rounded-full px-3 py-1.5 text-[12.5px] font-medium">
+              {category.products.length} {category.products.length === 1 ? "treatment" : "treatments"}
+            </span>
+            <span className="font-label text-[12px] font-medium tracking-[0.08em] text-cloud/70">0{index + 1}</span>
+          </div>
+          <div>
+            <h3 className="text-[clamp(1.7rem,2.1vw,2.2rem)] leading-[1.02] tracking-[-0.04em]">{category.name}</h3>
+            <div className="mt-3 flex items-end justify-between gap-4">
+              <p className="max-w-[16rem] text-[15px] leading-snug text-cloud/75">{category.blurb}</p>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-cloud text-navy transition-all duration-500 ease-expo group-hover:bg-lime">
+                <Arrow direction="up-right" className="h-3.5 w-3.5 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.a>
+    </motion.div>
   );
 }
