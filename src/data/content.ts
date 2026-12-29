@@ -179,7 +179,7 @@ export const categories: Category[] = [
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
     blurb: "Sermorelin, NAD+, glutathione, BPC-157 and MOTS-c",
     still: "/images/gen/sec-peptides-v4.webp",
-    card: "/images/gen/care-peptides-v6.webp",
+    card: "/images/gen/care-peptides-v7.webp",
     cardFocus: "50% 0%",
     focus: "80% 0%",
     focusPhone: "62% 0%",
