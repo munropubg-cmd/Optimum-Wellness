@@ -95,7 +95,7 @@ function SectionV1({ category, products, onDetails }: SectionProps) {
   );
 }
 
-function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt-32" }: SectionProps & { className?: string }) {
+function ProductSlider({ category, products, onDetails, className = "mt-28 md:mt-56" }: SectionProps & { className?: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ overflow: false, atStart: true, atEnd: false, progress: 0 });
 
@@ -510,7 +510,7 @@ function SectionBackdrop({ category }: { category: Category }) {
       ref={ref}
       aria-hidden
       className="absolute inset-x-0 top-0 -z-10 h-[86svh] overflow-hidden md:h-[96svh]"
-      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)", maskImage: "linear-gradient(to bottom, #000 55%, transparent)" }}
+      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 68%, transparent)", maskImage: "linear-gradient(to bottom, #000 68%, transparent)" }}
     >
       <motion.div className="absolute inset-[-8%_0]" style={reduce ? undefined : { y }}>
         <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.1 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>

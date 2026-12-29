@@ -598,6 +598,34 @@ JOBS = {
         "Keep this exact same man with the same face, hair and cream linen shirt. New wide scene in the same golden hour coastal hillside: he looks toward the sun on the left with a relaxed smile, one hand pushing his hair back, wind in his hair, sun-kissed skin. The person occupies ONLY the right 40 percent of the frame, framed from the waist up with the head in the upper third and clear space above it; the left 60 percent is calm, softly blurred background with nothing in it. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
         "1536x864",
     ),
+    "care-v4-peptides": (
+        "A married couple in their 40s, both white Americans, in a dark modern spa room, wearing soft cream waffle bathrobes closed at the chest. Above them hangs a flat LED light therapy panel with a grid of small round red lamps, clearly visible at the top of the frame. The panel only gives a soft red rim of light on the tops of their hair and shoulders; their faces are lit by soft neutral daylight from a window on the left, so their skin looks natural. Relaxed candid pose: he sits on a dark stone bench, she stands beside him leaning lightly with her arm around his shoulder, she glances down at him with a small smile while he looks to the camera. Framed from mid-thigh up, camera a few steps back. Charcoal stone wall behind. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v4-testosterone": (
+        "High-angle photograph shot from above, looking steeply down at an athletic white American man in his mid 40s standing on a deep blue hard tennis court, looking up at the camera. He stands with his feet apart in a confident relaxed stance, a tennis racket resting across the back of his shoulders with one hand hooked over it, the other hand on his hip. He wears a plain white sleeveless athletic shirt and navy shorts, white shoes seen small below because of the steep angle. His head and torso are close and large in the frame. White court lines cross the blue floor diagonally, his long sharp shadow falls across the court. Clear bright midday sunlight. Short dark hair, light stubble, natural fit build, not a bodybuilder. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v4-sec-weight": (
+        "A white American couple in their late 40s with healthy average builds walk hand in hand along a wooden beach boardwalk in clear morning light, mid-step, she turns to him laughing while he looks ahead smiling. She wears a white linen shirt and light jeans, he wears a navy t-shirt and stone chinos. Sea and dunes behind, soft blue-grey sky. Wide 16:9 frame with the camera well back: the couple walks on the right third of the frame, seen from the knees up, the top of the head about one fifth down from the top edge and the waist at the middle of the frame, plenty of space above. The left half is calm, darker, softly blurred background with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v4-sec-hair": (
+        "A white American man of about 40 with thick dark brown hair stands at a tall window in a luxury bathroom of dark grey stone, wearing a plain heather grey t-shirt with a white towel around his neck, running one hand through his damp hair and looking out toward the light with a calm face. A clear beam of morning sun comes through the window onto him. Wide 16:9 frame with the camera well back: he stands on the right third of the frame, seen from the knees up, the top of the head about one fifth down from the top edge and the waist at the middle of the frame, plenty of space above. The left half is calm, darker, softly blurred background with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v4-sec-sexual": (
+        "Keep this same couple with the same faces, hair and clothes in the same golden field. New wider picture taken from much further back: he carries her piggyback and walks through the tall grass, both laughing, she leans over his shoulder. Late afternoon light, natural skin colour. Wide 16:9 frame with the camera well back: the couple is on the right third of the frame, seen from the knees up, the top of the head about one fifth down from the top edge and the waist at the middle of the frame, plenty of space above. The left half is calm, darker, softly blurred background with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v4-sec-peptides": (
+        "Keep this same couple with the same faces and the same cream bathrobes, in the same dark spa room under the same red LED panel. New wider picture from much further back: they sit close together on a long dark stone bench, she rests her head on his shoulder with her eyes closed, he looks calmly to the left. The red LED panel hangs above them and is fully visible. Soft neutral daylight on their faces. Wide 16:9 frame with the camera well back: the couple sits on the right third of the frame, seen from head to knees, the top of the head about one fifth down from the top edge and the waist at the middle of the frame, plenty of space above. The left half is calm, darker, softly blurred background with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v4-sec-testosterone": (
+        "Keep this same man with the same face, hair, white sleeveless shirt and navy shorts, on the same blue tennis court. New wide picture at eye level from much further back: he walks across the court toward the left carrying the racket loosely at his side, relaxed, looking ahead, natural stride. Bright clear daylight, dark green trees blurred far behind. Wide 16:9 frame with the camera well back: he walks on the right third of the frame, seen from the knees up, the top of the head about one fifth down from the top edge and the waist at the middle of the frame, plenty of space above. The left half is calm, darker, softly blurred background with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -611,7 +639,9 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-icetub-bath-mid": "care-icetub-bath-fit.jpg",
         "care-v2-hair": "care-hair-manref2.jpg",
         "care-v3-sec-testosterone": "care-v2-testosterone.jpg", "care-v3-sec-hair": "care-v3-hair.jpg",
-        "care-v3-weight-b": "care-v2-weight.jpg"}
+        "care-v3-weight-b": "care-v2-weight.jpg",
+        "care-v4-sec-sexual": "care-v2-sexual.jpg", "care-v4-sec-peptides": "care-v4-peptides.jpg",
+        "care-v4-sec-testosterone": "care-v4-testosterone.jpg"}
 
 
 def generate(name: str) -> None:
