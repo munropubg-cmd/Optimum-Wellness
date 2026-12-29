@@ -420,7 +420,7 @@ export const categories: Category[] = [
     still: "/images/gen/sec-sexual-8k.webp",
     card: "/images/gen/care-sexual-v2.webp",
     cardWide: "/images/gen/care-sexual-wide-v2.webp",
-    cardFocus: "50% 30%",
+    cardFocus: "50% 6%",
     focus: "70% 45%",
     products: [
       {
