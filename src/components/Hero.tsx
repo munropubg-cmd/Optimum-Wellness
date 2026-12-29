@@ -19,7 +19,7 @@ export function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <section ref={ref} id="top" data-tone="dark" className="relative isolate overflow-hidden bg-navy text-cloud">
+    <section ref={ref} id="top" data-tone="dark" className="relative isolate overflow-hidden bg-night text-cloud">
       {/* Phones: the hero runs taller than the screen (copy, then the stacked cards). The video fills the first screen and fades into the section colour behind the lower cards. */}
       <motion.div
         className="absolute inset-x-0 top-0 -z-10 h-[100svh] md:inset-0 md:h-auto"
@@ -40,10 +40,10 @@ export function Hero() {
             aria-hidden
           />
         </motion.div>
-        {/* Navy wash keeps white type readable over every scene of the reel */}
-        <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_45%,rgba(29,24,20,0.15),rgba(29,24,20,0.55))]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/50 via-navy/10 to-navy/85" />
-        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-navy/70 to-navy md:hidden" />
+        {/* Dark wash keeps white type readable over every scene of the reel */}
+        <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_45%,rgba(12,10,8,0.15),rgba(12,10,8,0.55))]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-night/50 via-night/10 to-night/85" />
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-night/70 to-night md:hidden" />
       </motion.div>
 
       <motion.div

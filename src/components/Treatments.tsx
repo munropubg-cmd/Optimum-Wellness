@@ -71,7 +71,7 @@ function TreatmentCard({ category, index }: { category: Category; index: number 
         target="_blank"
         rel="noopener"
         aria-label={`Start your ${category.name.toLowerCase()} intake`}
-        className={`group relative block overflow-hidden rounded-[22px] bg-navy text-cloud aspect-[4/4.6] ${aloneOfTwo ? "sm:max-lg:aspect-[8/4.6]" : ""} ${aloneOfThree ? "lg:aspect-[3/1.05]" : "lg:aspect-[4/4.4]"}`}
+        className={`group relative block overflow-hidden rounded-[22px] bg-night text-cloud aspect-[4/4.6] ${aloneOfTwo ? "sm:max-lg:aspect-[8/4.6]" : ""} ${aloneOfThree ? "lg:aspect-[3/1.05]" : "lg:aspect-[4/4.4]"}`}
         variants={{
           hidden: { clipPath: "inset(100% 0% 0% 0% round 22px)" },
           show: { clipPath: "inset(0% 0% 0% 0% round 22px)", transition: { duration: 1.4, ease, delay } },
@@ -94,7 +94,7 @@ function TreatmentCard({ category, index }: { category: Category; index: number 
             />
           </picture>
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/15 to-navy/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/15 to-night/30" />
 
         <div className="relative z-10 flex h-full flex-col justify-between p-6 md:p-7">
           <div className="flex items-start justify-between">
