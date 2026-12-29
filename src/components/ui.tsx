@@ -176,7 +176,7 @@ export function StatusTag({ product, onDark = true }: { product: Product; onDark
  * Safety info icon (top right of a product card). Hover, focus or tap opens a tooltip with the full Not FDA-approved
  * statement (and which forms are compounded, where that varies). Products with no compounded form say so plainly.
  */
-export function InfoTip({ product, onDark = true }: { product: Product; onDark?: boolean }) {
+export function InfoTip({ product, onDark = true, align = "right" }: { product: Product; onDark?: boolean; align?: "left" | "right" }) {
   const [open, setOpen] = useState(false);
   const id = `tip-${product.slug}`;
   const text = needsFdaNote(product)
@@ -204,7 +204,7 @@ export function InfoTip({ product, onDark = true }: { product: Product; onDark?:
       <span
         id={id}
         role="tooltip"
-        className={`absolute right-0 top-[calc(100%+8px)] z-30 w-[min(17.5rem,calc(100vw-4rem))] rounded-[14px] bg-white p-4 text-left text-[12.5px] leading-relaxed text-ink/80 shadow-[0_24px_50px_-18px_rgba(29,24,20,0.55)] ring-1 ring-navy/10 transition-all duration-300 ease-expo ${
+        className={`absolute ${align === "left" ? "-left-24" : "right-0"} top-[calc(100%+8px)] z-30 w-[min(17.5rem,calc(100vw-4rem))] rounded-[14px] bg-white p-4 text-left text-[12.5px] leading-relaxed text-ink/80 shadow-[0_24px_50px_-18px_rgba(29,24,20,0.55)] ring-1 ring-navy/10 transition-all duration-300 ease-expo ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >

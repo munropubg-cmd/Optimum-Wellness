@@ -22,10 +22,10 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ['"Inter Tight"', "Inter", "system-ui", "sans-serif"],
+        display: ["Inter", "system-ui", "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
-        serif: ['"Playfair Display"', "Georgia", "serif"],
-        label: ["Inter", "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        label: ["Barlow", "Inter", "sans-serif"],
       },
       transitionTimingFunction: {
         expo: "cubic-bezier(0.22, 1, 0.36, 1)",

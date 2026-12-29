@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
-import { type ReactNode } from "react";
-import { brand, categories, links, navLinks, partners, platformDisclaimer, productPath, seal } from "../data/content";
-import { ease, inViewOnce } from "../lib/motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, type ReactNode } from "react";
+import { brand, categories, links, media, navLinks, partners, platformDisclaimer, productPath, seal } from "../data/content";
 import { legalDocs } from "../data/legal";
 import { scrollToTop } from "../lib/smooth";
 import { openStart } from "../lib/start";
@@ -11,11 +10,50 @@ import { Button, Eyebrow, Logo } from "./ui";
 const MARQUEE = ["Reviewed by licensed providers", "Filled by a licensed U.S. pharmacy", "Private & secure", "Shipped discreetly if prescribed", "Transparent pricing"];
 
 export function Footer() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-12%", "0%"]);
+
   return (
-    <footer id="contact-footer" data-tone="dark" className="relative overflow-hidden bg-navy text-cloud">
-      {/* CTA panel (after LifeMD's closing panel): sits on a light band above the dark footer */}
-      <div data-tone="light" className="bg-cloud px-site pb-16 md:pb-24">
-        <CtaPanel />
+    <footer ref={ref} id="contact-footer" data-tone="dark" className="relative overflow-hidden bg-navy text-cloud">
+      {/* CTA over photography */}
+      <div className="relative isolate overflow-hidden">
+        <motion.img src={media.footer} alt="" className="absolute inset-[-12%_0] -z-10 h-[124%] w-full object-cover object-[50%_12%]" style={{ y: imgY }} loading="lazy" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/85 via-navy/45 to-navy/65" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-transparent to-transparent" />
+
+        <div className="pb-24 pt-28 md:pb-32 md:pt-40 px-site">
+          <FadeUp>
+            <Eyebrow onDark>
+              Start today
+            </Eyebrow>
+          </FadeUp>
+          <div className="mt-8 grid grid-cols-12 items-end gap-y-10 md:gap-x-8">
+            <h2 className="display col-span-12 text-[clamp(2.8rem,7vw,7rem)] md:col-span-8">
+              <SplitReveal text={"Start whenever\nyou feel *ready.*"} />
+            </h2>
+            <FadeUp className="col-span-12 md:col-span-4" delay={0.25}>
+              <p className="max-w-sm text-[16.5px] leading-relaxed text-cloud/80">
+                Pick a care area and complete a short online intake. A licensed provider reviews it and decides what's clinically appropriate for you.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  variant="lime"
+                  href="#start"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openStart();
+                  }}
+                >
+                  Start treatment
+                </Button>
+                <Button variant="outline-light" href={links.patientPortal} arrow={false}>
+                  Patient Portal
+                </Button>
+              </div>
+            </FadeUp>
+          </div>
+        </div>
       </div>
 
       {/* Credentials marquee */}
@@ -164,85 +202,5 @@ function FooterLink({ href, children, small = false }: { href: string; children:
         <span className="inline-block transition-transform duration-500 ease-expo group-hover:translate-x-1">{children}</span>
       </a>
     </li>
-  );
-}
-
-/**
- * Closing call to action: a rounded brand panel. Copy and buttons on the left; on the right a person cut-out with
- * glass cards floating around it. The cut-out is a placeholder for the PNG generated in step 4.
- */
-function CtaPanel() {
-  const float = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: inViewOnce,
-    transition: { duration: 0.9, ease, delay },
-  });
-  return (
-    <motion.div
-      className="relative isolate grid overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1D1814_0%,#2E322C_58%,#7A5E2E_135%)] md:grid-cols-2"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={inViewOnce}
-      transition={{ duration: 1.1, ease }}
-    >
-      <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-      <div className="relative z-10 p-8 pb-0 md:p-14 md:pr-0 lg:p-20 lg:pr-0">
-        <Eyebrow onDark>Whenever you're ready</Eyebrow>
-        <h2 className="display mt-6 text-[clamp(2.6rem,5vw,5rem)]">
-          <SplitReveal text={"Start whenever\nyou feel *ready.*"} />
-        </h2>
-        <p className="mt-6 max-w-md text-[16.5px] leading-relaxed text-cloud/85">
-          Take the private intake at your own pace. A licensed provider reviews it and lets you know what's clinically appropriate for you.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Button
-            variant="light"
-            href="#start"
-            onClick={(e) => {
-              e.preventDefault();
-              openStart();
-            }}
-          >
-            See if I qualify
-          </Button>
-          <Button variant="outline-light" href={links.patientPortal} arrow={false}>
-            Patient Portal
-          </Button>
-        </div>
-      </div>
-
-      <div className="relative min-h-[420px] md:min-h-[560px]">
-        <img
-          src="/images/people/hrt-person.webp"
-          alt=""
-          loading="lazy"
-          className="absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 select-none"
-          style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 80%, transparent)", maskImage: "linear-gradient(to bottom, #000 80%, transparent)" }}
-          draggable={false}
-        />
-        <motion.div className="absolute left-[4%] top-[12%] w-[210px] rounded-[18px] border border-white/25 bg-white/15 p-4 backdrop-blur-2xl" {...float(0.4)}>
-          <p className="text-[12px] text-cloud/70">Your order</p>
-          <p className="mt-1 text-[14px] font-medium">Shipped discreetly</p>
-          <p className="mt-0.5 text-[12px] text-cloud/65">Filled by {partners.pharmacy.name}</p>
-        </motion.div>
-        <motion.div className="absolute right-[4%] top-[42%] w-[200px] rounded-[18px] border border-white/25 bg-white/15 p-4 backdrop-blur-2xl" {...float(0.6)}>
-          <p className="text-[12px] text-cloud/70">Provider review</p>
-          <p className="mt-1 flex items-center gap-2 text-[14px] font-medium">
-            <span className="h-2 w-2 rounded-full bg-[#EBCB82]" />
-            Intake received
-          </p>
-        </motion.div>
-        <motion.div className="absolute bottom-[10%] left-[8%] flex items-center gap-3 rounded-full border border-white/25 bg-white/15 py-2 pl-2 pr-4 backdrop-blur-2xl" {...float(0.8)}>
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-cobalt">
-            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              <rect x="4" y="9" width="12" height="8" rx="2" />
-              <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
-            </svg>
-          </span>
-          <span className="text-[13px] font-medium">Private & secure</span>
-        </motion.div>
-      </div>
-    </motion.div>
   );
 }

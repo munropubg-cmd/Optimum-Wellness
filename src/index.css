@@ -14,23 +14,23 @@
 
 @layer components {
   /*
-   * Headline system: Inter Tight 400 (the display cut of the client's Inter) with tight tracking; the closing word or two
-   * is set in Playfair Display italic, same colour as the line.
+   * Headline system (from the template): Inter 400 with tight tracking; the closing word or two is set in Instrument Serif
+   * italic, nudged up in size so its x-height sits level with Inter's.
    */
   .display {
-    font-family: "Inter Tight", Inter, system-ui, sans-serif;
+    font-family: Inter, system-ui, sans-serif;
     font-weight: 400;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.04em;
     line-height: 1.02;
     text-wrap: balance;
   }
   .display em,
   .accent {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Instrument Serif", Georgia, serif;
     font-style: italic;
     font-weight: 400;
-    letter-spacing: -0.02em;
-    font-size: 1em;
+    letter-spacing: -0.005em;
+    font-size: 1.1em;
     line-height: 0;
     padding-right: 0.04em;
   }
@@ -42,17 +42,12 @@
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
   }
-  /*
-   * Treatment cards: clear smoked glass. The colour comes from the photo behind it, never from the card.
-   * A pale film at the top, a little smoke at the bottom where the text sits, and a lit edge.
-   */
-  .glass-card {
-    background-image: linear-gradient(170deg, rgba(255,255,255, 0.17) 0%, rgba(255,255,255, 0.06) 42%, rgba(10,12,15, 0.34) 100%);
-    background-color: rgba(10,12,15, 0.16);
-    border: 1px solid rgba(255,255,255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255,255,255, 0.28), 0 30px 60px -34px rgba(0,0,0, 0.6);
-    -webkit-backdrop-filter: blur(26px) saturate(135%) brightness(0.86);
-    backdrop-filter: blur(26px) saturate(135%) brightness(0.86);
+  /* Treatment cards: the template's tinted glass, in warm brown */
+  .tpl-card {
+    background: linear-gradient(165deg, rgba(98,88,74, 0.6) 0%, rgba(52,46,38, 0.78) 48%, rgba(29,24,20, 0.92) 100%);
+    border: 1px solid rgba(246,242,235, 0.12);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
   }
   .glass-strong {
     background-image: linear-gradient(165deg, rgba(10,12,15, 0.42) 0%, rgba(10,12,15, 0.22) 100%);

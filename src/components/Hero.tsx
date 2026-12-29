@@ -1,15 +1,14 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { categories, media, type Category } from "../data/content";
+import { categories, media } from "../data/content";
 import { ease } from "../lib/motion";
 import { ProductArt } from "./Artwork";
 import { SplitReveal } from "./Reveal";
-import { Arrow } from "./ui";
+import { Arrow, Eyebrow } from "./ui";
 
-// No punctuation in the heading; the H1 carries the search phrase "telehealth care".
-const HEADING = "Telehealth care that\nfits into your life";
-const DESCRIPTION = "Licensed providers and a U.S. pharmacy, connected through one private online intake.";
-const TRUST = ["Licensed providers", "U.S. pharmacy", "Private & secure", "No insurance needed", "Discreet shipping if prescribed"];
+// One short line: short and strong, with the italic accent on the last word.
+const HEADING = "Care that fits *you.*";
+const DESCRIPTION = "Provider-reviewed plans for weight, hormones, hair, skin and more.";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -19,12 +18,11 @@ export function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
-  const enter = (delay: number) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.1, ease, delay } });
-
   return (
-    <section ref={ref} id="top" data-tone="dark" className="relative isolate overflow-hidden bg-night text-white">
+    <section ref={ref} id="top" data-tone="dark" className="relative isolate overflow-hidden bg-navy text-cloud">
+      {/* Phones: the hero runs taller than the screen (copy, then the stacked cards). The video fills the first screen and fades into the section colour behind the lower cards. */}
       <motion.div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-x-0 top-0 -z-10 h-[100svh] md:inset-0 md:h-auto"
         initial={{ clipPath: "inset(5% 5% 5% 5% round 18px)", scale: 1.12 }}
         animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1 }}
         transition={{ duration: 2, ease }}
@@ -42,67 +40,85 @@ export function Hero() {
             aria-hidden
           />
         </motion.div>
-        {/* Neutral scrims only where words sit: behind the header, and under the copy. The film keeps its own colour. */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/45 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_42%_at_50%_48%,rgba(0,0,0,0.42),rgba(0,0,0,0))]" />
+        {/* Navy wash keeps white type readable over every scene of the reel */}
+        <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_45%,rgba(29,24,20,0.15),rgba(29,24,20,0.55))]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/50 via-navy/10 to-navy/85" />
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-navy/70 to-navy md:hidden" />
       </motion.div>
 
       <motion.div
-        className="flex min-h-[100svh] flex-col px-site pb-8 pt-28 md:min-h-[max(100svh,680px)] md:pb-10"
+        className="flex min-h-[100svh] flex-col px-site pb-10 pt-40 md:min-h-[max(100svh,780px)] md:pb-10 md:pt-32"
         style={reduce ? undefined : { y: contentY }}
       >
-        <motion.div className="flex flex-1 flex-col items-center justify-center text-center" style={reduce ? undefined : { opacity: fade }}>
-          <h1 className="display text-[9.6vw] !leading-[0.96] !tracking-[-0.03em] [text-shadow:0_4px_40px_rgba(0,0,0,0.4)] sm:text-[clamp(3.2rem,7.8vw,8.4rem)]">
-            <SplitReveal text={HEADING} immediate delay={0.35} stagger={0.06} />
+        <motion.div className="flex flex-col items-center justify-center text-center md:flex-1" style={reduce ? undefined : { opacity: fade }}>
+          <motion.div initial={{ opacity: 0, y: 16, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, ease, delay: 0.9 }}>
+            <Eyebrow onDark className="text-[15px]">
+              Licensed online telehealth
+            </Eyebrow>
+          </motion.div>
+
+          <h1 className="display mt-6 whitespace-nowrap text-[10vw] sm:text-[clamp(3rem,8.4vw,8.6rem)]">
+            <SplitReveal text={HEADING} immediate delay={1.05} stagger={0.07} />
           </h1>
-          <motion.p className="mt-5 max-w-[22rem] text-[15.5px] leading-snug text-white/90 sm:max-w-none md:mt-6" {...enter(0.8)}>
+
+          <motion.p
+            className="mt-6 max-w-xl text-[17px] md:max-w-3xl leading-relaxed text-cloud/85 md:text-[19px]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease, delay: 1.6 }}
+          >
             {DESCRIPTION}
           </motion.p>
-        </motion.div>
-        {/* Seven treatment tiles: one row on desktop, 4 + 3 on tablets, two across on phones */}
-        <motion.ul className="mt-10 grid w-full grid-cols-2 gap-2 md:grid-cols-12 md:gap-2.5 xl:grid-cols-7" aria-label="Treatments" {...enter(1)}>
-          {categories.map((c, i) => (
-            <li key={c.id} className={`xl:col-span-1 ${i < 4 ? "md:col-span-3" : i < 6 ? "md:col-span-4" : "col-span-2 md:col-span-4"}`}>
-              <TreatmentTile category={c} />
-            </li>
-          ))}
-        </motion.ul>
 
-        {/* Trust strip, set small in mono caps */}
+        </motion.div>
+
+        {/* Category glass cards: stacked full width on phones, two across on tablets, all seven in one row on desktop */}
         <motion.ul
-          className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.06em] text-white/75 md:mt-7 md:gap-x-10 md:text-[12.5px]"
-          {...enter(1.1)}
+          className="mt-10 grid grid-cols-1 gap-2 sm:mt-12 sm:grid-cols-2 sm:gap-3 lg:grid-cols-7 lg:gap-2"
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 1.9 } } }}
+          aria-label="Treatment categories"
         >
-          {TRUST.map((t) => (
-            <li key={t}>{t}</li>
+          {categories.map((c) => (
+            <motion.li
+              key={c.id}
+              className="min-w-0 sm:max-lg:last:col-span-2"
+              variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 1, ease } } }}
+            >
+              <a
+                href={c.intakeUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Start the ${c.name} intake (opens in a new tab)`}
+                className="glass group relative flex h-full items-center gap-3 rounded-[18px] p-2.5 pr-3 lg:gap-2.5 lg:p-2 lg:pr-1.5 transition-colors duration-500 hover:border-cloud/35 hover:bg-cloud/10"
+              >
+                <span className="relative h-[64px] w-[56px] lg:h-[58px] lg:w-[44px] xl:w-[50px] shrink-0 overflow-hidden rounded-[12px] bg-[radial-gradient(circle_at_50%_40%,rgba(246,242,235,0.5),rgba(243,223,168,0.14)_72%)]">
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <ProductArt product={c.products[0]} className="h-[62px] w-[62px] lg:h-[52px] lg:w-[52px] shrink-0 transition-transform duration-700 ease-expo group-hover:-translate-y-0.5 group-hover:scale-110" />
+                  </span>
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  {/* Phones and tablets: the care area's full name and a short line, with the arrow in the corner. Desktop: short name and View. */}
+                  <span className="block pr-9 text-[15.5px] font-medium leading-tight tracking-[-0.01em] lg:hidden">{c.name}</span>
+                  <span className="mt-1 block pr-2 text-[12.5px] leading-snug text-cloud/65 lg:hidden">{c.heroLine}</span>
+                  <span className="hidden whitespace-nowrap text-[13px] font-medium xl:text-[14.5px] leading-tight tracking-[-0.01em] lg:block">{c.short}</span>
+                  <span className="mt-1 hidden items-center gap-1.5 text-[12px] text-cloud/60 transition-colors duration-500 group-hover:text-lime lg:flex">
+                    Start
+                    <Arrow direction="up-right" className="h-2.5 w-2.5 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full border border-cloud/25 transition-colors duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-navy lg:hidden"
+                >
+                  <Arrow direction="up-right" className="h-2.5 w-2.5" />
+                </span>
+              </a>
+            </motion.li>
           ))}
         </motion.ul>
       </motion.div>
-
     </section>
-  );
-}
-
-/** One care area: its pack, name and "Start", opening that area's own intake. */
-function TreatmentTile({ category }: { category: Category }) {
-  return (
-    <a
-      href={category.intakeUrl}
-      target="_blank"
-      rel="noopener"
-      aria-label={`Start ${category.name} intake`}
-      className="group flex h-full items-center gap-2.5 rounded-[16px] border border-cloud/15 bg-navy/45 p-2 pr-3 text-left backdrop-blur-xl transition-colors duration-500 ease-expo hover:border-lime/60 hover:bg-navy/65"
-    >
-      <span className="grid h-12 w-11 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-cloud/15 md:h-14 md:w-[50px]">
-        <ProductArt product={category.products[0]} className="h-[92%] w-full transition-transform duration-700 ease-expo group-hover:scale-110" />
-      </span>
-      <span className="min-w-0">
-        <span className="block whitespace-nowrap text-[13.5px] font-medium leading-tight tracking-[-0.01em] text-cloud md:text-[14.5px]">{category.short}</span>
-        <span className="mt-1 flex items-center gap-1.5 text-[12px] text-cloud/75 transition-colors duration-500 group-hover:text-lime">
-          Start <Arrow direction="up-right" className="h-2.5 w-2.5" />
-        </span>
-      </span>
-    </a>
   );
 }

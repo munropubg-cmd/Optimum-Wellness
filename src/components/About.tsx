@@ -10,81 +10,25 @@ type Token = string | { pill: "pulse" | "leaf" | "spark" };
 
 // The statement: short and clean, with two small drawn icons sitting between the words (no boxes).
 const STATEMENT: Token[] = [
-  ..."A licensed provider reads your whole story".split(" "),
+  ..."Licensed providers".split(" "),
   { pill: "pulse" },
-  ..."before anything is prescribed, and a U.S. pharmacy".split(" "),
+  ..."and a U.S. pharmacy, brought together in one private".split(" "),
   { pill: "leaf" },
-  ..."takes care of the rest.".split(" "),
+  ..."online intake from your home.".split(" "),
 ];
-
-/** The three trust points, shared by every Section 2 layout. */
-export const TRUST = [
-  {
-    title: "Read by a real provider",
-    body: `Your intake goes to a licensed provider with ${partners.provider.name}, an independent physician group. If something needs a closer look, they'll ask.`,
-    art: "care" as const,
-  },
-  {
-    title: "A pharmacy you can name",
-    body: `If your provider prescribes treatment, ${partners.pharmacy.name} prepares it and sends it to your door in plain packaging.`,
-    art: "pharmacy" as const,
-  },
-  {
-    title: "Nothing tucked away",
-    body: "Every treatment says what it is, whether it's compounded and that side effects are possible. Individual results vary, and we'll always say so.",
-    art: "clarity" as const,
-  },
-];
-
-export function TrustArt({ kind }: { kind: "care" | "pharmacy" | "clarity" }) {
-  return kind === "care" ? <CareArt /> : kind === "pharmacy" ? <PharmacyArt /> : <ClarityArt />;
-}
-
-/** Overlapping round photos of the care areas, each a shortcut to its section. */
-export function AreaAvatars({ caption = true }: { caption?: boolean }) {
-  return (
-    <div className="flex flex-col items-start gap-4">
-      <div className="flex items-center">
-        {categories.slice(0, 5).map((c, i) => (
-          <motion.button
-            key={c.id}
-            onClick={() => scrollToTarget(`#${c.id}`)}
-            title={c.name}
-            aria-label={`See ${c.name}`}
-            className="relative -ml-3 h-14 w-14 overflow-hidden rounded-full border-[3px] border-cloud shadow-[0_8px_20px_-10px_rgba(29,24,20,0.5)] first:ml-0 md:h-16 md:w-16"
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            whileHover={{ y: -4, zIndex: 10 }}
-            viewport={inViewOnce}
-            transition={{ duration: 0.8, ease, delay: 0.2 + i * 0.07 }}
-            style={{ zIndex: 5 - i }}
-          >
-            <img src={c.card} alt="" className="h-full w-full object-cover" loading="lazy" />
-          </motion.button>
-        ))}
-        <span className="-ml-3 grid h-14 w-14 place-items-center rounded-full border-[3px] border-cloud bg-navy text-lime md:h-16 md:w-16">
-          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-            <path d="M8 3v10M3 8h10" />
-          </svg>
-        </span>
-      </div>
-      {caption && <p className="text-[15px] text-slate">Every area of care, one honest place to start</p>}
-    </div>
-  );
-}
 
 export function About() {
   return (
     <section id="about" className="relative overflow-hidden bg-cloud pb-24 pt-24 md:pb-36 md:pt-36 px-site">
       <div className="mx-auto flex max-w-[78rem] flex-col items-center text-center">
         <FadeUp>
-          <Eyebrow>Before you begin</Eyebrow>
+          <Eyebrow>Why Optimum Wellness</Eyebrow>
         </FadeUp>
         <Statement />
 
         <FadeUp delay={0.1} className="mt-12 flex flex-col items-center gap-4">
           <div className="flex items-center">
-            {categories.slice(0, 5).map((c, i) => (
+            {categories.slice(0, 6).map((c, i) => (
               <motion.button
                 key={c.id}
                 onClick={() => scrollToTarget(`#${c.id}`)}
@@ -96,7 +40,7 @@ export function About() {
                 whileHover={{ y: -4, zIndex: 10 }}
                 viewport={inViewOnce}
                 transition={{ duration: 0.8, ease, delay: 0.2 + i * 0.07 }}
-                style={{ zIndex: 5 - i }}
+                style={{ zIndex: 6 - i }}
               >
                 <img src={c.card} alt="" className="h-full w-full object-cover" loading="lazy" />
               </motion.button>
@@ -107,7 +51,7 @@ export function About() {
               </svg>
             </span>
           </div>
-          <p className="text-[15px] text-slate">Every area of care, one honest place to start</p>
+          <p className="text-[15px] text-slate">Seven areas of care, one place to start</p>
         </FadeUp>
       </div>
 
@@ -116,22 +60,22 @@ export function About() {
           index={0}
           href="/faq"
           icon={<CareArt />}
-          title="Read by a real provider"
-          body={`Your intake goes to a licensed provider with ${partners.provider.name}, an independent physician group. If something needs a closer look, they'll ask.`}
+          title="Read by a licensed provider"
+          body={`Every intake is reviewed by a licensed provider affiliated with ${partners.provider.name}, an independent physician group.`}
         />
         <TrustCard
           index={1}
           href="/faq"
           icon={<PharmacyArt />}
-          title="A pharmacy you can name"
-          body={`If your provider prescribes treatment, ${partners.pharmacy.name} prepares it and sends it to your door in plain packaging.`}
+          title="Filled by a U.S. pharmacy"
+          body={`If a prescription is approved, it's fulfilled by ${partners.pharmacy.name} and shipped to you discreetly.`}
         />
         <TrustCard
           index={2}
           href="/#treatments"
           icon={<ClarityArt />}
           title="Nothing tucked away"
-          body="Every treatment says what it is, whether it's compounded and that side effects are possible. Individual results vary, and we'll always say so."
+          body="Plain-language information on every treatment, including what's compounded, possible side effects, and that individual results vary."
         />
       </div>
     </section>
@@ -139,7 +83,7 @@ export function About() {
 }
 
 /** Words fill from faint to solid as the reader scrolls; pills pop in as the fill reaches them. */
-export function Statement({ className = "" }: { className?: string }) {
+function Statement() {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const total = STATEMENT.length;
@@ -147,7 +91,7 @@ export function Statement({ className = "" }: { className?: string }) {
   return (
     <p
       ref={ref}
-      className={`display mt-8 max-w-[70rem] text-[clamp(1.85rem,4vw,4rem)] !leading-[1.16] text-navy ${className}`}
+      className="display mt-8 max-w-[70rem] text-[clamp(1.85rem,4vw,4rem)] !leading-[1.16] text-navy"
       aria-label={STATEMENT.filter((t) => typeof t === "string").join(" ")}
     >
       {STATEMENT.map((t, i) => {
@@ -258,7 +202,7 @@ const draw = (delay = 0) => ({
 });
 
 /** A cupped hand holding a heart: care first, with a small leaf for the wellness side of the brand. */
-export function CareArt() {
+function CareArt() {
   return (
     <svg viewBox="0 0 96 96" className="h-24 w-24 text-navy" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <motion.path d="M8 58h12v28H8" {...draw()} />
@@ -287,7 +231,7 @@ export function CareArt() {
   );
 }
 
-export function PharmacyArt() {
+function PharmacyArt() {
   return (
     <svg viewBox="0 0 96 96" className="h-24 w-24 text-navy" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <motion.path d="M14 38 48 22l34 16v34L48 88 14 72V38Z" {...draw()} />
@@ -301,7 +245,7 @@ export function PharmacyArt() {
   );
 }
 
-export function ClarityArt() {
+function ClarityArt() {
   return (
     <svg viewBox="0 0 96 96" className="h-24 w-24 text-navy" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <motion.path d="M24 10h34l14 14v58a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" {...draw()} />

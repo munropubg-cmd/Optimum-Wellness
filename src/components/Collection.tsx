@@ -1,18 +1,17 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { categories, links, productFacts, productPath, type Category, type Product } from "../data/content";
+import { categories, links, productPath, type Category, type Product } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
 import { ProductArt } from "./Artwork";
-import { SkincareSection } from "./Skincare";
 import { FadeUp, SplitReveal } from "./Reveal";
 import { Arrow, Button, Eyebrow, FdaShort, InfoTip, Price, StatusTag } from "./ui";
 
 /**
- * Weight Management uses the V2 layout (left title, image that fades into the section, feature cards).
- * Skincare has its own light two-column section (Skincare.tsx). Every other care area uses V1 (heading, then a slider of cards).
+ * The template's three layouts. Weight Management and Hair Loss use V2 (left title, image that fades into the section,
+ * feature cards). Hormone Therapy has its own section. Every other care area uses V1 (heading, then a slider of cards).
  */
-const V2_SECTIONS: string[] = [];
+const V2_SECTIONS = ["weight-management", "hair-loss"];
 
 /* ------------------------------------------------------------------ */
 /* Section                                                             */
@@ -27,7 +26,7 @@ export function CategorySection({ id }: { id: string }) {
   const props = { category, products, onDetails };
 
   let section: ReactNode;
-  if (id === "skincare") section = <SkincareSection {...props} />;
+  if (id === "hormone-therapy") section = <SectionHRT {...props} />;
   else if (V2_SECTIONS.includes(id)) section = <SectionV2 {...props} />;
   else section = <SectionV1 {...props} />;
 
@@ -59,41 +58,49 @@ function SectionHeading({ category, center = false, nowrap = !center }: { catego
 /* ------------------------------------------------------------------ */
 
 function SectionV1({ category, products, onDetails }: SectionProps) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+
   return (
     <motion.section
+      ref={ref}
       id={category.id}
       aria-labelledby={`${category.id}-title`}
-      data-tone="dark"
-      className="relative isolate overflow-hidden bg-night pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
+      className="relative isolate overflow-hidden bg-navy py-24 text-cloud md:py-32"
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}
     >
-      <SectionBackdrop category={category} />
+      {category.bgFit === "top" ? (
+        // Wide footage (e.g. the peptide helix) keeps its natural 16:9 scale at the top, then fades into navy.
+        <div
+          className="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[70svh] overflow-hidden"
+          style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 60%, transparent)", maskImage: "linear-gradient(to bottom, #000 60%, transparent)" }}
+        >
+          <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.08, opacity: 0 }, show: { scale: 1, opacity: 1, transition: { duration: 2.4, ease } } }}>
+            <BackgroundMedia category={category} />
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/15 to-transparent" />
+        </div>
+      ) : (
+        <>
+          <motion.div className="absolute inset-[-8%_0] -z-10" style={reduce ? undefined : { y: bgY }}>
+            <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.12 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
+              <BackgroundMedia category={category} />
+            </motion.div>
+          </motion.div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/85 via-navy/50 to-navy/25" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/30 via-navy/20 to-navy/90" />
+        </>
+      )}
 
       <div className="px-site">
         <SectionHeading category={category} />
       </div>
 
       <ProductSlider category={category} products={products} onDetails={onDetails} />
-
-      {/* HRT: after the cards, a centred closing line and the Order Labs button (brief: Order Labs in the HRT section) */}
-      {products.length > 1 && (category.note || category.secondary) && (
-        <div className="px-site">
-          <FadeUp className="mx-auto mt-20 flex max-w-3xl flex-col items-center text-center md:mt-28">
-            {category.note && (
-              <p className="text-[clamp(1.4rem,2.2vw,2rem)] leading-[1.25] tracking-[-0.03em] text-cloud/90">
-                {category.note} You can order labs online whenever you're ready.
-              </p>
-            )}
-            {category.secondary && (
-              <Button className="mt-8" variant="light" href={category.secondary.href}>
-                {category.secondary.label}
-              </Button>
-            )}
-          </FadeUp>
-        </div>
-      )}
     </motion.section>
   );
 }
@@ -152,8 +159,9 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
         ref={track}
         onScroll={measure}
         className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] pb-2 pl-[var(--gutter)] pr-[calc(var(--gutter)-1rem)] ${
-          products.length > 3 ? "min-[1060px]:[&>article]:w-[calc((100vw-2*var(--gutter)-2rem)/3.2)]" : "min-[1060px]:grid min-[1060px]:grid-cols-3 min-[1060px]:overflow-visible min-[1060px]:px-[var(--gutter)]"
-        }`}
+          // Three cards or fewer fill the row on desktop; longer lists stay a fixed-width slider, as in the template.
+          products.length > 3 ? "" : "min-[1060px]:[&>article]:w-0 min-[1060px]:[&>article]:flex-1"
+        } ${products.length === 1 ? "min-[1060px]:[&>article:nth-child(2)]:flex-[2]" : ""}`}
       >
         {products.map((p, i) => (
           <ProductCard key={p.slug} product={p} category={category} index={i} onDetails={() => onDetails(p)} />
@@ -162,7 +170,7 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
         {products.length === 1 && <LabCard category={category} index={1} />}
         {products.length === 2 && <GuideCard category={category} products={products} index={products.length} />}
         {/* keeps the gutter after the last card on the phone slider */}
-        <span aria-hidden className={`w-px shrink-0 ${products.length > 3 ? "min-[1060px]:[&>article]:w-[calc((100vw-2*var(--gutter)-2rem)/3.2)]" : "min-[1060px]:hidden"}`} />
+        <span aria-hidden className="w-px shrink-0" />
       </div>
 
       {state.overflow && (
@@ -177,7 +185,7 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
 }
 
 const CARD =
-  "group relative flex w-[320px] shrink-0 snap-start flex-col glass-card overflow-hidden rounded-[26px] p-5 md:w-[390px] md:p-6 min-[1060px]:w-auto";
+  "group relative flex w-[320px] shrink-0 snap-start flex-col tpl-card overflow-hidden rounded-[26px] p-5 md:w-[390px] md:p-6";
 const cardIn = (index: number) => ({
   hidden: { opacity: 0, y: 50 },
   show: { opacity: 1, y: 0, transition: { duration: 1.2, ease, delay: 0.3 + Math.min(index, 4) * 0.1 } },
@@ -257,9 +265,9 @@ const LAB_STEPS = [
 
 function LabCard({ category, index }: { category: Category; index: number }) {
   return (
-    <motion.article className={`${CARD} min-[1060px]:col-span-2`} variants={cardIn(index)}>
+    <motion.article className={`${CARD} md:w-[560px]`} variants={cardIn(index)}>
       <span className="w-fit rounded-full border border-cloud/25 bg-cloud/10 px-3 py-1 text-[12.5px] font-medium text-cloud">Labs come first</span>
-      <ol className="my-6 grid flex-1 content-center gap-2.5 min-[1060px]:my-3">
+      <ol className="my-6 grid flex-1 content-center gap-2.5">
         {LAB_STEPS.map(([title, body], i) => (
           <li key={title} className="flex items-start gap-4 rounded-[16px] border border-cloud/15 bg-white/10 p-4 md:p-5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cloud text-[14px] font-medium text-navy">{i + 1}</span>
@@ -291,7 +299,10 @@ function ProductCard({ product, category, index, onDetails }: { product: Product
       {/* Tag top left, safety info top right (full Not FDA-approved statement on hover or tap) */}
       <div className="relative z-20 flex items-center justify-between gap-2">
         <StatusTag product={product} />
-        <InfoTip product={product} />
+        <span className="flex min-w-0 items-center gap-2.5">
+          {product.form && <span className="line-clamp-2 text-right text-[12.5px] leading-tight text-cloud/70">{product.form}</span>}
+          <InfoTip product={product} />
+        </span>
       </div>
 
       <button
@@ -306,7 +317,7 @@ function ProductCard({ product, category, index, onDetails }: { product: Product
       <div className="relative">
         <h3 className="text-[23px] leading-tight tracking-[-0.03em]">{product.name}</h3>
         <p className="mt-1 text-[14.5px] text-cloud/70">
-          {productFacts(product)}
+          {product.kind}
         </p>
         <Price product={product} className="mt-3" />
       </div>
@@ -342,17 +353,32 @@ function DetailsButton({ onClick, className = "w-full" }: { onClick: () => void;
 /* ------------------------------------------------------------------ */
 
 function SectionV2({ category, products, onDetails }: SectionProps) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
+
   return (
     <motion.section
+      ref={ref}
       id={category.id}
       aria-labelledby={`${category.id}-title`}
-      data-tone="dark"
-      className="relative isolate overflow-clip bg-night pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
+      className="relative isolate overflow-hidden bg-steel pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}
     >
-      <SectionBackdrop category={category} />
+      {/* The image covers the top of the section only, then fades into the section colour. */}
+      <div
+        className="absolute inset-x-0 top-0 -z-10 h-[80svh] overflow-hidden md:h-[92svh]"
+        style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 45%, transparent)", maskImage: "linear-gradient(to bottom, #000 45%, transparent)" }}
+      >
+        <motion.div className="absolute inset-x-0 top-0 h-[116%]" style={reduce ? undefined : { y: bgY }}>
+          <BackgroundMedia category={category} />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-steel/60 via-steel/35 to-steel/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-steel/60 via-steel/15 to-transparent" />
+      </div>
 
       {/* Eyebrow and heading sit on the left, lined up with the cards below. */}
       <div className="px-site">
@@ -365,7 +391,11 @@ function SectionV2({ category, products, onDetails }: SectionProps) {
 
       <div className="px-site">
         <div className="mx-auto mt-28 max-w-[1280px] md:mt-60">
-          <WeightGrid category={category} products={products} onDetails={onDetails} />
+          {category.id === "hair-loss" ? (
+            <HairGrid category={category} products={products} onDetails={onDetails} />
+          ) : (
+            <WeightGrid category={category} products={products} onDetails={onDetails} />
+          )}
           <p className="mx-auto mt-8 max-w-2xl text-center text-[13px] leading-relaxed text-cloud/60">
             Completing an intake does not guarantee treatment. Prescriptions are issued only when a licensed provider determines they are clinically
             appropriate. Individual results vary.
@@ -381,7 +411,7 @@ function FeatureCard({ children, className = "", index = 0, style }: { children:
   return (
     <motion.div
       className={`relative overflow-hidden rounded-[28px] border border-cloud/10 backdrop-blur-xl ${className}`}
-      style={{ background: "linear-gradient(180deg, rgba(46,50,44,0.42) 0%, rgba(29,24,20,0.72) 100%)", ...style }}
+      style={{ background: "linear-gradient(180deg, rgba(29,24,20,0.42) 0%, rgba(29,24,20,0.72) 100%)", ...style }}
       variants={{ hidden: { opacity: 0, y: 60 }, show: { opacity: 1, y: 0, transition: { duration: 1.2, ease, delay: 0.25 + index * 0.12 } } }}
     >
       {children}
@@ -398,7 +428,7 @@ const GLOW = "radial-gradient(50% 50% at 50% 70%, rgba(235,203,130,0.55), rgba(2
  */
 function WeightGrid({ category, products, onDetails }: SectionProps) {
   const reduce = useReducedMotion();
-  const useVideo = !reduce && canPlayAlphaWebm();
+  const useVideo = false; // the rotating film shows the old green vial; the still vials swap instead until a brown one is made
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -525,8 +555,8 @@ function RotatingVial({ onFacing, label }: { onFacing: (i: number) => void; labe
 
 // Portrait for the "Reviewed by a licensed provider" card. Drop the final transparent PNG/WebP here;
 // until it exists the HRT cut-out is shown instead.
-const WEIGHT_PORTRAIT = "/images/people/weight-portrait.webp";
-const PORTRAIT_FALLBACK = "/images/people/hrt-person.webp";
+const WEIGHT_PORTRAIT = "/images/people/person-review.webp";
+const PORTRAIT_FALLBACK = "/images/people/person-hormones.webp";
 
 /** Informative card, after the hers "Biological Age" card: headline, framed panel with a cut-out portrait, headline. */
 function ReviewCard({ index }: { index: number }) {
@@ -541,7 +571,7 @@ function ReviewCard({ index }: { index: number }) {
 
       <div
         className="relative mt-5 h-[400px] w-[min(100%,300px)] overflow-hidden rounded-[24px] border border-cloud/15"
-        style={{ background: "linear-gradient(180deg, rgba(235,203,130,0.22) 0%, rgba(46,50,44,0.85) 70%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(235,203,130,0.22) 0%, rgba(29,24,20,0.85) 70%)" }}
       >
         <div className="relative z-10 px-5 pt-5 text-left">
           <p className="text-center text-[12.5px] text-cloud/70">Your intake</p>
@@ -620,7 +650,7 @@ function SupportCard({ index, intakeUrl }: { index: number; intakeUrl: string })
       <div className="relative mt-4 w-full min-h-[380px] flex-1">
         <div aria-hidden className="absolute left-1/2 top-[45%] h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky/25 blur-3xl" />
         <motion.img
-          src="/images/people/weight-figure.webp"
+          src="/images/people/person-weight.webp"
           alt=""
           loading="lazy"
           className="absolute left-1/2 top-0 h-full w-auto max-w-none select-none"
@@ -657,47 +687,259 @@ function SupportCard({ index, intakeUrl }: { index: number; intakeUrl: string })
   );
 }
 
+/** Frosted glass pill button, for buttons that sit over product imagery. */
+function GlassButton({ href, onClick, children }: { href?: string; onClick?: () => void; children: ReactNode }) {
+  const Tag = href ? "a" : "button";
+  return (
+    <Tag
+      {...(href ? { href, target: "_blank", rel: "noopener" } : { onClick, type: "button" as const })}
+      className="group inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-3 sm:w-[11.5rem] sm:flex-none whitespace-nowrap rounded-full border border-cloud/30 bg-cloud/15 px-3 font-label sm:px-5 text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.02em] sm:tracking-[0.07em] text-cloud shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-colors duration-500 ease-expo hover:bg-cloud hover:text-navy"
+    >
+      {children}
+      <Arrow className="hidden h-3 w-3 shrink-0 sm:block transition-transform duration-500 ease-expo group-hover:translate-x-1" />
+    </Tag>
+  );
+}
+
+type HairCardProps = { product: Product; index: number; intakeUrl: string; onDetails: () => void; className?: string };
+
+/** Large vial centred low in the card; about a third of it runs off the bottom edge. */
+function HairVial({ product, onDetails, className }: { product: Product; onDetails: () => void; className: string }) {
+  return (
+    <button onClick={onDetails} aria-label={`Details for ${product.name}`} className={`group absolute left-1/2 -translate-x-1/2 ${className}`}>
+      <div aria-hidden className="absolute inset-0" style={{ background: GLOW }} />
+      <ProductArt product={product} className="relative h-full w-full transition-transform duration-[1200ms] ease-expo group-hover:-translate-y-3" />
+    </button>
+  );
+}
+
+/**
+ * Hair Loss product card, a diagonal layout. Name and details read from the top left, the vial stands in the centre,
+ * and two equal-width actions sit bottom left (Learn more) and bottom right (Get started), so nothing covers the label.
+ */
+function HairCard({ product: p, index, intakeUrl, onDetails, className = "" }: HairCardProps) {
+  return (
+    <FeatureCard index={index} className={`min-h-[600px] p-7 md:min-h-[460px] md:p-9 ${className}`}>
+      <div className="relative z-10 md:max-w-[55%]">
+        <div className="flex items-center gap-2">
+          <StatusTag product={p} />
+          <InfoTip product={p} align="left" />
+        </div>
+        <h3 className="mt-3 text-[clamp(2rem,3vw,2.9rem)] leading-[1] tracking-[-0.045em]">{p.name}</h3>
+        <p className="mt-2 text-[15px] leading-snug text-cloud/75">{p.kind}</p>
+        <p className="mt-1 text-[13px] text-cloud/60">{p.form}</p>
+        <FdaShort product={p} className="mt-3 max-w-[10.5rem] leading-snug" />
+      </div>
+      <HairVial product={p} onDetails={onDetails} className="bottom-[4%] h-[56%] w-full md:bottom-[-24%] md:h-[92%] md:w-[120%]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/70 to-transparent" />
+      <div className="absolute inset-x-7 bottom-7 z-10 flex items-end justify-between gap-3 md:inset-x-9">
+        <GlassButton onClick={onDetails}>Learn more</GlassButton>
+        <GlassButton href={intakeUrl}>Start treatment</GlassButton>
+      </div>
+    </FeatureCard>
+  );
+}
+
+const HAIR_GOALS_IMAGE = "/images/gen/care-hair-8k.webp";
+const HAIR_GOALS = ["Thinning at the crown", "A receding hairline", "More shedding than usual", "Not sure yet"];
+
+/** Hair Loss V2: two product cards stacked on the left, a tall "what brings you in" card on the right, and the third product across the row below. */
+function HairGrid({ category, products, onDetails }: SectionProps) {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-3">
+        {products.slice(0, 2).map((p, i) => (
+          <HairCard key={p.slug} index={i} product={p} intakeUrl={category.intakeUrl} onDetails={() => onDetails(p)} />
+        ))}
+      </div>
+
+      <FeatureCard index={2} className="flex min-h-[560px] flex-col p-7 md:p-9" style={{ background: "#1D1814" }}>
+        <img src={HAIR_GOALS_IMAGE} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 40%" }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/20 to-navy/80" />
+        <div className="relative">
+          <h3 className="text-[clamp(2rem,3vw,2.9rem)] leading-[1.02] tracking-[-0.045em]">
+            What would you like
+            <br />
+            help <em className="font-serif text-[1.1em] tracking-[-0.02em]">with?</em>
+          </h3>
+          <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-cloud/80">Pick what fits best. Your intake goes to a licensed provider, who reviews your options with you.</p>
+        </div>
+        <div className="relative mt-auto flex flex-col items-end gap-2 pt-10">
+          {HAIR_GOALS.map((g, i) => (
+            <motion.a
+              key={g}
+              href={category.intakeUrl}
+              target="_blank"
+              rel="noopener"
+              className="group inline-flex items-center gap-3 rounded-full border border-cloud/20 bg-navy/45 px-5 py-3 text-[15px] backdrop-blur-md transition-colors duration-500 hover:border-lime hover:bg-lime hover:text-navy"
+              variants={{ hidden: { opacity: 0, x: 30 }, show: { opacity: 1, x: 0, transition: { duration: 0.9, ease, delay: 0.7 + i * 0.08 } } }}
+            >
+              {g}
+              <Arrow className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-1" />
+            </motion.a>
+          ))}
+        </div>
+      </FeatureCard>
+
+      {products.slice(2).map((p, i) => (
+        <HairCard key={p.slug} index={3 + i} product={p} intakeUrl={category.intakeUrl} onDetails={() => onDetails(p)} className="md:col-span-2" />
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* HRT: gradient section, person cut-out inside an animated lab arc,    */
+/* the treatment slider, then a centred closing line                    */
+/* ------------------------------------------------------------------ */
+
+// Cut from our own studio portrait by scripts/cut-people.py.
+const HRT_PERSON = "/images/people/person-hormones.webp";
+
+function SectionHRT({ category, products, onDetails }: SectionProps) {
+  const stage = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end end"] });
+  const arc = useTransform(scrollYProgress, [0.1, 0.85], [0, 1]);
+  const personY = useTransform(scrollYProgress, [0, 1], ["6%", "0%"]);
+
+  return (
+    <motion.section
+      id={category.id}
+      aria-labelledby={`${category.id}-title`}
+      className="relative isolate overflow-hidden pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
+      style={{ background: "linear-gradient(180deg, #1D1814 0%, #2A231C 35%, #3B3126 68%, #54452F 100%)" }}
+      initial="hidden"
+      whileInView="show"
+      viewport={inViewOnce}
+    >
+      <div className="relative z-10 px-site">
+        <SectionHeading category={category} center />
+      </div>
+
+      {/* Stage: the person rises right under the heading, inside a large arc */}
+      <div ref={stage} className="relative mx-auto -mt-6 h-[min(120vw,780px)] max-w-[1120px] px-site md:-mt-20">
+        <svg viewBox="0 0 1000 560" className="absolute inset-x-0 bottom-0 mx-auto w-[min(100%,1080px)] overflow-visible" aria-hidden>
+          <defs>
+            <radialGradient id="hrt-disc" cx="0.5" cy="1" r="1">
+              <stop offset="0" stopColor="#F3DFA8" stopOpacity="0.34" />
+              <stop offset="0.7" stopColor="#F3DFA8" stopOpacity="0.2" />
+              <stop offset="1" stopColor="#F3DFA8" stopOpacity="0.12" />
+            </radialGradient>
+            <path id="hrt-arc-label" d="M676 165A432 432 0 0 1 928 500" />
+          </defs>
+          {/* faint rings radiating from the arc */}
+          {[470, 560, 660, 770, 890, 1020].map((r, i) => (
+              <motion.circle
+                key={r}
+                cx="500"
+                cy="560"
+                r={r}
+                fill="none"
+                stroke="#F3DFA8"
+                strokeWidth="1.2"
+                initial={{ opacity: 0 }}
+                animate={reduce ? { opacity: 0.16 - i * 0.02 } : { opacity: [0.2 - i * 0.025, 0.07, 0.2 - i * 0.025] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: i * 0.6 }}
+              />
+            ))}
+          {/* soft disc behind the person */}
+          <circle cx="500" cy="560" r="292" fill="url(#hrt-disc)" />
+          {/* thin full arc */}
+          <path d="M100 560A400 400 0 0 1 900 560" fill="none" stroke="#F6F2EB" strokeOpacity="0.55" strokeWidth="2" />
+          {/* bold highlighted stretch on the upper right, drawn as you scroll */}
+          <motion.path
+            d="M650 189A400 400 0 0 1 860 385"
+            fill="none"
+            stroke="#F6F2EB"
+            strokeWidth="11"
+            strokeLinecap="round"
+            style={{ pathLength: reduce ? 1 : arc, filter: "drop-shadow(0 0 12px rgba(243,223,168,0.7))" }}
+          />
+          <text fontFamily="Inter, sans-serif" fontSize="31" letterSpacing="0.2" fill="#F6F2EB">
+            <textPath href="#hrt-arc-label" startOffset="2%">
+              Guided by your labs
+            </textPath>
+          </text>
+        </svg>
+
+        <motion.img
+          src={HRT_PERSON}
+          alt=""
+          loading="lazy"
+          className="absolute bottom-0 left-1/2 h-[70%] w-auto max-w-none select-none sm:h-[89%]"
+          style={{
+            x: "-53%",
+            y: reduce ? 0 : personY,
+            WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 92%), linear-gradient(to right, transparent, #000 24%)",
+            WebkitMaskComposite: "source-in",
+            maskImage: "linear-gradient(to bottom, #000 62%, transparent 92%), linear-gradient(to right, transparent, #000 24%)",
+            maskComposite: "intersect",
+          }}
+          draggable={false}
+        />
+
+        {/* floating notes around the person */}
+        <FloatChip className="left-[4%] top-[44%] md:left-[9%]" delay={0.9}>
+          Provider evaluation
+        </FloatChip>
+        <FloatChip className="right-[3%] top-[16%] md:right-[6%]" delay={1.1} lime>
+          Labs, where appropriate
+        </FloatChip>
+
+        <a
+          href={category.intakeUrl}
+          target="_blank"
+          rel="noopener"
+          className="group absolute bottom-[25%] left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-cloud/30 bg-cloud/15 px-5 py-3 text-[15px] font-medium text-cloud shadow-[0_14px_30px_-10px_rgba(29,24,20,0.5)] backdrop-blur-md transition-colors duration-500 hover:bg-cloud hover:text-navy sm:bottom-[24%]"
+        >
+          Is hormone therapy right for me?
+          <Arrow className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      {/* Cards rise over the bottom of the stage. */}
+      <ProductSlider category={category} products={products} onDetails={onDetails} className="relative z-10 -mt-[26%] sm:-mt-56" />
+
+      {/* Closing line, centred, with one button. The gutter sits outside the width cap: on wide screens
+          the gutter grows, and inside the cap it squeezed the line into a narrow column. */}
+      <div className="px-site">
+      <FadeUp className="mx-auto mt-20 max-w-3xl text-center md:mt-28">
+        <p className="text-[clamp(1.45rem,2.3vw,2.1rem)] leading-[1.25] tracking-[-0.03em] text-cloud/90">
+          {category.note} Order your labs online, before or during your intake.
+        </p>
+        {category.secondary && (
+          <Button className="mt-8" variant="light" href={category.secondary.href}>
+            {category.secondary.label}
+          </Button>
+        )}
+      </FadeUp>
+      </div>
+    </motion.section>
+  );
+}
+
+function FloatChip({ children, className, delay, lime = false }: { children: ReactNode; className: string; delay: number; lime?: boolean }) {
+  return (
+    <motion.span
+      className={`absolute z-10 hidden items-center gap-2 rounded-full border border-cloud/20 bg-navy/50 px-4 py-2.5 text-[14px] backdrop-blur-md sm:inline-flex ${className}`}
+      variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 1, ease, delay } } }}
+    >
+      <motion.span
+        className="inline-flex items-center gap-2"
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay }}
+      >
+        <span className={`h-2 w-2 rounded-full ${lime ? "bg-lime" : "bg-sky"}`} />
+        {children}
+      </motion.span>
+    </motion.span>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Shared                                                              */
 /* ------------------------------------------------------------------ */
-
-/**
- * One backdrop for every dark treatment section, so they all read the same: the photo or film covers the top of the
- * section with a slow parallax under neutral scrims, then melts into a blurred copy of itself that runs behind the cards.
- * That copy is what gives the glass cards something real to blur.
- */
-function SectionBackdrop({ category }: { category: Category }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-  return (
-    <>
-    <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
-      <img src={category.still} alt="" loading="lazy" className="h-full w-full scale-125 object-cover blur-[56px] saturate-[1.1]" style={{ objectPosition: category.focus }} />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black/45" />
-    </div>
-    <div
-      ref={ref}
-      aria-hidden
-      className="absolute inset-x-0 top-0 -z-10 h-[86svh] overflow-hidden md:h-[96svh]"
-      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)", maskImage: "linear-gradient(to bottom, #000 55%, transparent)" }}
-    >
-      <motion.div className="absolute inset-[-8%_0]" style={reduce ? undefined : { y }}>
-        <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.1 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
-          <BackgroundMedia category={category} />
-        </motion.div>
-      </motion.div>
-      {/* Scrims only where text sits, so the photo keeps its colour: a soft pool behind the heading (top left),
-          a light lift at the very top for the header bar, and a fade toward the cards. Phones get a gentle even wash. */}
-      <div className="absolute inset-0 bg-black/25 md:hidden" />
-      <div className="absolute inset-0 hidden bg-[radial-gradient(58%_50%_at_10%_16%,rgba(0,0,0,0.5),rgba(0,0,0,0.18)_55%,rgba(0,0,0,0)_80%)] md:block" />
-      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/40 via-black/10 via-35% to-transparent to-60% md:block" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-transparent" />
-    </div>
-    </>
-  );
-}
 
 /** Plays the category's loop only while the section is on screen, to keep the page light. */
 function BackgroundMedia({ category }: { category: Category }) {

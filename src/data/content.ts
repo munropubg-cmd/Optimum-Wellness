@@ -51,9 +51,9 @@ export const seal = {
 export const media = {
   heroVideo: "/videos/hero.mp4?v=9", // cut by scripts/edit-hero-video.py from scripts/hero-shots.json
   heroPoster: "/images/stock/hero-poster.webp?v=9",
-  howItWorks: "/images/how-it-works-bg.jpg",
-  footer: "/images/banners/5.jpg",
-  founder: "/images/founder-placeholder.webp",
+  howItWorks: "/images/gen/hiw-calm.jpg",
+  footer: "/images/gen/sec-hrt.webp",
+  founder: "/images/gen/area-hrt-arms.webp",
 };
 
 export type ProductVisual = "liquid" | "tablet" | "cream" | "gel" | "foam" | "spray" | "patch";
