@@ -125,7 +125,7 @@ function SkinCard({ product, index, intakeUrl, onDetails }: { product: Product; 
           <img src={product.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.05]" />
         ) : (
           // Until a product photo is generated: the pack on a soft studio backdrop, filling the panel.
-          <span className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_35%,#FFFFFF_0%,#E3EDF9_55%,#C9DCF0_100%)]">
+          <span className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_35%,#FFFFFF_0%,#EDE6DA_55%,#DDD0BA_100%)]">
             <ProductArt product={product} className="absolute inset-[6%] h-[88%] w-[88%] transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.06]" />
           </span>
         )}

@@ -1,9 +1,9 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { media } from "../data/content";
+import { categories, media, type Category } from "../data/content";
 import { ease } from "../lib/motion";
+import { ProductArt } from "./Artwork";
 import { SplitReveal } from "./Reveal";
-import { openStart } from "../lib/start";
 import { Arrow } from "./ui";
 
 // No punctuation in the heading; the H1 carries the search phrase "telehealth care".
@@ -60,13 +60,18 @@ export function Hero() {
             {DESCRIPTION}
           </motion.p>
         </motion.div>
-        <motion.div className="flex w-full justify-center" {...enter(1)}>
-          <HeroButton />
-        </motion.div>
+        {/* Seven treatment tiles: one row on desktop, 4 + 3 on tablets, two across on phones */}
+        <motion.ul className="mt-10 grid w-full grid-cols-2 gap-2 md:grid-cols-12 md:gap-2.5 xl:grid-cols-7" aria-label="Treatments" {...enter(1)}>
+          {categories.map((c, i) => (
+            <li key={c.id} className={`xl:col-span-1 ${i < 4 ? "md:col-span-3" : i < 6 ? "md:col-span-4" : "col-span-2 md:col-span-4"}`}>
+              <TreatmentTile category={c} />
+            </li>
+          ))}
+        </motion.ul>
 
         {/* Trust strip, set small in mono caps */}
         <motion.ul
-          className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.06em] text-white/75 md:mt-10 md:gap-x-10 md:text-[12.5px]"
+          className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.06em] text-white/75 md:mt-7 md:gap-x-10 md:text-[12.5px]"
           {...enter(1.1)}
         >
           {TRUST.map((t) => (
@@ -79,29 +84,24 @@ export function Hero() {
   );
 }
 
-/**
- * The hero's one call to action: a wide white capsule. The label sits centred; a teal disc (the brand colour) carries the arrow
- * on the right and slides across on hover while the label rolls up.
- */
-function HeroButton() {
+/** One care area: its pack, name and "Start", opening that area's own intake. */
+function TreatmentTile({ category }: { category: Category }) {
   return (
     <a
-      href="#start"
-      onClick={(e) => {
-        e.preventDefault();
-        openStart();
-      }}
-      className="group relative flex h-[54px] w-full max-w-[360px] items-center justify-center overflow-hidden rounded-full bg-white pl-8 pr-[64px] text-navy shadow-[0_18px_50px_-20px_rgba(0,0,0,0.55)] transition-colors duration-500 ease-expo hover:bg-cloud md:h-[56px] md:max-w-[400px]"
+      href={category.intakeUrl}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Start ${category.name} intake`}
+      className="group flex h-full items-center gap-2.5 rounded-[16px] border border-cloud/15 bg-navy/45 p-2 pr-3 text-left backdrop-blur-xl transition-colors duration-500 ease-expo hover:border-lime/60 hover:bg-navy/65"
     >
-      <span aria-hidden className="absolute inset-0 translate-x-[-120%] bg-gradient-to-r from-transparent via-lime/15 to-transparent transition-transform duration-[1200ms] ease-expo group-hover:translate-x-[120%]" />
-      <span className="relative block overflow-hidden text-[14px] font-medium uppercase tracking-[0.08em] md:text-[15px]">
-        <span className="block transition-transform duration-500 ease-expo group-hover:-translate-y-full">See if I qualify</span>
-        <span aria-hidden className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-expo group-hover:translate-y-0">
-          See if I qualify
-        </span>
+      <span className="grid h-12 w-11 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-cloud/15 md:h-14 md:w-[50px]">
+        <ProductArt product={category.products[0]} className="h-[92%] w-full transition-transform duration-700 ease-expo group-hover:scale-110" />
       </span>
-      <span className="absolute right-1.5 top-1/2 grid h-[42px] w-[42px] -translate-y-1/2 place-items-center rounded-full bg-lime text-white transition-transform duration-700 ease-expo group-hover:rotate-[-45deg] md:h-[44px] md:w-[44px]">
-        <Arrow className="h-3.5 w-3.5" />
+      <span className="min-w-0">
+        <span className="block whitespace-nowrap text-[13.5px] font-medium leading-tight tracking-[-0.01em] text-cloud md:text-[14.5px]">{category.short}</span>
+        <span className="mt-1 flex items-center gap-1.5 text-[12px] text-cloud/75 transition-colors duration-500 group-hover:text-lime">
+          Start <Arrow direction="up-right" className="h-2.5 w-2.5" />
+        </span>
       </span>
     </a>
   );

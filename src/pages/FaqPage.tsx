@@ -26,7 +26,7 @@ export function FaqPage() {
         </motion.p>
       </header>
       <FAQ id="essentials" items={requiredFaqs} heading={"The things worth\nknowing *first.*"} showAllLink={false} />
-      <div className="bg-white">
+      <div className="bg-paper">
         <FAQ id="more" items={moreFaqs} heading={"Intake, labs and\neverything *after.*"} showAllLink={false} />
       </div>
     </main>

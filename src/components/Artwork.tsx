@@ -32,7 +32,7 @@ const LABELLED = new Set([
 
 const VIALS = { liquid: "/images/products/vial-liquid.webp", tablet: "/images/products/vial-tablet.webp" };
 
-/** Photographed navy vial with a blank label; the label text is typeset on top. */
+/** Photographed vial with a blank label; the label text is typeset on top. */
 function LabelledVial({ product, className }: { product: Product; className: string }) {
   const src = VIALS[product.visual === "tablet" ? "tablet" : "liquid"];
   const name = product.name.replace(/^Compounded /, "");

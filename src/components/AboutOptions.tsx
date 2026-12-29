@@ -31,21 +31,21 @@ const CARDS: { title: string; badge: string; line: string; visual: "phone" | "pe
     badge: "At your own pace",
     line: "Answer a few questions about your health from any device, whenever it suits you.",
     visual: "phone",
-    tint: "#DFEAF7",
+    tint: "#EDE6DA",
   },
   {
     title: "Provider review",
     badge: "Licensed provider",
     line: `A licensed provider with ${partners.provider.name} reads your intake before anything is prescribed.`,
     visual: "person",
-    tint: "#DDF1ED",
+    tint: "#EFE3CB",
   },
   {
     title: "Licensed pharmacy",
     badge: "Ships discreetly",
     line: `If you're prescribed treatment, ${partners.pharmacy.name} prepares it and ships it to your door.`,
     visual: "vial",
-    tint: "#E6E9F4",
+    tint: "#E6E4DB",
   },
 ];
 
@@ -82,7 +82,7 @@ export function IntroInline() {
               <motion.span
                 key={pi}
                 aria-hidden
-                className="mx-[0.12em] inline-grid h-[0.82em] w-[1.7em] translate-y-[0.1em] place-items-center rounded-full bg-[#DDF1ED] align-baseline text-cobalt"
+                className="mx-[0.12em] inline-grid h-[0.82em] w-[1.7em] translate-y-[0.1em] place-items-center rounded-full bg-[#EFE3CB] align-baseline text-cobalt"
                 variants={pop}
               >
                 <PulseIcon />
@@ -116,13 +116,13 @@ export function IntroInline() {
             <div className="relative mt-6 h-[340px] w-full md:h-[380px]">
               <CardVisual kind={c.visual} />
               <motion.span
-                className="absolute bottom-[16%] left-[6%] z-10 flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-3.5 py-2 text-[12.5px] font-medium text-navy shadow-[0_14px_30px_-14px_rgba(13,42,71,0.45)] backdrop-blur-xl"
+                className="absolute bottom-[16%] left-[6%] z-10 flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-3.5 py-2 text-[12.5px] font-medium text-navy shadow-[0_14px_30px_-14px_rgba(29,24,20,0.45)] backdrop-blur-xl"
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={inViewOnce}
                 transition={{ duration: 0.8, ease, delay: 0.5 + i * 0.12 }}
               >
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-lime text-white">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-lime text-navy">
                   <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                     <path d="m2.5 6.2 2.3 2.3 4.7-5" />
                   </svg>

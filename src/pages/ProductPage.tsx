@@ -49,7 +49,7 @@ export function ProductPage() {
         eyebrow="More areas of care"
         heading={"Care for the rest\nof *you.*"}
         intro="Each area has its own private intake, read by a licensed provider before anything is prescribed."
-        className="bg-white py-24 md:py-36"
+        className="bg-paper py-24 md:py-36"
       />
       <FAQ id="product-faq" items={productFaqs(product)} heading={"Your questions,\n*answered.*"} />
     </main>
@@ -136,7 +136,7 @@ function ProductHero({ product, category }: { product: Product; category: Catego
         <div className="md:sticky md:top-28 md:self-start">
           <motion.div
             className="relative aspect-[4/4.3] overflow-hidden rounded-[28px]"
-            style={{ background: "radial-gradient(120% 90% at 50% 30%, #FFFFFF 0%, #E3EAF6 45%, #B9CBEA 100%)" }}
+            style={{ background: "radial-gradient(120% 90% at 50% 30%, #FFFFFF 0%, #EFE8DB 45%, #D6C7AD 100%)" }}
             initial={{ opacity: 0, y: 30, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1.1, ease, delay: 0.15 }}
@@ -147,7 +147,7 @@ function ProductHero({ product, category }: { product: Product; category: Catego
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <ProductArt product={product} className="h-full w-full drop-shadow-[0_34px_40px_rgba(13,42,71,0.28)]" />
+              <ProductArt product={product} className="h-full w-full drop-shadow-[0_34px_40px_rgba(29,24,20,0.28)]" />
             </motion.div>
             <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-[13px] font-medium text-navy backdrop-blur-md">
               <span className={`h-1.5 w-1.5 rounded-full ${product.compounded ? "bg-lime" : "bg-cobalt"}`} />
@@ -190,7 +190,7 @@ function ProductHero({ product, category }: { product: Product; category: Catego
             <ul className="mt-7 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {PERKS.map((p) => (
                 <li key={p.label} className="flex items-center gap-3 text-[15px] text-ink/85">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-cobalt shadow-[0_6px_16px_-10px_rgba(13,42,71,0.4)]">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-cobalt shadow-[0_6px_16px_-10px_rgba(29,24,20,0.4)]">
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
                       <path d={p.icon} />
                     </svg>
@@ -214,7 +214,7 @@ function ProductHero({ product, category }: { product: Product; category: Catego
               href={category.intakeUrl}
               target="_blank"
               rel="noopener"
-              className="group mt-6 flex h-14 w-full items-center justify-center gap-3 rounded-full bg-lime font-label text-[14px] font-medium uppercase tracking-[0.07em] text-white transition-colors duration-500 ease-expo hover:bg-navy hover:text-cloud"
+              className="group mt-6 flex h-14 w-full items-center justify-center gap-3 rounded-full bg-lime font-label text-[14px] font-medium uppercase tracking-[0.07em] text-navy transition-colors duration-500 ease-expo hover:bg-navy hover:text-cloud"
             >
               Start treatment
               <Arrow className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-1" />
@@ -319,7 +319,7 @@ function Accordion({ title, children, defaultOpen = false }: { title: string; ch
 function Steps({ category }: { category: Category }) {
   const actions = ["Complete your intake", "Provider review", "Start your program"];
   return (
-    <section className="bg-white px-site py-24 md:py-32">
+    <section className="bg-paper px-site py-24 md:py-32">
       <div className="mx-auto max-w-[1280px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -377,7 +377,7 @@ function WhyBrand({ product }: { product: Product }) {
       title: "A provider who reads it all",
       body: "A licensed provider reviews your history, medications and goals before deciding on any treatment.",
       ui: (
-        <div className="w-[min(100%,250px)] rounded-[18px] bg-white p-4 shadow-[0_20px_40px_-24px_rgba(13,42,71,0.45)]">
+        <div className="w-[min(100%,250px)] rounded-[18px] bg-white p-4 shadow-[0_20px_40px_-24px_rgba(29,24,20,0.45)]">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-lime/30 px-2.5 py-1 text-[12px] text-navy">
             <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="M2 6.5 5 9l5-6" />
@@ -402,7 +402,7 @@ function WhyBrand({ product }: { product: Product }) {
       ui: (
         <div className="w-[min(100%,250px)] space-y-2">
           {["Prescription received", "Prepared by the pharmacy", "Shipped discreetly"].map((t, i) => (
-            <div key={t} className="flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[0_14px_30px_-22px_rgba(13,42,71,0.45)]">
+            <div key={t} className="flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[0_14px_30px_-22px_rgba(29,24,20,0.45)]">
               <span className={`h-2 w-2 rounded-full ${i < 2 ? "bg-cobalt" : "bg-navy/20"}`} />
               <span className={`text-[13.5px] ${i < 2 ? "text-navy" : "text-slate"}`}>{t}</span>
             </div>
@@ -414,7 +414,7 @@ function WhyBrand({ product }: { product: Product }) {
       title: "Ongoing provider support",
       body: "Message your care team through the patient portal whenever something comes up.",
       ui: (
-        <div className="w-[min(100%,250px)] rounded-[18px] bg-white p-4 shadow-[0_20px_40px_-24px_rgba(13,42,71,0.45)]">
+        <div className="w-[min(100%,250px)] rounded-[18px] bg-white p-4 shadow-[0_20px_40px_-24px_rgba(29,24,20,0.45)]">
           <div className="flex items-center gap-2">
             <span className="grid h-7 w-7 place-items-center rounded-full bg-navy font-serif text-[14px] italic text-cloud">V</span>
             <span className="text-[13px] text-navy">Care team</span>
@@ -464,7 +464,7 @@ function Related({ product, category }: { product: Product; category: Category }
   const others = category.products.filter((p) => p.slug !== product.slug);
   if (!others.length) return null;
   return (
-    <section className="bg-white px-site py-24 md:py-32">
+    <section className="bg-paper px-site py-24 md:py-32">
       <div className="mx-auto max-w-[1280px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -489,11 +489,11 @@ function Related({ product, category }: { product: Product; category: Category }
               className="group flex flex-col overflow-hidden rounded-[24px] bg-mist"
               variants={{ hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 1, ease, delay: i * 0.1 } } }}
             >
-              <div className="relative aspect-[4/3]" style={{ background: "radial-gradient(90% 80% at 50% 35%, #FFFFFF 0%, #E3EAF6 60%, #CBD8EE 100%)" }}>
+              <div className="relative aspect-[4/3]" style={{ background: "radial-gradient(90% 80% at 50% 35%, #FFFFFF 0%, #EFE8DB 60%, #DDD0BA 100%)" }}>
                 <div className="absolute inset-[10%]">
                   <ProductArt
                     product={p}
-                    className="h-full w-full drop-shadow-[0_24px_30px_rgba(13,42,71,0.22)] transition-transform duration-[1200ms] ease-expo group-hover:-translate-y-2"
+                    className="h-full w-full drop-shadow-[0_24px_30px_rgba(29,24,20,0.22)] transition-transform duration-[1200ms] ease-expo group-hover:-translate-y-2"
                   />
                 </div>
               </div>

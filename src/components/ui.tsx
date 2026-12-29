@@ -10,33 +10,30 @@ import { needsFdaNote, type Product } from "../data/content";
  * Optimum Wellness logo, cut from the client's supplied artwork (brief section 6): the shield and the
  * OptimumWellness wordmark only. "Certified Dr. Care" and the category line are deliberately left off.
  * `horizontal` = shield beside the wordmark (header). `stacked` = shield above the wordmark (preloader, footer).
- * On dark backgrounds the wordmark switches to white; the shield keeps its own colours.
+ * Gold shield everywhere: cream name on dark backgrounds, dark brown name on light ones (scripts/recolor-gold.py).
  * TODO: swap for the client's original SVG files and horizontal lockup when they arrive.
  */
 export function Logo({
   onDark = false,
   layout = "horizontal",
   className = "h-7",
-  mono = false,
 }: {
   onDark?: boolean;
   layout?: "horizontal" | "stacked";
   className?: string;
   animate?: boolean;
-  /** All-white version (shield and wordmark), for use over photos and video. */
-  mono?: boolean;
 }) {
   if (layout === "stacked") {
     return (
       <span role="img" aria-label="Optimum Wellness" className={`inline-flex flex-col items-center gap-[12%] ${className}`}>
-        <img src="/brand/shield.webp" alt="" className="h-[62%] w-auto" draggable={false} />
+        <img src={onDark ? "/brand/shield-dark.webp" : "/brand/shield.webp"} alt="" className="h-[62%] w-auto" draggable={false} />
         <img src={onDark ? "/brand/wordmark-white.webp" : "/brand/wordmark.webp"} alt="" className="h-[26%] w-auto" draggable={false} />
       </span>
     );
   }
   return (
     <img
-      src={mono ? "/brand/logo-horizontal-mono.webp" : onDark ? "/brand/logo-horizontal-white.webp" : "/brand/logo-horizontal.webp"}
+      src={onDark ? "/brand/logo-horizontal-white.webp" : "/brand/logo-horizontal.webp"}
       alt="Optimum Wellness"
       className={`w-auto select-none ${className}`}
       draggable={false}
@@ -49,9 +46,9 @@ export function Logo({
 /* ------------------------------------------------------------------ */
 
 const variants = {
-  lime: "bg-lime text-white hover:bg-cloud hover:text-navy",
-  navy: "bg-navy text-cloud hover:bg-lime",
-  light: "bg-cloud text-navy hover:bg-lime hover:text-white",
+  lime: "bg-lime text-navy hover:bg-cloud hover:text-navy",
+  navy: "bg-navy text-cloud hover:bg-lime hover:text-navy",
+  light: "bg-cloud text-navy hover:bg-lime hover:text-navy",
   outline: "border border-navy/25 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-cloud",
   "outline-light": "border border-cloud/40 bg-cloud/5 text-cloud backdrop-blur-md hover:border-cloud hover:bg-cloud hover:text-navy",
 };
@@ -168,7 +165,7 @@ export function StatusTag({ product, onDark = true }: { product: Product; onDark
   const tone = compounded
     ? onDark
       ? "border-white/30 bg-white/15 text-white"
-      : "border-lime/30 bg-lime/10 text-cobalt"
+      : "border-cobalt/25 bg-cloud/90 text-[#7A5A26]"
     : onDark
       ? "border-cloud/25 bg-cloud/10 text-cloud"
       : "border-navy/15 bg-navy/[0.04] text-navy";
@@ -207,7 +204,7 @@ export function InfoTip({ product, onDark = true }: { product: Product; onDark?:
       <span
         id={id}
         role="tooltip"
-        className={`absolute right-0 top-[calc(100%+8px)] z-30 w-[min(17.5rem,calc(100vw-4rem))] rounded-[14px] bg-white p-4 text-left text-[12.5px] leading-relaxed text-ink/80 shadow-[0_24px_50px_-18px_rgba(13,42,71,0.55)] ring-1 ring-navy/10 transition-all duration-300 ease-expo ${
+        className={`absolute right-0 top-[calc(100%+8px)] z-30 w-[min(17.5rem,calc(100vw-4rem))] rounded-[14px] bg-white p-4 text-left text-[12.5px] leading-relaxed text-ink/80 shadow-[0_24px_50px_-18px_rgba(29,24,20,0.55)] ring-1 ring-navy/10 transition-all duration-300 ease-expo ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >

@@ -93,8 +93,8 @@ function PhotoCard({ category, index, className }: { category: Category; index: 
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-35% to-transparent" />
-      <h3 className="absolute left-4 right-4 top-4 [text-shadow:0_1px_18px_rgba(13,20,35,0.7)] text-[clamp(1.1rem,1.9vw,1.75rem)] font-medium leading-tight tracking-[-0.025em] md:left-6 md:top-6">{category.name}</h3>
-      <span className="absolute bottom-4 left-4 grid h-10 w-10 md:h-11 md:w-11 place-items-center rounded-full bg-white text-navy transition-all duration-500 ease-expo group-hover:bg-lime group-hover:text-white md:bottom-6 md:left-6">
+      <h3 className="absolute left-4 right-4 top-4 [text-shadow:0_1px_18px_rgba(29,24,20,0.7)] text-[clamp(1.1rem,1.9vw,1.75rem)] font-medium leading-tight tracking-[-0.025em] md:left-6 md:top-6">{category.name}</h3>
+      <span className="absolute bottom-4 left-4 grid h-10 w-10 md:h-11 md:w-11 place-items-center rounded-full bg-white text-navy transition-all duration-500 ease-expo group-hover:bg-lime group-hover:text-navy md:bottom-6 md:left-6">
         <Arrow className="h-3.5 w-3.5 transition-transform duration-500 ease-expo group-hover:translate-x-0.5" />
       </span>
     </motion.a>
@@ -111,7 +111,7 @@ function PillCard({ href, title, children }: { href: string; title: string; chil
       viewport={inViewOnce}
       transition={{ duration: 0.9, ease, delay: 0.2 }}
     >
-      <span className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#E3EDF9]">{children}</span>
+      <span className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#EDE6DA]">{children}</span>
       <span className="flex-1 text-[17px] font-medium tracking-[-0.02em] text-navy">{title}</span>
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-navy/15 text-navy transition-colors duration-500 group-hover:border-navy group-hover:bg-navy group-hover:text-cloud">
         <Arrow className="h-3 w-3" />

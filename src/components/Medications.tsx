@@ -18,7 +18,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Compounded Semaglutide",
     image: "/images/gen/med-glp1.webp",
     area: "weight-management",
-    tint: "#E3EEF9",
+    tint: "#EDE6DA",
   },
   {
     name: "Dual GIP and GLP-1 agonists",
@@ -26,7 +26,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Compounded Tirzepatide",
     image: "/images/gen/med-dual.webp",
     area: "weight-management",
-    tint: "#E2F2EF",
+    tint: "#EFE3CB",
   },
   {
     name: "GHRH analogs",
@@ -34,7 +34,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Compounded Sermorelin",
     image: "/images/gen/med-ghrh.webp",
     area: "peptides",
-    tint: "#EAF0F7",
+    tint: "#EFE9DD",
   },
   {
     name: "Coenzymes and tripeptides",
@@ -42,7 +42,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Compounded NAD+, Compounded Glutathione",
     image: "/images/gen/med-coenzyme.webp",
     area: "peptides",
-    tint: "#E6F3F1",
+    tint: "#E6E4DB",
   },
   {
     name: "Estrogens and progesterone",
@@ -50,7 +50,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Estradiol, Progesterone, BIEST (20:80)",
     image: "/images/gen/med-hormones.webp",
     area: "hormone-therapy",
-    tint: "#EDEFF6",
+    tint: "#EBE3D5",
   },
   {
     name: "5-alpha reductase inhibitors",
@@ -58,7 +58,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Finasteride, Finasteride / Minoxidil",
     image: "/images/gen/med-5ari.webp",
     area: "hair-loss",
-    tint: "#E3EEF9",
+    tint: "#EDE6DA",
   },
   {
     name: "Topical retinoids",
@@ -66,7 +66,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Tretinoin, Tretinoin / Hyaluronate",
     image: "/images/gen/med-retinoid.webp",
     area: "skincare",
-    tint: "#E2F2EF",
+    tint: "#EFE3CB",
   },
   {
     name: "PDE5 inhibitors",
@@ -74,7 +74,7 @@ const CLASSES: { name: string; body: string; examples: string; image: string; ar
     examples: "Sildenafil, Tadalafil",
     image: "/images/gen/med-pde5.webp",
     area: "sexual-health",
-    tint: "#EAF0F7",
+    tint: "#EFE9DD",
   },
 ];
 
@@ -115,7 +115,7 @@ export function Medications({
   };
 
   return (
-    <section id="medications" className={`${tone === "cloud" ? "bg-cloud" : "bg-white"} py-28 md:py-44`}>
+    <section id="medications" className={`${tone === "cloud" ? "bg-cloud" : "bg-paper"} py-28 md:py-44`}>
       <div className="grid items-end gap-8 px-site md:grid-cols-12">
         <div className="md:col-span-7">
           <FadeUp>

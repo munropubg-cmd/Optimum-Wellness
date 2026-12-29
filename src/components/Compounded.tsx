@@ -5,7 +5,7 @@ import { Eyebrow, FDA_NOTE } from "./ui";
 
 /**
  * Compounded or commercial: three full-photo cards. A simple real-life photo fills each card (generated; nobody holds
- * a product, per LegitScript), the title sits on top, and a glass badge plus one line sit over a soft navy fade at the
+ * a product, per LegitScript), the title sits on top, and a glass badge plus one line sit over a soft dark fade at the
  * bottom. Neutral and factual.
  */
 const CARDS = [
@@ -34,7 +34,7 @@ const CARDS = [
 
 export function Compounded() {
   return (
-    <section id="compounded" className="bg-white py-24 md:py-36 px-site">
+    <section id="compounded" className="bg-paper py-24 md:py-36 px-site">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <FadeUp>
           <Eyebrow>Compounded or commercial</Eyebrow>

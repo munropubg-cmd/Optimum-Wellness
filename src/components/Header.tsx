@@ -73,7 +73,7 @@ export function Header() {
           aria-hidden
           className={`absolute inset-0 border-b backdrop-blur-[22px] backdrop-saturate-150 transition-[opacity,background-color,border-color] duration-300 ease-expo ${
             clear ? "opacity-0" : "opacity-100"
-          } ${dark ? "border-white/10 bg-black/25" : "border-navy/[0.07] bg-white/65"}`}
+          } ${dark ? "border-cloud/10 bg-navy/55" : "border-navy/[0.07] bg-cloud/75"}`}
         />
         <div
           className={`relative grid h-[66px] grid-cols-[1fr_auto_1fr] items-center px-site md:h-[76px] ${dark ? "text-white" : "text-navy"}`}
@@ -99,10 +99,10 @@ export function Header() {
           </div>
 
           <Link to="/" className="justify-self-center px-2" aria-label="Optimum Wellness home">
-            {/* All white on dark sections, the client's colour logo on light ones. Both are stacked and crossfade. */}
+            {/* Gold shield with a cream name on dark sections, a dark brown name on light ones. Both are stacked and crossfade. */}
             <span className="relative block">
               <Logo className={`h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-0" : "opacity-100"}`} />
-              <Logo onDark mono className={`absolute inset-0 h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-100" : "opacity-0"}`} />
+              <Logo onDark className={`absolute inset-0 h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-100" : "opacity-0"}`} />
             </span>
           </Link>
 
@@ -119,12 +119,12 @@ export function Header() {
                 setOpen(false);
                 openStart();
               }}
-              variant={dark && !scrolled ? "outline-light" : "lime"}
+              variant="lime"
               size="sm"
               arrow={false}
-              className={`ml-1 !h-[42px] !px-4 md:!h-[46px] md:!px-5 ${dark && !scrolled ? "!border-white/45 !bg-transparent hover:!bg-white hover:!text-navy" : "!border !border-transparent hover:!bg-navy hover:!text-white"}`}
+              className={`ml-1 !h-[42px] !px-4 md:!px-5 ${dark ? "hover:!bg-cloud" : "hover:!bg-navy hover:!text-cloud"}`}
             >
-              <span className="hidden sm:inline">See if I qualify</span>
+              <span className="hidden sm:inline">Start treatment</span>
               <span className="sm:hidden">Start</span>
             </Button>
           </div>
