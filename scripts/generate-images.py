@@ -626,6 +626,22 @@ JOBS = {
         "Keep this same man with the same face, hair, white sleeveless shirt and navy shorts, on the same blue tennis court. New wide picture at eye level from much further back: he walks across the court toward the left carrying the racket loosely at his side, relaxed, looking ahead, natural stride. Bright clear daylight, dark green trees blurred far behind. Wide 16:9 frame with the camera well back: he walks on the right third of the frame, seen from the knees up, the top of the head about one fifth down from the top edge and the waist at the middle of the frame, plenty of space above. The left half is calm, darker, softly blurred background with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, natural asymmetry, subtle film grain. No text, no logos.",
         "1536x864",
     ),
+    "care-v5-peptides": (
+        "Keep this same man and this same woman with the same faces and hair. New picture: a striking studio portrait of the two of them standing back to back, shoulders touching, in a black room. A very large flat glowing red light panel hangs directly behind and above their heads and fills the top of the frame, giving a red rim of light on their hair, necks and shoulders, while soft neutral light from the front keeps their faces natural. The woman is on the left with her body turned to the left and her face turned to the camera, chin slightly raised, one hand resting near her collarbone. The man is on the right with his body turned to the right and his face turned back to the camera, arms folded. Both look straight into the camera, calm and confident. She wears a simple black sleeveless high-neck top, he wears a plain black crew-neck t-shirt. Framed from the chest up with space above their heads for the red panel. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v5-testosterone": (
+        "Keep this same man with the same face, hair, white sleeveless shirt and the same blue tennis court and sunlight. Change the camera angle: only moderately high, just above his head height and tilted down gently, about 25 degrees, not a steep overhead view, so his body has natural proportions and the blue court fills the background. He stands relaxed, framed from the thighs up, body turned slightly to the left, holding the racket loosely across his front with both hands, looking up into the camera with a slight confident smile. White court lines run diagonally behind him. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v5-sec-weight": (
+        "Wide 16:9 photograph of a happy white American couple in their late 40s with healthy average builds on a beach in clear soft morning light. He stands behind her with both arms wrapped around her waist, his cheek next to her temple; she leans back into him with her hands resting on his forearms. Both are laughing naturally and looking straight into the camera. Their bodies are turned slightly to the left. She wears a white linen shirt, he wears a navy sweater. They stand on the right third of the frame, seen from mid-thigh up, the tops of their heads about one fifth down from the top edge. The left half is calm, softly blurred dunes, sea and pale blue-grey sky with no people. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v5-sec-sexual": (
+        "Keep this same couple with the same faces, hair and clothes in the same golden field with dark trees behind. New picture at medium distance: he carries her piggyback, seen from the thighs up, both laughing, her arms around his shoulders and her chin on his shoulder, both faces turned to the left and toward the camera. They are on the right third of a wide 16:9 frame, the tops of their heads about one fifth down from the top edge. The left half is calm, softly blurred dry grass and dark trees with no people. Late afternoon light. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -641,7 +657,9 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-v3-sec-testosterone": "care-v2-testosterone.jpg", "care-v3-sec-hair": "care-v3-hair.jpg",
         "care-v3-weight-b": "care-v2-weight.jpg",
         "care-v4-sec-sexual": "care-v2-sexual.jpg", "care-v4-sec-peptides": "care-v4-peptides.jpg",
-        "care-v4-sec-testosterone": "care-v4-testosterone.jpg"}
+        "care-v4-sec-testosterone": "care-v4-testosterone.jpg",
+        "care-v5-peptides": "care-v4-sec-peptides.jpg", "care-v5-testosterone": "care-v4-testosterone.jpg",
+        "care-v5-sec-sexual": "care-v2-sexual.jpg"}
 
 
 def generate(name: str) -> None:
