@@ -6,8 +6,8 @@ import { ProductArt } from "./Artwork";
 import { SplitReveal } from "./Reveal";
 import { Arrow, Eyebrow } from "./ui";
 
-// One short line: short and strong, with the italic accent on the last word.
-const HEADING = "Care that fits *you.*";
+// Two short lines on the left, so the words sit on open water and never across her face.
+const HEADING = "Care that\nfits *you.*";
 const DESCRIPTION = "Provider-reviewed plans for weight, hormones, hair, skin and more.";
 
 export function Hero() {
@@ -20,16 +20,16 @@ export function Hero() {
 
   return (
     <section ref={ref} id="top" data-tone="dark" className="relative isolate overflow-hidden bg-night text-cloud">
-      {/* Phones: the hero runs taller than the screen (copy, then the stacked cards). The video fills the first screen and fades into the section colour behind the lower cards. */}
+      {/* Phones and tablets: the copy sits above her, the film starts below it, and the cards follow under her face. */}
       <motion.div
-        className="absolute inset-x-0 top-0 -z-10 h-[100svh] md:inset-0 md:h-auto"
+        className="absolute inset-x-0 top-[245px] -z-10 h-[66svh] sm:top-[290px] [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_72%,transparent)] lg:inset-0 lg:h-auto lg:[mask-image:none]"
         initial={{ clipPath: "inset(5% 5% 5% 5% round 18px)", scale: 1.12 }}
         animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1 }}
         transition={{ duration: 2, ease }}
       >
         <motion.div className="absolute inset-0" style={reduce ? undefined : { y: videoY }}>
           <video
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[62%_50%] lg:object-[0%_50%]"
             src={media.heroVideo}
             poster={media.heroPoster}
             autoPlay
@@ -40,29 +40,29 @@ export function Hero() {
             aria-hidden
           />
         </motion.div>
-        {/* Dark wash keeps white type readable over every scene of the reel */}
-        <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_45%,rgba(12,10,8,0.15),rgba(12,10,8,0.55))]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-night/50 via-night/10 to-night/85" />
-        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-night/70 to-night md:hidden" />
+        {/* Darkness only where words sit: the left side for the headline, the top for the header, the foot for the cards. */}
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-night/80 via-night/45 via-35% to-transparent to-65% lg:block" />
+        <div className="absolute inset-0 hidden bg-gradient-to-b from-night/45 via-transparent via-30% to-night/80 lg:block" />
+        <div className="absolute inset-0 bg-night/15 lg:hidden" />
       </motion.div>
 
       <motion.div
-        className="flex min-h-[100svh] flex-col px-site pb-10 pt-40 md:min-h-[max(100svh,780px)] md:pb-10 md:pt-32"
+        className="flex min-h-[100svh] flex-col px-site pb-10 pt-28 lg:min-h-[max(100svh,780px)] lg:pt-32"
         style={reduce ? undefined : { y: contentY }}
       >
-        <motion.div className="flex flex-col items-center justify-center text-center md:flex-1" style={reduce ? undefined : { opacity: fade }}>
+        <motion.div className="flex flex-col items-center justify-center text-center lg:flex-1 lg:items-start lg:text-left" style={reduce ? undefined : { opacity: fade }}>
           <motion.div initial={{ opacity: 0, y: 16, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, ease, delay: 0.9 }}>
             <Eyebrow onDark className="text-[15px]">
               Licensed online telehealth
             </Eyebrow>
           </motion.div>
 
-          <h1 className="display mt-6 whitespace-nowrap text-[10vw] sm:text-[clamp(3rem,8.4vw,8.6rem)]">
+          <h1 className="display mt-4 whitespace-nowrap text-[12vw] !leading-[0.98] sm:text-[clamp(3rem,9vw,5rem)] lg:mt-6 lg:text-[clamp(3.6rem,7.4vw,8rem)]">
             <SplitReveal text={HEADING} immediate delay={1.05} stagger={0.07} />
           </h1>
 
           <motion.p
-            className="mt-6 max-w-xl text-[17px] md:max-w-3xl leading-relaxed text-cloud/85 md:text-[19px]"
+            className="mt-4 max-w-[20rem] text-[16px] leading-relaxed text-cloud/90 sm:max-w-md lg:mt-7 lg:text-[19px]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease, delay: 1.6 }}
@@ -74,7 +74,7 @@ export function Hero() {
 
         {/* Category glass cards: stacked full width on phones, two across on tablets, all seven in one row on desktop */}
         <motion.ul
-          className="mt-10 grid grid-cols-1 gap-2 sm:mt-12 sm:grid-cols-2 sm:gap-3 lg:grid-cols-7 lg:gap-2"
+          className="mt-[40svh] grid grid-cols-1 gap-2 sm:mt-[43svh] sm:grid-cols-2 sm:gap-3 lg:mt-12 lg:grid-cols-7 lg:gap-2"
           initial="hidden"
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 1.9 } } }}

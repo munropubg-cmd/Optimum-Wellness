@@ -18,7 +18,7 @@ def save(src, dest, width, box=None):
 # Treatment cards
 save("v3-weight-b", "care-weight-v3", 1024, (190, 0, 1024, 1042))
 save("v7-peptides", "care-peptides-v7", 1024, (25, 118, 868, 1045))  # shoulders up, less of the panel
-save("v5-testosterone", "care-testosterone-v5", 1024, (0, 0, 1024, 1262))
+save("v9-testosterone", "care-testosterone-v9", 1024)
 save("v2-hair", "care-hair-v2", 1024)
 save("v2-sexual", "care-sexual-v2", 1024, (640, 0, 1331, 864))  # portrait crop of the wide photo
 save("v2-sexual", "care-sexual-wide-v2", 1536)
@@ -34,12 +34,12 @@ def headroom(name, extra, how="up", gap=None, patch=None, v="v4", photo=None):
         a = cv2.inpaint(a, m, 5, cv2.INPAINT_TELEA)
     a = a.astype(np.float32)
     if how == "mirror":
-        strip = a[:55]  # above every head
-        tiles = [strip[::-1] if i % 2 == 0 else strip for i in range(extra // 55 + 1)][::-1]
-        top = cv2.GaussianBlur(np.vstack([*tiles, strip]), (0, 0), 14)[-55 - extra : -55]
-        blend = np.linspace(1, 0, 40)[:, None, None]
-        soft = cv2.GaussianBlur(a[:60], (0, 0), 14)
-        a[:40] = soft[:40] * blend + a[:40] * (1 - blend)
+        strip = a[:34]  # above every head
+        tiles = [strip[::-1] if i % 2 == 0 else strip for i in range(extra // 34 + 1)][::-1]
+        top = cv2.GaussianBlur(np.vstack([*tiles, strip]), (0, 0), 14)[-34 - extra : -34]
+        blend = np.linspace(1, 0, 30)[:, None, None]
+        soft = cv2.GaussianBlur(a[:38], (0, 0), 14)
+        a[:30] = soft[:30] * blend + a[:30] * (1 - blend)
     else:
         row = a[:4].mean(0, keepdims=True)
         if gap:
@@ -66,6 +66,7 @@ def grey_shower():
 
 headroom("weight", 110, v="v5")
 headroom("hair", 75, v="v5", photo=grey_shower())
-headroom("testosterone", 130, how="mirror", patch=(1015, 768, 1050, 796))
+headroom("testosterone", 140, how="mirror", v="v9")
 headroom("peptides", 150, gap=(540, 1090))
+headroom("hormone", 90, v="v7")
 headroom("sexual", 110, how="mirror", patch=(1265, 0, 1325, 34), v="v5")

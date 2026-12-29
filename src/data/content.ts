@@ -49,8 +49,8 @@ export const seal = {
 };
 
 export const media = {
-  heroVideo: "/videos/hero.mp4?v=9", // cut by scripts/edit-hero-video.py from scripts/hero-shots.json
-  heroPoster: "/images/stock/hero-poster.webp?v=9",
+  heroVideo: "/videos/hero.mp4?v=10", // one calm scene, looped by scripts/make-hero-loop.py
+  heroPoster: "/images/stock/hero-poster.webp?v=10",
   howItWorks: "/images/gen/hiw-grass.jpg",
   footer: "/images/gen/sec-hrt.webp",
   founder: "/images/gen/area-hrt-arms.webp",
@@ -242,11 +242,11 @@ export const categories: Category[] = [
     summary:
       "Hormone replacement therapy (HRT) that begins with a provider evaluation and lab testing where appropriate. You can order labs online before or during your intake.",
     blurb: "Estradiol, progesterone and BIEST",
-    video: "/videos/sections/hormone.mp4", // sunset lake film
-    still: "/images/stock/sec-hormone-poster.webp",
+    still: "/images/gen/sec-hormone-v7.webp",
     card: "/images/gen/care-hormone-8k.webp",
     cardFocus: "50% 50%",
-    focus: "50% 45%",
+    focus: "85% 0%",
+    focusPhone: "72% 0%",
     secondary: { label: "Order labs", href: links.labOrder },
     note: "HRT requires a provider evaluation and lab testing where appropriate.",
     products: [
@@ -293,8 +293,8 @@ export const categories: Category[] = [
     summary:
       "Testosterone therapy (TRT) offered through provider-directed programs. Lab testing comes first, and a licensed provider reviews your results before any treatment decision.",
     blurb: "Testosterone Therapy (TRT), with lab testing first",
-    still: "/images/gen/sec-testosterone-v4.webp",
-    card: "/images/gen/care-testosterone-v5.webp",
+    still: "/images/gen/sec-testosterone-v9.webp",
+    card: "/images/gen/care-testosterone-v9.webp",
     cardFocus: "50% 40%",
     focus: "80% 0%",
     focusPhone: "56% 0%",

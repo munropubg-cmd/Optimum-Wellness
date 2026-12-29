@@ -677,6 +677,21 @@ JOBS = {
         "Same woman as in this picture, new pose and new camera angle. She is floating on her back in still lake water, completely weightless and relaxed, NOT standing and not upright: the back of her head rests in the water, her ears are under the surface, only her face, the front of her neck and the tops of her shoulders are above the water. Eyes softly closed, lips relaxed, a faint peaceful expression. She wears a simple dark swimsuit with straps. Camera slightly above her at a gentle three-quarter angle, fairly close: her face is in the right third of the frame, tilted back and turned a little to the left toward the low evening sun, which lights her cheek softly. Wet hair drifts in the water behind her head. The left two thirds is calm dark water with a thin shimmer of warm sunlight, no horizon visible. 85mm lens. Dark, calm, quiet mood with natural true-to-life skin colour, not orange. Realistic wet skin with pores, fine hairs and small water droplets. Real photograph, subtle film grain. No flowers, no birds, no other people, no text, no logos.",
         "1536x864",
     ),
+    "care-v9-testosterone": (
+        "Keep this same man with the same face and hair. New picture, no racket and no tennis: he is a lean, fit athlete in his mid 40s resting after a run on a blue running track in clear daylight. "
+        "Strong natural pose: he stands tall with his chest open, one hand on his hip and the other hand pushing back through his hair, weight on one leg, looking into the camera with quiet confidence. "
+        "He wears a fitted dark grey sleeveless training top and black shorts that show his athletic shoulders, defined arms and slim waist. Realistic athletic build like a real middle-distance runner or swimmer, natural proportions, not a bodybuilder. "
+        "Camera slightly above his eye level, tilted down gently, framed from the hips up, white lane lines running diagonally behind him. "
+        "Light sweat, visible pores, veins and fine hairs on his forearms, natural skin colour, neutral white balance. Real sports editorial photograph, 50mm lens, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v9-sec-testosterone": (
+        "Keep this same man with the same face, hair, athletic build and the same dark grey sleeveless training top and black shorts, on the same blue running track. No racket, no tennis. New wide 16:9 picture from further back at eye level: "
+        "he stands on the right third of the frame, seen from the knees up, hands on his hips, chest open, breathing after a run, looking to the left down the track with a calm focused face. "
+        "The top of his head is about one fifth down from the top edge. The left half is calm, softly blurred empty track and dark trees with no people. "
+        "Clear natural daylight, true skin colour, neutral white balance, visible pores and light sweat. Real sports editorial photograph, subtle film grain. No text, no logos.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -696,7 +711,8 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-v5-peptides": "care-v4-sec-peptides.jpg", "care-v5-testosterone": "care-v4-testosterone.jpg",
         "care-v5-sec-sexual": "care-v2-sexual.jpg", "care-v6-peptides": "care-v5-peptides.jpg",
         "care-v7-peptides": "care-v6-peptides.jpg", "care-v7-water-wide": "ref-hormone-live.jpg",
-        "care-v8-water-side": "ref-hormone-live.jpg", "care-v8-water-top": "ref-hormone-live.jpg", "care-v8-water-angle": "ref-hormone-live.jpg"}
+        "care-v8-water-side": "ref-hormone-live.jpg", "care-v8-water-top": "ref-hormone-live.jpg", "care-v8-water-angle": "ref-hormone-live.jpg",
+        "care-v9-testosterone": "care-v5-testosterone.jpg", "care-v9-sec-testosterone": "care-v9-testosterone.jpg"}
 
 
 def generate(name: str) -> None:
