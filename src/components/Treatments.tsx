@@ -7,7 +7,7 @@ import { Arrow, Button, Eyebrow } from "./ui";
 
 type TreatmentsProps = { id?: string; eyebrow?: string; heading?: string; intro?: string; className?: string };
 
-/** Areas of care. Seven cards: four then three on desktop, two across on tablets, stacked on phones. */
+/** Areas of care. Rows of three on desktop, two across on tablets, stacked on phones. A card left alone on its row runs full width. */
 export function Treatments({
   id = "treatments",
   eyebrow = "Treatments",
@@ -44,7 +44,7 @@ export function Treatments({
         </FadeUp>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-12">
+      <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-3 lg:gap-5">
         {categories.map((c, i) => (
           <TreatmentCard key={c.id} category={c} index={i} />
         ))}
@@ -54,17 +54,19 @@ export function Treatments({
 }
 
 function TreatmentCard({ category, index }: { category: Category; index: number }) {
-  const delay = (index % 4) * 0.1;
-  const wide = index > 3; // the second row holds three wider cards, cropped to the same height as the first
+  const delay = (index % 3) * 0.12;
+  const last = index === categories.length - 1;
+  const aloneOfThree = last && categories.length % 3 === 1;
+  const aloneOfTwo = last && categories.length % 2 === 1;
   return (
-    <motion.div initial="hidden" whileInView="show" viewport={inViewOnce} className={`${wide ? "lg:col-span-4" : "lg:col-span-3"} ${index === 6 ? "sm:max-lg:col-span-2" : ""}`}>
+    <motion.div initial="hidden" whileInView="show" viewport={inViewOnce} className={`${aloneOfThree ? "lg:col-span-3" : ""} ${aloneOfTwo ? "sm:max-lg:col-span-2" : ""}`}>
       {/* Each card goes straight to that care area's intake. */}
       <motion.a
         href={category.intakeUrl}
         target="_blank"
         rel="noopener"
         aria-label={`Start your ${category.name.toLowerCase()} intake`}
-        className={`group relative block overflow-hidden rounded-[22px] bg-navy text-cloud ${index === 6 ? "aspect-[4/4.6] sm:max-lg:aspect-[8/4.6]" : "aspect-[4/4.6]"} ${wide ? "lg:aspect-[1/0.93]" : "lg:aspect-[4/5]"}`}
+        className={`group relative block overflow-hidden rounded-[22px] bg-navy text-cloud aspect-[4/4.6] ${aloneOfTwo ? "sm:max-lg:aspect-[8/4.6]" : ""} ${aloneOfThree ? "lg:aspect-[3/1.05]" : "lg:aspect-[4/4.4]"}`}
         variants={{
           hidden: { clipPath: "inset(100% 0% 0% 0% round 22px)" },
           show: { clipPath: "inset(0% 0% 0% 0% round 22px)", transition: { duration: 1.4, ease, delay } },
@@ -74,13 +76,18 @@ function TreatmentCard({ category, index }: { category: Category; index: number 
           className="absolute inset-0"
           variants={{ hidden: { scale: 1.25 }, show: { scale: 1, transition: { duration: 2, ease, delay } } }}
         >
-          <img
-            src={category.card}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-[1600ms] ease-expo group-hover:scale-[1.06]"
-            style={{ objectPosition: category.cardFocus ?? category.focus }}
-          />
+          <picture>
+            {/* A full-width card uses the area's landscape photo instead of cropping the portrait one */}
+            {aloneOfThree && <source media="(min-width: 1024px)" srcSet={category.still} />}
+            {aloneOfTwo && <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={category.still} />}
+            <img
+              src={category.card}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-[1600ms] ease-expo group-hover:scale-[1.06]"
+              style={{ objectPosition: category.cardFocus ?? category.focus }}
+            />
+          </picture>
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/15 to-navy/30" />
 

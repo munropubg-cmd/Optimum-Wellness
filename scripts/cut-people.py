@@ -1,6 +1,5 @@
 """
-Cuts three of our own studio portraits out of their plain backdrops for the homepage (Hormone Therapy stage and the two
-Weight Management cards), warms their blue clothes to suit the brown and gold palette, and makes the soft "How it works"
+Cuts our own studio portrait out of its plain backdrop for the Hormone Therapy stage, warms the blue clothes to suit the brown and gold palette, and makes the soft "How it works"
 background from our lake photo. No AI credits used.
 
 Run from site/:  python -I scripts/cut-people.py
@@ -14,8 +13,6 @@ G, OUT = "public/images/gen/", "public/images/people/"
 # name: (source, hue of the clothes, saturation, brightness)
 JOBS = {
     "person-hormones": ("med-hormones", 34, 0.62, 1.12),
-    "person-review": ("med-dual", 30, 0.42, 1.25),
-    "person-weight": ("med-pde5", 32, 0.34, 1.9),
 }
 smooth = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
