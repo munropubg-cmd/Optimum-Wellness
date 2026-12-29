@@ -5,6 +5,11 @@ import { openStart } from "../lib/start";
 import { FadeUp, SplitReveal } from "./Reveal";
 import { Arrow, Button, Eyebrow } from "./ui";
 
+/** Card order: Skincare sits in the centre of the second row. Any care area not listed here is added at the end. */
+const ORDER = ["weight-management", "peptides", "hormone-therapy", "testosterone", "skincare", "hair-loss", "sexual-health"];
+const rank = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
+const CARDS = [...categories].sort((a, b) => rank(a.id) - rank(b.id));
+
 type TreatmentsProps = { id?: string; eyebrow?: string; heading?: string; intro?: string; className?: string };
 
 /** Areas of care. Rows of three on desktop, two across on tablets, stacked on phones. A card left alone on its row runs full width. */
@@ -45,7 +50,7 @@ export function Treatments({
       </div>
 
       <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-3 lg:gap-5">
-        {categories.map((c, i) => (
+        {CARDS.map((c, i) => (
           <TreatmentCard key={c.id} category={c} index={i} />
         ))}
       </div>
