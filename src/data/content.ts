@@ -109,6 +109,8 @@ export type Category = {
   cardWide?: string;
   /** Focal point of the background on desktop, as an object-position value. */
   focus?: string;
+  /** Focal point of the background on phones, when it differs. */
+  focusPhone?: string;
   /** Focal point of the card image, when it differs from the section background. */
   cardFocus?: string;
   /** Moves the card photo down by this percentage of the card height (the photo is scaled so no gap shows). */
@@ -179,6 +181,7 @@ export const categories: Category[] = [
     card: "/images/gen/care-peptides-v3.webp",
     cardFocus: "50% 0%",
     focus: "84% 0%",
+    focusPhone: "57% 0%",
     products: [
       {
         slug: "compounded-sermorelin",
@@ -293,6 +296,7 @@ export const categories: Category[] = [
     card: "/images/gen/care-testosterone-v2.webp",
     cardFocus: "50% 40%",
     focus: "84% 10%",
+    focusPhone: "54% 0%",
     secondary: { label: "Order Labs", href: links.labOrder },
     note: "Testosterone therapy requires lab testing and provider oversight, and is never provided without prior testing.",
     products: [

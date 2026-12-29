@@ -703,6 +703,9 @@ function SectionBackdrop({ category }: { category: Category }) {
 function BackgroundMedia({ category }: { category: Category }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
+  // Phones crop these wide photos hard, so an area can set its own focal point there.
+  const position = { "--pos": category.focus ?? "50% 50%", "--pos-phone": category.focusPhone ?? category.focus ?? "50% 50%" } as CSSProperties;
+  const cls = "h-full w-full object-cover [object-position:var(--pos-phone)] md:[object-position:var(--pos)]";
 
   useEffect(() => {
     const v = ref.current;
@@ -713,13 +716,13 @@ function BackgroundMedia({ category }: { category: Category }) {
   }, []);
 
   if (!category.video || reduce)
-    return <img src={category.still} alt="" className="h-full w-full object-cover" style={{ objectPosition: category.focus }} loading="lazy" />;
+    return <img src={category.still} alt="" className={cls} style={position} loading="lazy" />;
 
   return (
     <video
       ref={ref}
-      className="h-full w-full object-cover"
-      style={{ objectPosition: category.focus }}
+      className={cls}
+      style={position}
       src={category.video}
       poster={category.still}
       muted
