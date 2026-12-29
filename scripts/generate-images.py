@@ -665,6 +665,18 @@ JOBS = {
         "Real photograph, 50mm lens, subtle film grain. No birds, no text, no logos.",
         "1536x864",
     ),
+    "care-v8-water-side": (
+        "Same woman as in this picture, new pose and new camera angle. She is floating on her back in still lake water, completely weightless and relaxed, NOT standing and not upright: the back of her head rests in the water, her ears are under the surface, only her face, the front of her neck and the tops of her shoulders are above the water. Eyes softly closed, lips relaxed, a faint peaceful expression. She wears a simple dark swimsuit with straps. Camera very low, right at the water surface, seen from the side: her face points up to the sky in profile. Her head is in the right third of the frame and her body extends out of the right edge, her wet hair spreads loosely in the water toward the left. The left two thirds is open dark water with slow soft ripples and a hazy dark tree line far away under a soft dusk sky with a low warm glow. 85mm lens, shallow depth of field. Dark, calm, quiet mood with natural true-to-life skin colour, not orange. Realistic wet skin with pores, fine hairs and small water droplets. Real photograph, subtle film grain. No flowers, no birds, no other people, no text, no logos.",
+        "1536x864",
+    ),
+    "care-v8-water-top": (
+        "Same woman as in this picture, new pose and new camera angle. She is floating on her back in still lake water, completely weightless and relaxed, NOT standing and not upright: the back of her head rests in the water, her ears are under the surface, only her face, the front of her neck and the tops of her shoulders are above the water. Eyes softly closed, lips relaxed, a faint peaceful expression. She wears a simple dark swimsuit with straps. Camera directly overhead looking straight down at the water. Her face is in the right third of the frame, looking up with closed eyes, her dark hair fans out softly around her head in the water, her shoulders lead out toward the lower right corner. The left two thirds is empty deep dark green-blue water with gentle ripples and a soft reflection of warm evening light. 50mm lens. Dark, calm, quiet mood with natural true-to-life skin colour, not orange. Realistic wet skin with pores, fine hairs and small water droplets. Real photograph, subtle film grain. No flowers, no birds, no other people, no text, no logos.",
+        "1536x864",
+    ),
+    "care-v8-water-angle": (
+        "Same woman as in this picture, new pose and new camera angle. She is floating on her back in still lake water, completely weightless and relaxed, NOT standing and not upright: the back of her head rests in the water, her ears are under the surface, only her face, the front of her neck and the tops of her shoulders are above the water. Eyes softly closed, lips relaxed, a faint peaceful expression. She wears a simple dark swimsuit with straps. Camera slightly above her at a gentle three-quarter angle, fairly close: her face is in the right third of the frame, tilted back and turned a little to the left toward the low evening sun, which lights her cheek softly. Wet hair drifts in the water behind her head. The left two thirds is calm dark water with a thin shimmer of warm sunlight, no horizon visible. 85mm lens. Dark, calm, quiet mood with natural true-to-life skin colour, not orange. Realistic wet skin with pores, fine hairs and small water droplets. Real photograph, subtle film grain. No flowers, no birds, no other people, no text, no logos.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -683,7 +695,8 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-v4-sec-testosterone": "care-v4-testosterone.jpg",
         "care-v5-peptides": "care-v4-sec-peptides.jpg", "care-v5-testosterone": "care-v4-testosterone.jpg",
         "care-v5-sec-sexual": "care-v2-sexual.jpg", "care-v6-peptides": "care-v5-peptides.jpg",
-        "care-v7-peptides": "care-v6-peptides.jpg", "care-v7-water-wide": "ref-hormone-live.jpg"}
+        "care-v7-peptides": "care-v6-peptides.jpg", "care-v7-water-wide": "ref-hormone-live.jpg",
+        "care-v8-water-side": "ref-hormone-live.jpg", "care-v8-water-top": "ref-hormone-live.jpg", "care-v8-water-angle": "ref-hormone-live.jpg"}
 
 
 def generate(name: str) -> None:
