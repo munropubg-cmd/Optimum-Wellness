@@ -517,6 +517,52 @@ JOBS = {
         'Same man, same luxury bathroom, same white stone bathtub, same moment as in this photo, but the camera is moderately closer. FRAMING, very important: medium close-up, wide 16:9, straight-on at eye level. His complete head from the top of the hair to the end of the beard takes about HALF of the picture height (50 to 55 percent), with clear empty space above his hair, about 14 percent of the picture height; the head is NOT cropped anywhere. Below we see his full neck, both complete shoulders and the upper chest, then the water with clear ice cubes along the bottom of the frame. He is exactly centered. Keep his identity exactly: same face, short beard and mustache, wet pushed-back hair, small brown birthmark at the base of his neck, athletic neck, shoulders and chest with a few soft natural veins. Both EYES GENTLY CLOSED, relaxed eyelids with visible lashes, face squarely toward the lens, calm. Background: the same real bathroom, softly out of focus with true lens blur: dark brown and gray veined marble slabs, walnut vanity with stone basin and brass faucet on the left, white bathrobe and glass shower screen on the right, the thick white tub rim behind his shoulders. Light: moody, slightly dark film still; soft cold blue-white light falling from directly above and slightly left, the source is outside the frame, no bright spot or glow visible on the wall or at the top edge. The right side of his face and body falls into soft shadow, but both eyelids stay clearly lit and readable. Ice: many clear real ice cubes with crisp melting edges, trapped bubbles and wet highlights. Skin in real unretouched detail: uneven pores, fine wrinkles, eyelid creases, small moles, slight cold redness on nose and cheeks, single beard hairs, chest hair, uneven water drops; not smooth, not waxy, not CGI. Sharp focus on the face, natural film grain. No smoke, no steam, no mist, no text, no logos, no other people.',
         "1536x864",
     ),
+    # Dec 30 set for the brown and gold look: one palette (warm low sun, deep brown shadows, gold highlights), decided together.
+    "care-v2-weight": (
+        "Editorial close crop photograph of a healthy woman's torso, framed from just below the shoulders to the upper thighs, face out of frame. "
+        "She wears a cream ribbed knit cropped tank top and matching cream ribbed knit shorts, her natural toned stomach bare between them. "
+        "One arm hangs relaxed at her side with her fingertips resting lightly on her thigh. She stands slightly turned, off-centre to the right. "
+        "Low golden late-sun rakes across her from the left, crisp shadows, fine skin texture with tiny hairs and pores, subtle natural skin folds. "
+        "Background is a dark, deeply blurred garden in brown and amber tones. Tasteful, calm, spa-like. Shot on an 85mm lens, photorealistic. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v2-peptides": (
+        "Intimate editorial close-up portrait of a man and a woman in a dark spa steam room, both around 40, both white Americans. "
+        "The woman is in front on the left in three-quarter view, the man stands just behind her on the right, his jaw near her temple, their faces at slightly different heights and overlapping. "
+        "Both look calmly straight into the camera, relaxed mouths. She wears a thin-strapped dark brown top, he is bare-shouldered. Damp hair, water droplets and fine steam on their skin. "
+        "Lit by one warm amber glow from above and the side, deep brown-black shadows, glowing skin highlights, very detailed realistic skin with pores, freckles and fine lines. "
+        "Tight crop from the hairline to the collarbones. Dark plain background. Photorealistic, 85mm lens. No text, no logos, no products.",
+        "1024x1280",
+    ),
+    "care-v2-testosterone": (
+        "High-angle photograph taken from above, looking down at an athletic white American man of about 45 sitting on a warm terracotta clay tennis court. "
+        "Close framing: his head, shoulders, arms and torso fill most of the frame, legs cropped out at the thighs. "
+        "He wears a plain cream sleeveless athletic shirt and dark brown shorts, leans back on one straight arm with his palm on the clay, the other forearm resting on his raised knee, and looks up at the camera with a slight confident smile. "
+        "Short brown hair with a little grey at the temples, light stubble, a light sheen of sweat, natural athletic build. "
+        "A crisp white court line runs diagonally behind him, one tennis ball near his hand. Hard late-afternoon sun, long sharp shadow, saturated warm colour, realistic skin with pores and arm hair. "
+        "Photorealistic, 50mm lens, slightly tilted dynamic angle. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v2-hair": (
+        "Keep this exact man, his pose, his hair, the water, the camera angle and the framing the same. Change only the bathroom: "
+        "make it a dark luxury bathroom with charcoal grey stone walls and a brushed bronze shower head, dim and moody, "
+        "with one strong beam of warm sunlight coming through a window on the right and lighting the steam and water drops.",
+        "1024x1280",
+    ),
+    "care-v2-sexual": (
+        "Wide candid photograph at golden hour in an open field of tall dry grass: a man carries a woman piggyback, both around 42, both laughing naturally with their eyes creased. "
+        "They are framed from the waist up in the right half of the picture, her arms around his shoulders and her cheek close to his. "
+        "He wears a brown linen shirt, she wears a cream knit sweater and jeans, her brown hair moves in the wind. "
+        "The left half is soft blurred warm field and distant dark trees. Low sun behind them, glowing hair edges, rich amber and brown tones, deep shadows, realistic skin with pores and laugh lines. "
+        "Photorealistic, 85mm lens. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v2-hiw": (
+        "Close-up photograph of tall wild grass blades leaning in the wind on a hillside, seen from low down, the blades sweeping diagonally from the lower left to the upper right. "
+        "Warm evening light, deep olive, bronze and golden brown tones, with a strip of dark dusky sky in the upper right corner. Dark, calm, moody and softly out of focus, no people, no flowers. "
+        "Photorealistic. No text.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -527,7 +573,8 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-icetub-sauna": "care-icetub-try2.jpg", "care-icetub-bath": "care-icetub-try2.jpg",
         "care-icetub-sauna-fit": "care-icetub-sauna.jpg", "care-icetub-bath-fit": "care-icetub-bath.jpg",
         "care-icetub-close": "care-icetub-sauna-fit.jpg",
-        "care-icetub-bath-mid": "care-icetub-bath-fit.jpg"}
+        "care-icetub-bath-mid": "care-icetub-bath-fit.jpg",
+        "care-v2-hair": "care-hair-manref2.jpg"}
 
 
 def generate(name: str) -> None:

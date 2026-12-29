@@ -105,6 +105,8 @@ export type Category = {
   video?: string;
   still: string;
   card: string;
+  /** Landscape version of the card photo, for when the card runs full width. */
+  cardWide?: string;
   /** Focal point of the background on desktop, as an object-position value. */
   focus?: string;
   /** Focal point of the card image, when it differs from the section background. */
@@ -137,7 +139,7 @@ export const categories: Category[] = [
       "A weight management program that begins with your health history, not a one-size plan. A licensed provider decides whether a GLP-1 medication is clinically appropriate for you.",
     blurb: "Compounded Semaglutide and Tirzepatide",
     still: "/images/gen/sec-weight-8k.webp",
-    card: "/images/gen/care-weight-8k.webp",
+    card: "/images/gen/care-weight-v2.webp",
     cardFocus: "50% 50%",
     focus: "62% 30%",
     products: [
@@ -175,7 +177,7 @@ export const categories: Category[] = [
     blurb: "Sermorelin, NAD+, glutathione, BPC-157 and MOTS-c",
     video: "/videos/sections/peptides.mp4", // bloodstream part of the ice bath film, loops seamlessly
     still: "/images/stock/sec-peptides-poster.webp",
-    card: "/images/gen/care-peptides-8k.webp",
+    card: "/images/gen/care-peptides-v2.webp",
     cardFocus: "50% 50%",
     focus: "50% 50%",
     products: [
@@ -288,9 +290,9 @@ export const categories: Category[] = [
     summary:
       "Testosterone therapy (TRT) offered through provider-directed programs. Lab testing comes first, and a licensed provider reviews your results before any treatment decision.",
     blurb: "Testosterone Therapy (TRT), with lab testing first",
-    // Holding photo until the Testosterone images are chosen.
+    // Holding photo until the Testosterone section background is chosen.
     still: "/images/gen/hero-sky.webp",
-    card: "/images/gen/hero-sky.webp",
+    card: "/images/gen/care-testosterone-v2.webp",
     cardFocus: "50% 40%",
     focus: "60% 30%",
     secondary: { label: "Order Labs", href: links.labOrder },
@@ -319,7 +321,7 @@ export const categories: Category[] = [
       "Oral and topical prescription options for hair loss, offered through provider-directed programs. A licensed provider reviews your intake before anything is prescribed.",
     blurb: "Finasteride, minoxidil or both",
     still: "/images/gen/sec-hair-8k.webp",
-    card: "/images/gen/care-hair-8k.webp",
+    card: "/images/gen/care-hair-v2.webp",
     cardFocus: "50% 50%",
     focus: "80% 30%",
     products: [
@@ -416,7 +418,8 @@ export const categories: Category[] = [
       "Sexual health care for men and women, reviewed privately by a licensed provider. If treatment is prescribed, it ships in plain, discreet packaging.",
     blurb: "Sildenafil, tadalafil and PT-141",
     still: "/images/gen/sec-sexual-8k.webp",
-    card: "/images/gen/care-sexual-8k.webp",
+    card: "/images/gen/care-sexual-v2.webp",
+    cardWide: "/images/gen/care-sexual-wide-v2.webp",
     cardFocus: "50% 30%",
     focus: "70% 45%",
     products: [
