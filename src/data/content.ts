@@ -109,6 +109,8 @@ export type Category = {
   cardWide?: string;
   /** Focal point of the background on desktop, as an object-position value. */
   focus?: string;
+  /** Focal point of the background on phones, when it differs. */
+  focusPhone?: string;
   /** Focal point of the card image, when it differs from the section background. */
   cardFocus?: string;
   /** Moves the card photo down by this percentage of the card height (the photo is scaled so no gap shows). */
@@ -138,10 +140,10 @@ export const categories: Category[] = [
     summary:
       "A weight management program that begins with your health history, not a one-size plan. A licensed provider decides whether a GLP-1 medication is clinically appropriate for you.",
     blurb: "Compounded Semaglutide and Tirzepatide",
-    still: "/images/gen/sec-weight-8k.webp",
-    card: "/images/gen/care-weight-v2.webp",
+    still: "/images/gen/sec-weight-v3.webp",
+    card: "/images/gen/care-weight-v3.webp",
     cardFocus: "50% 50%",
-    focus: "62% 30%",
+    focus: "88% 20%",
     products: [
       {
         slug: "compounded-semaglutide",
@@ -175,11 +177,11 @@ export const categories: Category[] = [
     summary:
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
     blurb: "Sermorelin, NAD+, glutathione, BPC-157 and MOTS-c",
-    video: "/videos/sections/peptides.mp4", // bloodstream part of the ice bath film, loops seamlessly
-    still: "/images/stock/sec-peptides-poster.webp",
-    card: "/images/gen/care-peptides-v2.webp",
-    cardFocus: "50% 50%",
-    focus: "50% 50%",
+    still: "/images/gen/sec-peptides-v3.webp",
+    card: "/images/gen/care-peptides-v3.webp",
+    cardFocus: "50% 0%",
+    focus: "84% 0%",
+    focusPhone: "57% 0%",
     products: [
       {
         slug: "compounded-sermorelin",
@@ -290,11 +292,11 @@ export const categories: Category[] = [
     summary:
       "Testosterone therapy (TRT) offered through provider-directed programs. Lab testing comes first, and a licensed provider reviews your results before any treatment decision.",
     blurb: "Testosterone Therapy (TRT), with lab testing first",
-    // Holding photo until the Testosterone section background is chosen.
-    still: "/images/gen/hero-sky.webp",
+    still: "/images/gen/sec-testosterone-v3.webp",
     card: "/images/gen/care-testosterone-v2.webp",
     cardFocus: "50% 40%",
-    focus: "60% 30%",
+    focus: "84% 10%",
+    focusPhone: "54% 0%",
     secondary: { label: "Order Labs", href: links.labOrder },
     note: "Testosterone therapy requires lab testing and provider oversight, and is never provided without prior testing.",
     products: [
@@ -320,10 +322,10 @@ export const categories: Category[] = [
     summary:
       "Oral and topical prescription options for hair loss, offered through provider-directed programs. A licensed provider reviews your intake before anything is prescribed.",
     blurb: "Finasteride, minoxidil or both",
-    still: "/images/gen/sec-hair-8k.webp",
-    card: "/images/gen/care-hair-v2.webp",
+    still: "/images/gen/sec-hair-v3.webp",
+    card: "/images/gen/care-hair-v3.webp",
     cardFocus: "50% 50%",
-    focus: "80% 30%",
+    focus: "88% 15%",
     products: [
       {
         slug: "finasteride",
@@ -417,7 +419,7 @@ export const categories: Category[] = [
     summary:
       "Sexual health care for men and women, reviewed privately by a licensed provider. If treatment is prescribed, it ships in plain, discreet packaging.",
     blurb: "Sildenafil, tadalafil and PT-141",
-    still: "/images/gen/sec-sexual-8k.webp",
+    still: "/images/gen/sec-sexual-v3.webp",
     card: "/images/gen/care-sexual-v2.webp",
     cardWide: "/images/gen/care-sexual-wide-v2.webp",
     cardFocus: "50% 6%",

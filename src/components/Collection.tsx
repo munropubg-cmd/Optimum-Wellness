@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { categories, links, productPath, type Category, type Product } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
@@ -56,49 +56,41 @@ function SectionHeading({ category, center = false, nowrap = !center }: { catego
 /* ------------------------------------------------------------------ */
 
 function SectionV1({ category, products, onDetails }: SectionProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-
   return (
     <motion.section
-      ref={ref}
       id={category.id}
       aria-labelledby={`${category.id}-title`}
-      className="relative isolate overflow-hidden bg-navy py-24 text-cloud md:py-32"
+      data-tone="dark"
+      className="relative isolate overflow-hidden bg-night pb-24 pt-28 text-cloud md:pb-32 md:pt-36"
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}
     >
-      {category.bgFit === "top" ? (
-        // Wide footage (e.g. the peptide helix) keeps its natural 16:9 scale at the top, then fades into navy.
-        <div
-          className="absolute inset-x-0 top-0 -z-10 aspect-video min-h-[70svh] overflow-hidden"
-          style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 60%, transparent)", maskImage: "linear-gradient(to bottom, #000 60%, transparent)" }}
-        >
-          <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.08, opacity: 0 }, show: { scale: 1, opacity: 1, transition: { duration: 2.4, ease } } }}>
-            <BackgroundMedia category={category} />
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/15 to-transparent" />
-        </div>
-      ) : (
-        <>
-          <motion.div className="absolute inset-[-8%_0] -z-10" style={reduce ? undefined : { y: bgY }}>
-            <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.12 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
-              <BackgroundMedia category={category} />
-            </motion.div>
-          </motion.div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/85 via-navy/50 to-navy/25" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/30 via-navy/20 to-navy/90" />
-        </>
-      )}
+      <SectionBackdrop category={category} />
 
       <div className="px-site">
         <SectionHeading category={category} />
       </div>
 
       <ProductSlider category={category} products={products} onDetails={onDetails} />
+
+      {/* HRT: after the cards, a centred closing line and the Order Labs button (brief: Order Labs in the HRT section) */}
+      {products.length > 1 && (category.note || category.secondary) && (
+        <div className="px-site">
+          <FadeUp className="mx-auto mt-20 flex max-w-3xl flex-col items-center text-center md:mt-28">
+            {category.note && (
+              <p className="text-[clamp(1.4rem,2.2vw,2rem)] leading-[1.25] tracking-[-0.03em] text-cloud/90">
+                {category.note} You can order labs online whenever you're ready.
+              </p>
+            )}
+            {category.secondary && (
+              <Button className="mt-8" variant="light" href={category.secondary.href}>
+                {category.secondary.label}
+              </Button>
+            )}
+          </FadeUp>
+        </div>
+      )}
     </motion.section>
   );
 }
@@ -498,10 +490,51 @@ function FloatChip({ children, className, delay, lime = false }: { children: Rea
 /* Shared                                                              */
 /* ------------------------------------------------------------------ */
 
+/**
+ * One backdrop for every dark treatment section, so they all read the same: the photo or film covers the top of the
+ * section with a slow parallax under neutral scrims, then melts into a blurred copy of itself that runs behind the cards.
+ * That copy is what gives the glass cards something real to blur.
+ */
+function SectionBackdrop({ category }: { category: Category }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  return (
+    <>
+    <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
+      <img src={category.still} alt="" loading="lazy" className="h-full w-full scale-125 object-cover blur-[56px] saturate-[1.1]" style={{ objectPosition: category.focus }} />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black/45" />
+    </div>
+    <div
+      ref={ref}
+      aria-hidden
+      className="absolute inset-x-0 top-0 -z-10 h-[86svh] overflow-hidden md:h-[96svh]"
+      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)", maskImage: "linear-gradient(to bottom, #000 55%, transparent)" }}
+    >
+      <motion.div className="absolute inset-[-8%_0]" style={reduce ? undefined : { y }}>
+        <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.1 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
+          <BackgroundMedia category={category} />
+        </motion.div>
+      </motion.div>
+      {/* Scrims only where text sits, so the photo keeps its colour: a soft pool behind the heading (top left),
+          a light lift at the very top for the header bar, and a fade toward the cards. Phones get a gentle even wash. */}
+      <div className="absolute inset-0 bg-black/25 md:hidden" />
+      <div className="absolute inset-0 hidden bg-[radial-gradient(58%_50%_at_10%_16%,rgba(0,0,0,0.5),rgba(0,0,0,0.18)_55%,rgba(0,0,0,0)_80%)] md:block" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/40 via-black/10 via-35% to-transparent to-60% md:block" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-transparent" />
+    </div>
+    </>
+  );
+}
+
 /** Plays the category's loop only while the section is on screen, to keep the page light. */
 function BackgroundMedia({ category }: { category: Category }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
+  // Phones crop these wide photos hard, so an area can set its own focal point there.
+  const position = { "--pos": category.focus ?? "50% 50%", "--pos-phone": category.focusPhone ?? category.focus ?? "50% 50%" } as CSSProperties;
+  const cls = "h-full w-full object-cover [object-position:var(--pos-phone)] md:[object-position:var(--pos)]";
 
   useEffect(() => {
     const v = ref.current;
@@ -512,13 +545,13 @@ function BackgroundMedia({ category }: { category: Category }) {
   }, []);
 
   if (!category.video || reduce)
-    return <img src={category.still} alt="" className="h-full w-full object-cover" style={{ objectPosition: category.focus }} loading="lazy" />;
+    return <img src={category.still} alt="" className={cls} style={position} loading="lazy" />;
 
   return (
     <video
       ref={ref}
-      className="h-full w-full object-cover"
-      style={{ objectPosition: category.focus }}
+      className={cls}
+      style={position}
       src={category.video}
       poster={category.still}
       muted
