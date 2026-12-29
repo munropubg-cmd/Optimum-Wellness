@@ -98,7 +98,7 @@ function SectionV1({ category, products, onDetails }: SectionProps) {
   );
 }
 
-function ProductSlider({ category, products, onDetails, className = "mt-28 md:mt-56" }: SectionProps & { className?: string }) {
+function ProductSlider({ category, products, onDetails, className = "mt-52 md:mt-56" }: SectionProps & { className?: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ overflow: false, atStart: true, atEnd: false, progress: 0 });
 
@@ -680,8 +680,8 @@ function SectionBackdrop({ category }: { category: Category }) {
     <div
       ref={ref}
       aria-hidden
-      className="absolute inset-x-0 top-0 -z-10 h-[86svh] overflow-hidden md:h-[96svh]"
-      style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 68%, transparent)", maskImage: "linear-gradient(to bottom, #000 68%, transparent)" }}
+      // Phones: the photo starts below the heading and fades in, so words never sit on a face.
+      className="absolute inset-x-0 top-[120px] -z-10 h-[74svh] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_66%,transparent)] md:top-0 md:h-[96svh] md:[mask-image:linear-gradient(to_bottom,#000_68%,transparent)]"
     >
       <motion.div className="absolute inset-[-8%_0]" style={reduce ? undefined : { y }}>
         <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.1 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
