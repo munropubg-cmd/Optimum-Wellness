@@ -21,7 +21,7 @@ const SENTENCE: Piece[] = [
   { img: "/images/stills/hair-coast.webp" },
   "and a U.S.",
   "\n",
-  "pharmacy you can actually name.",
+  "pharmacy, all in one place.",
 ];
 
 /** Three cards after the sentence (after LifeMD's "Why choose" layout): centred title, a cut-out with a glass badge, one line. */

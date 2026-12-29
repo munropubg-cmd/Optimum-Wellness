@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { categories, productPath, type Category, type Product } from "../data/content";
+import { categories, links, productFacts, productPath, type Category, type Product } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
 import { ProductArt } from "./Artwork";
 import { SkincareSection } from "./Skincare";
@@ -78,7 +78,7 @@ function SectionV1({ category, products, onDetails }: SectionProps) {
       <ProductSlider category={category} products={products} onDetails={onDetails} />
 
       {/* HRT: after the cards, a centred closing line and the Order Labs button (brief: Order Labs in the HRT section) */}
-      {(category.note || category.secondary) && (
+      {products.length > 1 && (category.note || category.secondary) && (
         <div className="px-site">
           <FadeUp className="mx-auto mt-20 flex max-w-3xl flex-col items-center text-center md:mt-28">
             {category.note && (
@@ -129,7 +129,7 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
     <div className={className}>
       <div className="mb-5 flex items-center justify-between px-site">
         <p className="text-[14.5px] font-medium text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.75)]">
-          {products.length} treatments <span className="text-white/60">·</span> prescribed only when clinically appropriate
+          {products.length} {products.length === 1 ? "treatment" : "treatments"} <span className="text-white/60">·</span> prescribed only when clinically appropriate
         </p>
         {state.overflow && (
           <div className="flex gap-2">
@@ -151,15 +151,18 @@ function ProductSlider({ category, products, onDetails, className = "mt-20 md:mt
       <div
         ref={track}
         onScroll={measure}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] pb-2 pl-[var(--gutter)] pr-[calc(var(--gutter)-1rem)] min-[1060px]:grid min-[1060px]:grid-cols-3 min-[1060px]:overflow-visible min-[1060px]:px-[var(--gutter)]"
+        className={`no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] pb-2 pl-[var(--gutter)] pr-[calc(var(--gutter)-1rem)] ${
+          products.length > 3 ? "min-[1060px]:[&>article]:w-[calc((100vw-2*var(--gutter)-2rem)/3.2)]" : "min-[1060px]:grid min-[1060px]:grid-cols-3 min-[1060px]:overflow-visible min-[1060px]:px-[var(--gutter)]"
+        }`}
       >
         {products.map((p, i) => (
           <ProductCard key={p.slug} product={p} category={category} index={i} onDetails={() => onDetails(p)} />
         ))}
         {/* Fewer than three treatments: a guide card in the same style fills the row */}
-        {products.length < 3 && <GuideCard category={category} products={products} index={products.length} />}
+        {products.length === 1 && <LabCard category={category} index={1} />}
+        {products.length === 2 && <GuideCard category={category} products={products} index={products.length} />}
         {/* keeps the gutter after the last card on the phone slider */}
-        <span aria-hidden className="w-px shrink-0 min-[1060px]:hidden" />
+        <span aria-hidden className={`w-px shrink-0 ${products.length > 3 ? "min-[1060px]:[&>article]:w-[calc((100vw-2*var(--gutter)-2rem)/3.2)]" : "min-[1060px]:hidden"}`} />
       </div>
 
       {state.overflow && (
@@ -242,6 +245,42 @@ function GuideCard({ category, products, index }: { category: Category; products
   );
 }
 
+/**
+ * Fills the row when a care area has one treatment that depends on lab work (Testosterone). Same glass card, two columns
+ * wide on desktop: the order of care, with lab testing first, and the Order Labs button.
+ */
+const LAB_STEPS = [
+  ["Order your labs", "Order your lab work online whenever you're ready."],
+  ["Complete your intake", "Share your health history, medications and what you'd like help with."],
+  ["Provider review", "A licensed provider reads your results and history, then decides what is clinically appropriate."],
+];
+
+function LabCard({ category, index }: { category: Category; index: number }) {
+  return (
+    <motion.article className={`${CARD} min-[1060px]:col-span-2`} variants={cardIn(index)}>
+      <span className="w-fit rounded-full border border-cloud/25 bg-cloud/10 px-3 py-1 text-[12.5px] font-medium text-cloud">Labs come first</span>
+      <ol className="my-6 grid flex-1 content-center gap-2.5 min-[1060px]:my-3">
+        {LAB_STEPS.map(([title, body], i) => (
+          <li key={title} className="flex items-start gap-4 rounded-[16px] border border-cloud/15 bg-white/10 p-4 md:p-5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cloud text-[14px] font-medium text-navy">{i + 1}</span>
+            <span>
+              <span className="block text-[17px] leading-tight tracking-[-0.02em]">{title}</span>
+              <span className="mt-1 block text-[14px] leading-snug text-cloud/75">{body}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="text-[14.5px] leading-relaxed text-cloud/85">{category.note}</p>
+      <div className="mt-auto flex flex-wrap gap-2 pt-6">
+        <Button href={links.labOrder} variant="light" size="sm" arrow={false}>
+          Order Labs
+        </Button>
+      </div>
+      <p className="mt-3 min-h-[18px] text-[12.5px] text-cloud/55">Completing an intake does not guarantee treatment.</p>
+    </motion.article>
+  );
+}
+
 /** Product card: clear smoked glass with a soft white light behind the product, so the section's photo shows through. */
 function ProductCard({ product, category, index, onDetails }: { product: Product; category: Category; index: number; onDetails: () => void }) {
   return (
@@ -267,7 +306,7 @@ function ProductCard({ product, category, index, onDetails }: { product: Product
       <div className="relative">
         <h3 className="text-[23px] leading-tight tracking-[-0.03em]">{product.name}</h3>
         <p className="mt-1 text-[14.5px] text-cloud/70">
-          {product.kind} <span className="text-cloud/35">·</span> {product.form}
+          {productFacts(product)}
         </p>
         <Price product={product} className="mt-3" />
       </div>

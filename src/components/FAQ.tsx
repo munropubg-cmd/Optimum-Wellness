@@ -32,15 +32,11 @@ export function FAQ({
             </h2>
             <FadeUp delay={0.2}>
               <p className="mt-6 max-w-xs text-[16px] leading-relaxed text-ink/70">
-                Still wondering about something? Email or call us, and a real person on our team will get back to you.
+                Still wondering about something? Email us, and a real person on our team will get back to you.
               </p>
               <div className="mt-6 flex flex-col items-start gap-3">
                 <a href={`mailto:${brand.supportEmail}`} className="group inline-flex items-center gap-3 text-[15px] text-navy">
                   <span className="link-underline">{brand.supportEmail}</span>
-                  <Arrow className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-1" />
-                </a>
-                <a href={brand.phoneHref} className="group inline-flex items-center gap-3 text-[15px] text-navy">
-                  <span className="link-underline">{brand.phone}</span>
                   <Arrow className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-1" />
                 </a>
                 {showAllLink && (

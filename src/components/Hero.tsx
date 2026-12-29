@@ -9,7 +9,7 @@ import { Arrow } from "./ui";
 // No punctuation in the heading; the H1 carries the search phrase "telehealth care".
 const HEADING = "Telehealth care that\nfits into your life";
 const DESCRIPTION = "Licensed providers and a U.S. pharmacy, connected through one private online intake.";
-const TRUST = ["Licensed providers", "U.S. pharmacy", "HIPAA-compliant", "No insurance needed", "Discreet shipping if prescribed"];
+const TRUST = ["Licensed providers", "U.S. pharmacy", "Private & secure", "No insurance needed", "Discreet shipping if prescribed"];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);

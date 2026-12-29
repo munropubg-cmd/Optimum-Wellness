@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { type ReactNode } from "react";
-import { brand, categories, links, navLinks, partners, productPath } from "../data/content";
+import { brand, categories, links, navLinks, partners, platformDisclaimer, productPath, seal } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
 import { legalDocs } from "../data/legal";
 import { scrollToTop } from "../lib/smooth";
@@ -8,7 +8,7 @@ import { openStart } from "../lib/start";
 import { FadeUp, LineDraw, SplitReveal } from "./Reveal";
 import { Button, Eyebrow, Logo } from "./ui";
 
-const MARQUEE = ["Reviewed by licensed providers", "Filled by a licensed U.S. pharmacy", "HIPAA-compliant platform", "Shipped discreetly if prescribed", "Transparent pricing"];
+const MARQUEE = ["Reviewed by licensed providers", "Filled by a licensed U.S. pharmacy", "Private & secure", "Shipped discreetly if prescribed", "Transparent pricing"];
 
 export function Footer() {
   return (
@@ -51,16 +51,11 @@ export function Footer() {
                   {brand.supportEmail}
                 </a>
               </li>
-              <li>
-                <span className="text-cloud/60">Phone </span>
-                <a href={brand.phoneHref} className="link-underline text-cloud">
-                  {brand.phone}
-                </a>
-              </li>
               <li className="text-cloud/75">
-                {brand.address.line1}, {brand.address.line2}
+                {brand.legalName}, {brand.address.line1}, {brand.address.line2}
               </li>
             </ul>
+            <LegitScriptSeal />
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="outline-light" size="sm" href={links.patientPortal} arrow={false}>
                 Patient Portal
@@ -123,10 +118,7 @@ export function Footer() {
         <div className="flex flex-col gap-8 pt-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-4xl space-y-3 text-[14px] leading-relaxed text-cloud/75">
             <p>
-              Optimum Wellness is a healthcare technology platform and is not a medical provider or pharmacy. Telehealth services may be available in all 50
-              states where clinically appropriate and permitted by applicable law. Clinical care is provided by licensed providers affiliated with{" "}
-              {partners.provider.name}, an independent physician group. Prescriptions, if approved, are fulfilled by {partners.pharmacy.name}, a
-              licensed U.S. pharmacy.
+              {platformDisclaimer}
             </p>
             <p>
               Completing an intake does not guarantee treatment; prescriptions are issued only when a licensed provider determines they are
@@ -140,7 +132,7 @@ export function Footer() {
             <p className="font-medium text-cloud">Optimum Wellness is not for emergencies. If you are experiencing a medical emergency, call 911.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-6 text-[14px] text-cloud/70">
-            <span>© 2026 Optimum Wellness. All rights reserved.</span>
+            <span>© 2026 {brand.legalName}. All rights reserved.</span>
             <button onClick={() => scrollToTop({ immediate: false })} className="link-underline">
               Back to top ↑
             </button>
@@ -151,6 +143,14 @@ export function Footer() {
   );
 }
 
+/** LegitScript certification seal, as their official code writes it: served by LegitScript, linked to the live record. */
+function LegitScriptSeal() {
+  return (
+    <a href={seal.href} target="_blank" rel="noopener" title={seal.title} className="mt-8 block w-fit">
+      <img src={seal.src} alt={seal.alt} width={73} height={79} />
+    </a>
+  );
+}
 
 function FooterLink({ href, children, small = false }: { href: string; children: ReactNode; small?: boolean }) {
   const external = /^https?:/.test(href);
@@ -240,7 +240,7 @@ function CtaPanel() {
               <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
             </svg>
           </span>
-          <span className="text-[13px] font-medium">HIPAA-compliant platform</span>
+          <span className="text-[13px] font-medium">Private & secure</span>
         </motion.div>
       </div>
     </motion.div>

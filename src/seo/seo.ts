@@ -8,7 +8,7 @@
  * Title rules (client request): lead with one main keyword or treatment, one pipe, no dashes or commas.
  * Copy rules (brief section 7): describe what a medication is and how care works, never outcomes.
  */
-import { brand, categories, findProduct, links, moreFaqs, partners, productPath, requiredFaqs, steps, type Category, type Faq, type Product } from "../data/content";
+import { brand, categories, findProduct, links, moreFaqs, partners, platformDisclaimer, productFacts, productPath, requiredFaqs, seal, steps, type Category, type Faq, type Product } from "../data/content";
 import { legalDocs, type Block } from "../data/legal";
 
 export const SITE_URL = "https://www.optimumwellness.net";
@@ -45,11 +45,12 @@ const organization = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: brand.name,
+  legalName: brand.legalName,
   url: SITE_URL,
   logo: `${SITE_URL}/brand/logo.svg`,
   email: brand.supportEmail,
   slogan: brand.tagline,
-  description: `${brand.name} is a healthcare technology platform connecting patients with licensed providers affiliated with ${partners.provider.name}. Prescriptions, if approved, are fulfilled by ${partners.pharmacy.name}, a licensed U.S. pharmacy.`,
+  description: `${brand.name} is a healthcare technology platform connecting patients with licensed providers affiliated with ${partners.provider.name}. Prescriptions, if approved, are fulfilled by ${partners.pharmacy.name}.`,
   areaServed: { "@type": "Country", name: "United States" },
 };
 
@@ -75,11 +76,13 @@ function breadcrumbs(trail: { name: string; path: string }[]) {
 const nav = `<nav aria-label="Main"><a href="/">Optimum Wellness</a> · <a href="/#treatments">Treatments</a> · <a href="/#how-it-works">How it works</a> · <a href="/faq">FAQ</a> · <a href="/contact">Contact</a> · <a href="${links.patientPortal}">Patient Portal</a></nav>`;
 
 const disclaimer = `<footer>
-<p>Optimum Wellness is a healthcare technology platform and is not a medical provider or pharmacy. Telehealth services may be available in all 50 states where clinically appropriate and permitted by applicable law. Clinical care is provided by licensed providers affiliated with ${esc(partners.provider.name)}, an independent physician group. Prescriptions, if approved, are fulfilled by ${esc(partners.pharmacy.name)}, a licensed U.S. pharmacy.</p>
+<p>${esc(platformDisclaimer)}</p>
 <p>Completing an intake does not guarantee treatment; prescriptions are issued only when a licensed provider determines they are clinically appropriate. Compounded medications are not FDA-approved, and the FDA does not evaluate them for safety, effectiveness or quality. Individual results vary.</p>
 <p>Some images on this website are created or enhanced using AI and are shown for illustration only. They do not depict actual patients, results, providers, or staff.</p>
 <p>Optimum Wellness is not for emergencies. If you are experiencing a medical emergency, call 911.</p>
 <p>${legalDocs.map((d) => `<a href="/${d.slug}">${esc(d.navLabel)}</a>`).join(" · ")}</p>
+<p><a href="${seal.href}" target="_blank" title="${seal.title}"><img src="${seal.src}" alt="${seal.alt}" width="73" height="79" /></a></p>
+<p>${brand.legalName}, ${brand.address.line1}, ${brand.address.line2}. © 2026 ${brand.legalName}. All rights reserved.</p>
 </footer>`;
 
 const faqHtml = (items: Faq[]) =>
@@ -97,11 +100,11 @@ const wrap = (content: string) => `<div class="seo-static">${nav}<main>${content
 
 function homePage(): PageSeo {
   const body = wrap(`<h1>Online telehealth care, reviewed by licensed providers</h1>
-<p>Optimum Wellness connects you with licensed U.S. providers and a licensed U.S. pharmacy through a private online intake. Care areas include weight management, peptide therapy, hormone therapy, hair loss, skincare and sexual health. A licensed provider reviews every intake and prescribes only when treatment is clinically appropriate.</p>
+<p>Optimum Wellness connects you with licensed U.S. providers and a licensed U.S. pharmacy through a private online intake. Care areas include weight management, peptide therapy, hormone therapy, testosterone therapy, hair loss, skincare and sexual health. A licensed provider reviews every intake and prescribes only when treatment is clinically appropriate.</p>
 <section id="treatments"><h2>Treatments</h2>${categories
     .map(
       (c) => `<section id="${c.id}"><h3>${esc(c.name)}</h3><p>${esc(c.summary)}</p><ul>${c.products
-        .map((p) => `<li><a href="${productPath(p.slug)}">${esc(p.name)}</a>: ${esc(p.kind)} (${esc(p.form)})</li>`)
+        .map((p) => `<li><a href="${productPath(p.slug)}">${esc(p.name)}</a>: ${esc(productFacts(p))}</li>`)
         .join("")}</ul>${c.note ? `<p>${esc(c.note)}</p>` : ""}<p><a href="${c.intakeUrl}">Start your ${esc(c.name.toLowerCase())} intake</a></p></section>`,
     )
     .join("")}</section>
@@ -112,7 +115,7 @@ ${faqHtml(requiredFaqs)}`);
     path: "/",
     title: "Online Telehealth Care | Optimum Wellness",
     description:
-      "Telehealth for weight management, hormone therapy, peptides, hair loss, skincare and sexual health. One online intake reviewed by a licensed U.S. provider.",
+      "Telehealth for weight management, hormones, testosterone, peptides, hair, skin and sexual health. One online intake reviewed by a licensed U.S. provider.",
     jsonLd: [organization, website, { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, url: SITE_URL, name: "Online Telehealth Care", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } }, faqPage(requiredFaqs, "/")],
     body,
   };
@@ -121,7 +124,7 @@ ${faqHtml(requiredFaqs)}`);
 function productDescription(p: Product) {
   // Lowercase the first letter for mid-sentence use, but leave acronyms such as GLP-1 or PDE5 alone.
   const kind = /^[A-Z][a-z]/.test(p.kind) ? p.kind.charAt(0).toLowerCase() + p.kind.slice(1) : p.kind;
-  return `${p.name} is ${article(kind)} ${kind} available through a Optimum Wellness online intake. A licensed U.S. provider decides if it is right for you.`;
+  return `${p.name} is ${article(kind)} ${kind} available through an Optimum Wellness online intake. A licensed U.S. provider decides if it is right for you.`;
 }
 
 function productPage(product: Product, category: Category): PageSeo {
@@ -139,18 +142,17 @@ function productPage(product: Product, category: Category): PageSeo {
   const body = wrap(`<p><a href="/#treatments">Treatments</a> / <a href="/#${category.id}">${esc(category.name)}</a></p>
 <article>
 <h1>${esc(product.name)}</h1>
-<p>${esc(product.kind)} · ${esc(product.form)}</p>
+<p>${esc(productFacts(product))}</p>
 <p>${esc(product.description)}</p>
 <dl>
 <dt>Care area</dt><dd>${esc(category.name)}</dd>
 <dt>Type</dt><dd>${esc(product.kind)}</dd>
-<dt>Form</dt><dd>${esc(product.form)}</dd>
-<dt>Status</dt><dd>${product.compounded ? "Compounded, not FDA-approved" : "Prescription medication"}</dd>
+${product.form ? `<dt>Form</dt><dd>${esc(product.form)}</dd>\n` : ""}<dt>Status</dt><dd>${product.compounded ? "Compounded, not FDA-approved" : "Prescription medication"}</dd>
 <dt>Prescribed</dt><dd>Only if clinically appropriate</dd>
 </dl>
 <p><a href="${category.intakeUrl}">Start treatment: begin your ${esc(category.name.toLowerCase())} intake</a></p>
 <h2>What's included</h2>
-<p>A licensed provider affiliated with ${esc(partners.provider.name)} reviews your online intake. If treatment is clinically appropriate, ${esc(partners.pharmacy.name)}, a licensed U.S. pharmacy, fulfills your prescription and ships it in discreet packaging. You can message your care team through the patient portal.</p>
+<p>A licensed provider affiliated with ${esc(partners.provider.name)} reviews your online intake. If treatment is clinically appropriate, ${esc(partners.pharmacy.name)} fulfills your prescription and ships it in discreet packaging. You can message your care team through the patient portal.</p>
 <h2>How ${esc(product.name)} is prescribed</h2>
 <p>Your provider reviews your health history, current medications and goals, then decides whether ${esc(product.name)} is right for you. They may ask for more information, lab work or a consultation first. Completing an intake does not guarantee treatment.</p>
 ${category.note ? `<p>${esc(category.note)}</p>` : ""}
@@ -182,7 +184,7 @@ ${faqHtml(faqs)}`);
           "@type": "Drug",
           name: product.name,
           description: product.description,
-          dosageForm: product.form,
+          ...(product.form ? { dosageForm: product.form } : {}),
           prescriptionStatus: "https://schema.org/PrescriptionOnly",
         },
       },
@@ -213,16 +215,16 @@ function contactPage(): PageSeo {
   return {
     path: "/contact",
     title: "Contact Support | Optimum Wellness",
-    description: `Contact Optimum Wellness support at ${brand.supportEmail} for account and order questions, or reach the clinical and pharmacy teams behind your care.`,
+    description: `Contact Optimum Wellness support at ${brand.supportEmail} for account and order questions, and see who provides your clinical care and fills your prescriptions.`,
     jsonLd: [
       { "@type": "ContactPage", url: abs("/contact"), name: "Contact Optimum Wellness", about: { "@id": ORG_ID } },
       breadcrumbs([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]),
     ],
     body: wrap(`<h1>Contact Optimum Wellness</h1>
-<p>Questions about your account, an order or how Optimum Wellness works? Call or email our team. For questions about your treatment, contact your provider through the patient portal.</p>
+<p>Questions about your account, an order or how Optimum Wellness works? Email our team. For questions about your treatment, contact your provider through the patient portal.</p>
 <h2>Optimum Wellness support</h2><p><a href="mailto:${brand.supportEmail}">${brand.supportEmail}</a></p>
-<h2>Clinical care</h2><p>${esc(partners.provider.name)}, independent physician group: <a href="mailto:${partners.provider.email}">${partners.provider.email}</a>, ${partners.provider.phone}</p>
-<h2>Pharmacy and fulfillment</h2><p>${esc(partners.pharmacy.longName)}, licensed U.S. pharmacy: <a href="mailto:${partners.pharmacy.email}">${partners.pharmacy.email}</a>, ${partners.pharmacy.phone}</p>`),
+<h2>Clinical care</h2><p>${esc(partners.provider.name)}, an independent physician group. For questions about your treatment, message your provider in the <a href="${links.patientPortal}">Patient Portal</a>.</p>
+<h2>Pharmacy and fulfillment</h2><p>L${esc(partners.pharmacy.list.slice(1))}.</p>`),
   };
 }
 
@@ -245,10 +247,10 @@ function legalPages(): PageSeo[] {
     const path = `/${doc.slug}`;
     return {
       path,
-      title: `${doc.title} | Optimum Wellness`,
-      description: `Read the Optimum Wellness ${doc.title}, including how it applies to our online telehealth platform. Last updated ${doc.updated}.`,
+      title: doc.title.startsWith("Optimum Wellness") ? doc.title : `${doc.title} | Optimum Wellness`,
+      description: `Read the ${doc.title.startsWith("Optimum Wellness") ? "" : "Optimum Wellness "}${doc.title}, including how it applies to our online telehealth platform. ${doc.dateLabel ?? "Last updated"} ${doc.updated}.`,
       jsonLd: [breadcrumbs([{ name: "Home", path: "/" }, { name: doc.title, path }])],
-      body: wrap(`<h1>${esc(doc.title)}</h1><p>Last updated ${esc(doc.updated)}</p>${(doc.intro ?? []).map(blockHtml).join("")}${doc.sections
+      body: wrap(`<h1>${esc(doc.title)}</h1><p>${esc(doc.dateLabel ?? "Last updated")} ${esc(doc.updated)}</p>${(doc.intro ?? []).map(blockHtml).join("")}${doc.sections
         .map((s) => `<section><h2>${esc(s.title)}</h2>${s.blocks.map(blockHtml).join("")}</section>`)
         .join("")}`),
     };
@@ -333,7 +335,7 @@ export function llmsTxt(): string {
   const lines = [
     `# ${brand.name}`,
     "",
-    `> ${organization.description} Optimum Wellness offers online intakes for weight management, peptide therapy, hormone therapy, hair loss, skincare and sexual health. A licensed provider reviews every intake and prescribes only when treatment is clinically appropriate. Optimum Wellness is not for emergencies.`,
+    `> ${organization.description} Optimum Wellness offers online intakes for weight management, peptide therapy, hormone therapy, testosterone therapy, hair loss, skincare and sexual health. A licensed provider reviews every intake and prescribes only when treatment is clinically appropriate. Optimum Wellness is not for emergencies.`,
     "",
     "Important: completing an intake does not guarantee treatment. Compounded medications are not FDA-approved, and the FDA does not evaluate them for safety, effectiveness or quality. Individual results vary.",
     "",
@@ -341,7 +343,7 @@ export function llmsTxt(): string {
     ...categories.flatMap((c) => [
       "",
       `### ${c.name}`,
-      ...c.products.map((p) => `- [${p.name}](${abs(productPath(p.slug))}): ${p.kind}, ${p.form.toLowerCase()}${p.compounded ? " (compounded, not FDA-approved)" : ""}`),
+      ...c.products.map((p) => `- [${p.name}](${abs(productPath(p.slug))}): ${[p.kind, p.form?.toLowerCase()].filter(Boolean).join(", ")}${p.compounded ? " (compounded, not FDA-approved)" : ""}`),
       `- Start the ${c.name.toLowerCase()} intake: ${c.intakeUrl}`,
     ]),
     "",

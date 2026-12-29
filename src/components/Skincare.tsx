@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Category, Product } from "../data/content";
+import { productFacts, type Category, type Product } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
 import { ProductArt } from "./Artwork";
 import { FadeUp, SplitReveal } from "./Reveal";
@@ -140,7 +140,7 @@ function SkinCard({ product, index, intakeUrl, onDetails }: { product: Product; 
           <InfoTip product={product} onDark={false} />
         </div>
         <p className="mt-1.5 text-[14px] text-ink/60">
-          {product.kind} <span className="text-ink/30">·</span> {product.form}
+          {productFacts(product)}
         </p>
         <Price product={product} onDark={false} className="mt-2" />
         <div className="mt-auto flex items-center gap-2 pt-6">

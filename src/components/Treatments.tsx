@@ -6,13 +6,13 @@ import { openStart } from "../lib/start";
 import { FadeUp, SplitReveal } from "./Reveal";
 import { Arrow, Eyebrow } from "./ui";
 
-/** Six photo cards, three to a row, Skincare in the centre of the second. */
-const CARDS = ["weight-management", "peptides", "hormone-therapy", "hair-loss", "skincare", "sexual-health"];
+/** Seven photo cards: four then three on desktop, two across on phones with the last one full width. */
+const CARDS = ["weight-management", "peptides", "hormone-therapy", "testosterone", "hair-loss", "skincare", "sexual-health"];
 
 const byId = (id: string) => categories.find((c) => c.id === id)!;
 
 /**
- * Areas of care (after Huel's homepage): centred eyebrow, heading and line; six photo cards with the title
+ * Areas of care (after Huel's homepage): centred eyebrow, heading and line; seven photo cards with the title
  * top left and a round arrow bottom left; then a small pill for Lab Testing.
  */
 type TreatmentsProps = { id?: string; eyebrow?: string; heading?: string; intro?: string; className?: string };
@@ -40,10 +40,9 @@ export function Treatments({
         </FadeUp>
       </div>
 
-      {/* Six photo cards: two across on phones, three on desktop */}
-      <div className="mt-14 grid grid-cols-2 gap-2.5 md:mt-20 md:grid-cols-3 md:gap-4">
+      <div className="mt-14 grid grid-cols-2 gap-2.5 md:mt-20 md:grid-cols-12 md:gap-4">
         {CARDS.map((id, i) => (
-          <PhotoCard key={id} category={byId(id)} index={i % 3} />
+          <PhotoCard key={id} category={byId(id)} index={i % 4} className={i < 4 ? "aspect-[4/5] md:col-span-3" : i < 6 ? "aspect-[4/5] md:col-span-4 md:aspect-[16/15]" : "col-span-2 aspect-[16/11] md:col-span-4 md:aspect-[16/15]"} />
         ))}
       </div>
 
@@ -61,7 +60,7 @@ function openCategory(id: string) {
   openStart({ kind: "category", index: categories.findIndex((c) => c.id === id) });
 }
 
-function PhotoCard({ category, index }: { category: Category; index: number }) {
+function PhotoCard({ category, index, className }: { category: Category; index: number; className: string }) {
   return (
     <motion.a
       href={`/#${category.id}`}
@@ -70,7 +69,7 @@ function PhotoCard({ category, index }: { category: Category; index: number }) {
         openCategory(category.id);
       }}
       aria-label={`${category.name}: choose a treatment`}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-[20px] bg-night text-cloud md:rounded-[24px]"
+      className={`group relative block overflow-hidden rounded-[20px] bg-night text-cloud md:rounded-[24px] ${className}`}
       initial="hidden"
       whileInView="show"
       viewport={inViewOnce}

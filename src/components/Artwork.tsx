@@ -25,6 +25,7 @@ export function ProductArt({ product, className = "" }: { product: Product; clas
 /** Packshots with labels typeset by scripts/label-products.py (one square, transparent webp per product). */
 const LABELLED = new Set([
   "compounded-semaglutide", "compounded-tirzepatide", "compounded-sermorelin", "compounded-nad", "compounded-glutathione",
+  "compounded-bpc-157", "compounded-mots-c", "testosterone-therapy",
   "estradiol", "progesterone", "biest", "finasteride", "minoxidil", "finasteride-minoxidil",
   "tretinoin", "tretinoin-hyaluronate", "azelaic-acid-niacinamide", "sildenafil", "tadalafil", "compounded-pt-141",
 ]);

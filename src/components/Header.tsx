@@ -159,9 +159,6 @@ export function Header() {
               ))}
             </nav>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="flex flex-col gap-2 text-[14px] sm:flex-row sm:items-center sm:justify-between">
-              <a href={brand.phoneHref} className="link-underline w-fit">
-                {brand.phone}
-              </a>
               <a href={`mailto:${brand.supportEmail}`} className="link-underline w-fit">
                 {brand.supportEmail}
               </a>

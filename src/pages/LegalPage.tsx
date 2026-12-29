@@ -29,7 +29,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.8 }}
         >
-          Last updated {doc.updated}
+          {doc.dateLabel ?? "Last updated"} {doc.updated}
         </motion.p>
       </header>
 

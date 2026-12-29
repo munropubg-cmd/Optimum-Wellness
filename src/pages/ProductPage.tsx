@@ -9,7 +9,7 @@ import { Treatments } from "../components/Treatments";
 import { FAQ } from "../components/FAQ";
 import { FadeUp, SplitReveal } from "../components/Reveal";
 import { Arrow, Button, Eyebrow, FDA_NOTE } from "../components/ui";
-import { needsFdaNote, findProduct, moreFaqs, partners, productPath, requiredFaqs, steps, type Category, type Product } from "../data/content";
+import { needsFdaNote, findProduct, moreFaqs, partners, productFacts, productPath, requiredFaqs, steps, type Category, type Product } from "../data/content";
 import { ease, inViewOnce } from "../lib/motion";
 import { NotFound } from "./NotFound";
 
@@ -62,8 +62,8 @@ function expectTabs(product: Product, category: Category): ShowcaseTab[] {
   return [
     {
       label: "Your options",
-      title: `How ${name} comes`,
-      body: `${/,| or /.test(product.form) ? `Options for ${name}: ${product.form.toLowerCase()}.` : `${name} comes as a ${product.form.toLowerCase()}.`} If it's prescribed, your provider decides which form and dose suit you, and it arrives labeled for you.`,
+      title: product.form ? `How ${name} comes` : "Chosen with your provider",
+      body: !product.form ? `Your provider decides whether ${name} is appropriate and, if it's prescribed, which form and dose suit you. It arrives labeled for you.` : `${/,| or /.test(product.form) ? `Options for ${name}: ${product.form.toLowerCase()}.` : `${name} comes as a ${product.form.toLowerCase()}.`} If it's prescribed, your provider decides which form and dose suit you, and it arrives labeled for you.`,
       image: product.image ?? category.card ?? category.still,
     },
     {
@@ -75,7 +75,7 @@ function expectTabs(product: Product, category: Category): ShowcaseTab[] {
     {
       label: "Pharmacy",
       title: "Prepared and shipped to you",
-      body: `If you're prescribed ${name}, ${partners.pharmacy.name}, a licensed U.S. pharmacy, ${product.compounded ? "prepares it for your prescription and " : ""}ships it in discreet packaging with your provider's instructions.`,
+      body: `If you're prescribed ${name}, ${partners.pharmacy.name} ${product.compounded ? "prepares it for your prescription and " : ""}ships it in discreet packaging with your provider's instructions.`,
       image: "/images/stock/life-arrives.webp",
     },
     {
@@ -124,7 +124,7 @@ function ProductHero({ product, category }: { product: Product; category: Catego
   const rows: [string, string][] = [
     ["Care area", category.name],
     ["Type", product.kind],
-    ["Form", product.form],
+    ...(product.form ? ([["Form", product.form]] as [string, string][]) : []),
     ["Status", product.compounded ? "Compounded, not FDA-approved" : product.compoundedForms ? "Some forms compounded, not FDA-approved" : "Prescription medication"],
     ["Prescribed", "Only if clinically appropriate"],
   ];
@@ -183,7 +183,7 @@ function ProductHero({ product, category }: { product: Product; category: Catego
 
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.5 }}>
             <p className="mt-3 text-[15px] text-slate">
-              {product.kind} · {product.form}
+              {productFacts(product)}
             </p>
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/80">{product.description}</p>
 
@@ -243,7 +243,7 @@ function details(product: Product, category: Category): { title: string; body: R
         <ul className="space-y-2">
           <li>A licensed provider affiliated with {partners.provider.name} reviews your online intake.</li>
           <li>
-            If treatment is clinically appropriate, {partners.pharmacy.name}, a licensed U.S. pharmacy, fulfills your prescription and ships it in
+            If treatment is clinically appropriate, {partners.pharmacy.name} fulfills your prescription and ships it in
             discreet packaging.
           </li>
           <li>You can message your care team through the patient portal.</li>
@@ -500,7 +500,7 @@ function Related({ product, category }: { product: Product; category: Category }
               <div className="flex items-end justify-between gap-4 p-6">
                 <div>
                   <p className="text-[12.5px] text-slate">
-                    {p.compounded ? "Compounded" : "Prescription"} · {p.form}
+                    {[p.compounded ? "Compounded" : "Prescription", p.form].filter(Boolean).join(" · ")}
                   </p>
                   <h3 className="mt-1.5 text-[22px] leading-tight tracking-[-0.03em]">{p.name}</h3>
                   <p className="mt-1 text-[14.5px] text-ink/65">{p.kind}</p>

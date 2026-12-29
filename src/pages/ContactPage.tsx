@@ -21,25 +21,26 @@ export function ContactPage() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.8 }}
       >
-        Questions about your account, an order or how Optimum Wellness works? Call or email our team. For questions about your treatment,
+        Questions about your account, an order or how Optimum Wellness works? Email our team. For questions about your treatment,
         message your provider through the patient portal.
       </motion.p>
 
       <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5">
         <ContactCard dark title="Optimum Wellness support" role="Account, orders and general questions" index={0}>
-          <ContactLink href={brand.phoneHref}>{brand.phone}</ContactLink>
           <ContactLink href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</ContactLink>
           <ContactLink href={links.patientPortal}>Patient Portal</ContactLink>
         </ContactCard>
-        <ContactCard title="Clinical care" role={`${partners.provider.name}, independent physician group`} index={1}>
-          <ContactLink href={`mailto:${partners.provider.email}`}>{partners.provider.email}</ContactLink>
-          <ContactLink href={partners.provider.phoneHref}>{partners.provider.phone}</ContactLink>
+        <ContactCard
+          title="Clinical care"
+          role={`${partners.provider.name}, an independent physician group. For questions about your treatment, message your provider in the Patient Portal.`}
+          index={1}
+        >
+          <ContactLink href={links.patientPortal}>Patient Portal</ContactLink>
         </ContactCard>
-        <ContactCard title="Pharmacy and fulfillment" role={`${partners.pharmacy.longName}, licensed U.S. pharmacy`} index={2}>
-          <ContactLink href={`mailto:${partners.pharmacy.email}`}>{partners.pharmacy.email}</ContactLink>
-          <ContactLink href={partners.pharmacy.phoneHref}>{partners.pharmacy.phone}</ContactLink>
+        <ContactCard title="Pharmacy and fulfillment" role={`L${partners.pharmacy.list.slice(1)}.`} index={2}>
+          <ContactLink href={`mailto:${brand.supportEmail}`}>Ask about an order</ContactLink>
         </ContactCard>
-        <ContactCard title="Mailing address" role="Optimum Wellness" index={3}>
+        <ContactCard title="Mailing address" role={brand.legalName} index={3}>
           <p className="text-[17px] leading-snug">
             {brand.address.line1}
             <br />

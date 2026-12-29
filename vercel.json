@@ -50,11 +50,5 @@
       "destination": "/cancellation-refund-policy",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
   ]
 }

@@ -6,7 +6,9 @@
  * - GLP-1s are always "Compounded Semaglutide" / "Compounded Tirzepatide".
  * - Every compounded product (and every product with a compounded form) shows FDA_NOTE (ui.tsx) beside its
  *   Start treatment button and price.
- * - Only the brief's Launch treatments appear. No TRT, no Virtual Primary Care, no post-certification products.
+ * - Certified December 2026: Testosterone, BPC-157 and MOTS-c may appear. BPC-157 and MOTS-c show the name and labels only.
+ *   Still no TB-500, MIC-B12 or Virtual Primary Care.
+ * - No phone numbers and no partner contact details anywhere. Pharmacies are named only where Karpa supplied the wording.
  * - Intake URL paths stay exactly as supplied (e.g. "weight-loss"); on-page text says "weight management".
  * - Never use "Doctor Certified", "Certified Dr. Care", "LegitScript certified" or "board-certified".
  */
@@ -17,10 +19,8 @@ export const brand = {
   tagline: "Telehealth care, personally reviewed",
   domain: "optimumwellness.net",
   supportEmail: "ask@optimumwellness.net",
-  phone: "(408) 4-HEALTH",
-  phoneAlt: "408-443-2584",
-  phoneHref: "tel:+14084432584",
-  address: { line1: "30 N Gould St Ste R", line2: "Sheridan, WY 82801" },
+  legalName: "Optimum Wellness LLC",
+  address: { line1: "30 N Gould St, Ste R", line2: "Sheridan, WY 82801" },
 };
 
 export const links = {
@@ -29,8 +29,23 @@ export const links = {
 };
 
 export const partners = {
-  provider: { name: "Elite Care Health", email: "mayur@elite-care.health", phone: "813-755-6652", phoneHref: "tel:+18137556652" },
-  pharmacy: { name: "Rx Ave Health", longName: "Rx Ave Health", email: "info@rxave.health", phone: "321-421-7620", phoneHref: "tel:+13214217620" },
+  provider: { name: "Elite Care Health" },
+  /** `name` reads mid-sentence on every page; `list` is the approved wording for FAQs, Contact and the footer. */
+  pharmacy: {
+    name: "a licensed U.S. pharmacy",
+    list: "licensed U.S. 503A pharmacies: Vios Compounding Pharmacy, The Pharmacy Hub, and MediVera Compounding Pharmacy",
+  },
+};
+
+/** First paragraph of the required footer disclaimer, word for word (revision request, section 6). */
+export const platformDisclaimer = `${brand.legalName} is a healthcare technology platform and is not a medical provider or pharmacy. Telehealth services may be available in all 50 states where clinically appropriate and permitted by applicable law. Clinical care is provided by licensed providers affiliated with ${partners.provider.name}, an independent physician group. Prescriptions, if approved, are fulfilled by ${partners.pharmacy.list}.`;
+
+/** LegitScript seal: the exact link and image that their official code (static.legitscript.com/seals/53140925.js) writes. */
+export const seal = {
+  href: "https://www.legitscript.com/websites/?checker_keywords=optimumwellness.net",
+  title: "Verify LegitScript Approval for www.optimumwellness.net",
+  src: "https://static.legitscript.com/seals/53140925.png",
+  alt: "Verify Approval for www.optimumwellness.net",
 };
 
 export const media = {
@@ -54,8 +69,8 @@ export type Product = {
    */
   compoundedForms?: string;
   visual: ProductVisual;
-  /** Dosage forms, from the treatment guide. */
-  form: string;
+  /** Dosage forms, from the treatment guide. Left out where the forms are not confirmed. */
+  form?: string;
   /** What it is, in a few words. */
   kind: string;
   description: string;
@@ -66,6 +81,9 @@ export type Product = {
   /** Shown first and largest. */
   featured?: boolean;
 };
+
+/** "GHRH analog peptide · Vial", or just the type when the forms are not confirmed. */
+export const productFacts = (p: Product) => [p.kind, p.form].filter(Boolean).join(" · ");
 
 /** True when any form of the product is compounded, so the Not FDA-approved statement must sit beside it. */
 export const needsFdaNote = (p: Product) => p.compounded || !!p.compoundedForms;
@@ -149,12 +167,12 @@ export const categories: Category[] = [
     id: "peptides",
     name: "Peptides",
     short: "Peptides",
-    heroLine: "Sermorelin, NAD+ and glutathione",
+    heroLine: "Five compounded peptide options",
     intakeUrl: intake("peptide-therapy"),
     heading: "Peptide therapy,\nreviewed with *care.*",
     summary:
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
-    blurb: "Sermorelin, NAD+ and glutathione",
+    blurb: "Sermorelin, NAD+, glutathione, BPC-157 and MOTS-c",
     video: "/videos/sections/peptides.mp4", // bloodstream part of the ice bath film, loops seamlessly
     still: "/images/stock/sec-peptides-poster.webp",
     card: "/images/gen/care-peptides-8k.webp",
@@ -190,12 +208,29 @@ export const categories: Category[] = [
         kind: "Tripeptide formulation",
         description: `Compounded Glutathione is a formulation of glutathione, a tripeptide that occurs naturally in the body, offered through provider-directed treatment programs. ${rx} ${comp}`,
       },
+      // Name and labels only for these two: no benefit or mechanism wording.
+      {
+        slug: "compounded-bpc-157",
+        name: "Compounded BPC-157",
+        compounded: true,
+        visual: "liquid",
+        kind: "Compounded peptide",
+        description: `Compounded BPC-157 is offered through provider-directed treatment programs. ${rx} ${comp}`,
+      },
+      {
+        slug: "compounded-mots-c",
+        name: "Compounded MOTS-c",
+        compounded: true,
+        visual: "liquid",
+        kind: "Compounded peptide",
+        description: `Compounded MOTS-c is offered through provider-directed treatment programs. ${rx} ${comp}`,
+      },
     ],
   },
   {
     id: "hormone-therapy",
     name: "Hormone Therapy",
-    short: "HRT",
+    short: "Hormones",
     heroLine: "Estradiol, progesterone and BIEST",
     intakeUrl: intake("hrt"),
     heading: "Hormone care that\nfollows your *labs.*",
@@ -240,6 +275,36 @@ export const categories: Category[] = [
         form: "Capsule or cream",
         kind: "Estriol and estradiol blend",
         description: `BIEST (20:80) is a compounded blend of two estrogens, estriol and estradiol, offered through provider-directed hormone therapy programs. ${rx} ${comp}`,
+      },
+    ],
+  },
+  {
+    id: "testosterone",
+    name: "Testosterone",
+    short: "Testosterone",
+    heroLine: "Lab testing always comes first",
+    intakeUrl: intake("trt"),
+    heading: "Testosterone care,\nguided by your *labs.*",
+    summary:
+      "Testosterone therapy (TRT) offered through provider-directed programs. Lab testing comes first, and a licensed provider reviews your results before any treatment decision.",
+    blurb: "Testosterone Therapy (TRT), with lab testing first",
+    // Holding photo until the Testosterone images are chosen.
+    still: "/images/gen/hero-sky.webp",
+    card: "/images/gen/hero-sky.webp",
+    cardFocus: "50% 40%",
+    focus: "60% 30%",
+    secondary: { label: "Order Labs", href: links.labOrder },
+    note: "Testosterone therapy requires lab testing and provider oversight, and is never provided without prior testing.",
+    products: [
+      {
+        slug: "testosterone-therapy",
+        featured: true,
+        name: "Testosterone Therapy (TRT)",
+        compounded: false,
+        compoundedForms: "Some forms are compounded.",
+        visual: "liquid",
+        kind: "Testosterone hormone",
+        description: `Testosterone is a hormone offered through provider-directed testosterone therapy programs. ${rx} ${varies}`,
       },
     ],
   },
@@ -448,19 +513,11 @@ export const requiredFaqs: Faq[] = [
   },
   {
     q: "Who provides the clinical care?",
-    a: "Elite Care Health:",
-    links: [
-      { label: partners.provider.email, href: `mailto:${partners.provider.email}` },
-      { label: partners.provider.phone, href: partners.provider.phoneHref },
-    ],
+    a: "Clinical care is provided by independent licensed providers affiliated with Elite Care Health, an independent physician group.",
   },
   {
     q: "Who handles pharmacy and prescription fulfillment?",
-    a: "Rx Ave Health:",
-    links: [
-      { label: partners.pharmacy.email, href: `mailto:${partners.pharmacy.email}` },
-      { label: partners.pharmacy.phone, href: partners.pharmacy.phoneHref },
-    ],
+    a: `Prescriptions, if approved, are fulfilled by ${partners.pharmacy.list}.`,
   },
 ];
 
@@ -476,12 +533,17 @@ export const moreFaqs: Faq[] = [
     links: [{ label: "Order labs", href: links.labOrder }],
   },
   {
+    q: "Is lab testing required for testosterone therapy?",
+    a: "Yes. Testosterone therapy requires lab testing and provider oversight, and is never provided without prior testing.",
+    links: [{ label: "Order labs", href: links.labOrder }],
+  },
+  {
     q: "Can treatments cause side effects?",
     a: "Yes. Any prescription medication can cause side effects, and no treatment suits everyone. Your provider reviews your history before prescribing and can explain what to watch for. If something doesn't feel right, contact your care team, and call 911 in an emergency.",
   },
   {
     q: "How will my medication arrive?",
-    a: "If a licensed provider prescribes treatment, Rx Ave Health, a licensed U.S. pharmacy, prepares your prescription and ships it to the address you give us, in plain, discreet packaging.",
+    a: "If a licensed provider prescribes treatment, a licensed U.S. pharmacy prepares your prescription and ships it to the address you give us, in plain, discreet packaging.",
   },
   {
     q: "Do I need insurance?",
@@ -494,11 +556,10 @@ export const moreFaqs: Faq[] = [
   },
   {
     q: "How do I cancel or ask for a refund?",
-    a: "Our Cancellation and Refund Policy explains how to cancel and when refunds may apply. You're also welcome to email or call our team.",
+    a: "Our Cancellation and Refund Policy explains how to cancel and when refunds may apply. You're also welcome to email our team.",
     links: [
       { label: "Cancellation and Refund Policy", href: "/cancellation-refund-policy" },
       { label: brand.supportEmail, href: `mailto:${brand.supportEmail}` },
-      { label: brand.phone, href: brand.phoneHref },
     ],
   },
 ];

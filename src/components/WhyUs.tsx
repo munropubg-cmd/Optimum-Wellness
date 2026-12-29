@@ -36,7 +36,7 @@ export function WhyUs() {
         <Card index={0} tint="#DDF1ED" title="Transparent pricing" body="You'll see what a program costs before you commit. No insurance paperwork to chase and no surprise bills later.">
           <PricingUI key={`p${loop}`} play={inView} />
         </Card>
-        <Card index={1} tint="#DFEAF7" title="Medication shipped to you" body={`If your provider prescribes treatment, ${partners.pharmacy.name}, a licensed U.S. pharmacy, ships it to your door in discreet packaging.`}>
+        <Card index={1} tint="#DFEAF7" title="Medication shipped to you" body={`If your provider prescribes treatment, ${partners.pharmacy.name} ships it to your door in discreet packaging.`}>
           <ShippingUI key={`s${loop}`} play={inView} />
         </Card>
         <Card index={2} tint="#E6E9F4" title="Ongoing provider support" body="Your care team is there for follow-ups and adjustments. Any medication can cause side effects, so tell us how you're feeling.">
@@ -51,7 +51,8 @@ export function WhyUs() {
             <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
           </svg>
           <span>
-            <span className="font-medium">Private and secure.</span> Your information is handled on a HIPAA-compliant platform.
+            <span className="font-medium">Private & secure.</span> See how we handle your information in our{" "}
+            <a href="/privacy-policy" className="underline underline-offset-4">Privacy Policy</a>.
           </span>
         </p>
       </FadeUp>

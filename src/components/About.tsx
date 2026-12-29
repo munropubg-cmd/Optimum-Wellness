@@ -26,7 +26,7 @@ export const TRUST = [
   },
   {
     title: "A pharmacy you can name",
-    body: `If your provider prescribes treatment, ${partners.pharmacy.name}, a licensed U.S. pharmacy, prepares it and sends it to your door in plain packaging.`,
+    body: `If your provider prescribes treatment, ${partners.pharmacy.name} prepares it and sends it to your door in plain packaging.`,
     art: "pharmacy" as const,
   },
   {
@@ -124,7 +124,7 @@ export function About() {
           href="/faq"
           icon={<PharmacyArt />}
           title="A pharmacy you can name"
-          body={`If your provider prescribes treatment, ${partners.pharmacy.name}, a licensed U.S. pharmacy, prepares it and sends it to your door in plain packaging.`}
+          body={`If your provider prescribes treatment, ${partners.pharmacy.name} prepares it and sends it to your door in plain packaging.`}
         />
         <TrustCard
           index={2}

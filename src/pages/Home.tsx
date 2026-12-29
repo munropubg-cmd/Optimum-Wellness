@@ -15,8 +15,8 @@ import { WhyUs } from "../components/WhyUs";
  * are about the treatments themselves (medicines, life on a program, compounding, labs), not about the company.
  *
  *   hero (dark) → intro → areas of care → how it works (dark) → medications → weight (dark) → after you're prescribed →
- *   peptides (dark) → compounded vs commercial → hormone therapy (dark) → labs → hair loss (dark) →
- *   skincare (light, film on the left) → sexual health (dark) → why Optimum Wellness → FAQ → footer (dark)
+ *   peptides (dark) → compounded vs commercial → hormone therapy (dark) → labs → testosterone (dark) →
+ *   skincare (light, film on the left) → hair loss (dark) → why Optimum Wellness → sexual health (dark) → FAQ → footer (dark)
  *
  * The Founder section (components/Founder.tsx) is kept out until the client supplies an approved bio and photo.
  */
@@ -34,10 +34,11 @@ export function Home() {
       <Compounded />
       <CategorySection id="hormone-therapy" />
       <Labs />
-      <CategorySection id="hair-loss" />
+      <CategorySection id="testosterone" />
       <CategorySection id="skincare" />
-      <CategorySection id="sexual-health" />
+      <CategorySection id="hair-loss" />
       <WhyUs />
+      <CategorySection id="sexual-health" />
       <FAQ />
     </main>
   );

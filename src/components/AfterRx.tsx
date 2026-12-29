@@ -44,8 +44,8 @@ const TABS: ShowcaseTab[] = [
     body: "Any medication can cause side effects. Tell your care team how you're feeling, and if it's ever an emergency, call 911.",
     image: "/images/stock/life-support.webp",
     link: (
-      <a className="group inline-flex items-center gap-2" href={brand.phoneHref}>
-        <span className="link-underline">Call {brand.phone}</span>
+      <a className="group inline-flex items-center gap-2" href={`mailto:${brand.supportEmail}`}>
+        <span className="link-underline">Email {brand.supportEmail}</span>
         <Arrow className="h-3 w-3" />
       </a>
     ),
