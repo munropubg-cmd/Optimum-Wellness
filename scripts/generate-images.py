@@ -642,6 +642,14 @@ JOBS = {
         "Keep this same couple with the same faces, hair and clothes in the same golden field with dark trees behind. New picture at medium distance: he carries her piggyback, seen from the thighs up, both laughing, her arms around his shoulders and her chin on his shoulder, both faces turned to the left and toward the camera. They are on the right third of a wide 16:9 frame, the tops of their heads about one fifth down from the top edge. The left half is calm, softly blurred dry grass and dark trees with no people. Late afternoon light. Real unretouched editorial photograph, neutral white balance with true-to-life natural skin colour and no orange or yellow colour cast, visible pores, fine lines and small skin imperfections, subtle film grain. No text, no logos.",
         "1536x864",
     ),
+    "care-v6-peptides": (
+        "Keep this same man and this same woman with the same faces, the same back to back pose, the same black room and the same very large glowing red light panel above and behind them. "
+        "Change the clothes: she wears an elegant black off-shoulder top with long sleeves, her neck, collarbones and both shoulders visible, fully and tastefully dressed; he wears a fitted black half-sleeve t-shirt. "
+        "Make the skin truly real: visible pores, fine lines around the eyes, light freckles, faint redness, tiny hairs, a soft natural sheen on her shoulder and his forearm, uneven natural skin tone, no smoothing and no makeup-ad retouching. "
+        "Soft neutral light from the front left shapes their faces, with a clean red rim of light along her shoulder, their hair and necks. Relaxed, warm, confident expressions with the hint of a smile, both looking into the camera. "
+        "Chest-up framing with their hands natural. Real editorial photograph on a full-frame camera with an 85mm lens, neutral white balance, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -659,7 +667,7 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-v4-sec-sexual": "care-v2-sexual.jpg", "care-v4-sec-peptides": "care-v4-peptides.jpg",
         "care-v4-sec-testosterone": "care-v4-testosterone.jpg",
         "care-v5-peptides": "care-v4-sec-peptides.jpg", "care-v5-testosterone": "care-v4-testosterone.jpg",
-        "care-v5-sec-sexual": "care-v2-sexual.jpg"}
+        "care-v5-sec-sexual": "care-v2-sexual.jpg", "care-v6-peptides": "care-v5-peptides.jpg"}
 
 
 def generate(name: str) -> None:
