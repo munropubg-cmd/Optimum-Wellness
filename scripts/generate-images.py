@@ -563,6 +563,41 @@ JOBS = {
         "Photorealistic. No text.",
         "1536x864",
     ),
+    "care-v3-weight": (
+        "Editorial photograph at golden hour by the sea: a healthy woman's torso seen from just below the shoulders to the hips, face out of frame, standing in the right half of the picture, turned slightly toward the light. She wears a cream ribbed cropped tank top and high-waisted loose cream linen trousers, a strip of bare sun-kissed stomach visible between them, one hand resting lightly on her waistband. Strong warm low sun from the left makes her tanned skin glow, with a light sheen, bright highlights and soft long shadows. Background is blurred sunlit dune grass and warm hazy sky. Tasteful, fresh, healthy. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v3-weight-b": (
+        "Keep this same woman, the same front-facing pose, the same cream ribbed cropped tank top, her bare stomach clearly visible and unobstructed, arm relaxed at her side, face out of frame. "
+        "Changes: move her to the right side of the frame so the left third is open background; give her loose high-waisted cream linen trousers instead of shorts; "
+        "light her with strong warm golden hour sun from the left so her tanned skin is sun-kissed and glowing with bright highlights; background is blurred sunlit golden dune grass and a warm hazy sky. "
+        "Realistic skin with pores and tiny hairs. Photorealistic. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v3-peptides": (
+        "Photograph of a man and a woman, both about 42, both white Americans, standing side by side in a dark spa room under a rectangular overhead LED light therapy panel. The panel is clearly visible at the top of the picture, a grid of small round glowing amber lamps, and its warm amber light falls down on their hair, faces and shoulders. Both are fully covered in thick cream waffle spa bathrobes closed at the chest. Framed from the waist up with space above their heads, camera a few steps back. Relaxed natural pose: she stands slightly in front on the left with one hand on the collar of her robe, he stands behind her on the right, both looking calmly at the camera with faint smiles. Plain near-black brown background, soft glow and haze under the lamps. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v3-hair": (
+        "Close editorial photograph at golden hour outdoors: a white American man of about 42 with thick wavy dark brown hair runs one hand back through his hair, wind lifting it, face in three-quarter view, eyes nearly closed, soft smile, light stubble. He wears an open-collar cream linen shirt. Head and shoulders fill the frame and all of his hair is in frame. Strong low sun from behind and the side lights every strand of hair and gives his tanned skin a sun-kissed glow. Background is a blurred warm coastal hillside with golden grass. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v3-sec-weight": (
+        "Wide photograph at golden hour: a cheerful white American couple in their mid 40s walk along a coastal path through tall golden grass, close together, laughing, seen from the front. They have natural healthy average builds. She wears a cream ribbed top and tan trousers, he wears a brown henley shirt. Low warm sun behind them, sun-kissed glowing skin, bright hair edges, amber and brown tones. The couple occupies ONLY the right 40 percent of the frame, framed from the waist up with their heads in the upper third and clear space above them; the left 60 percent is calm, softly blurred background with nothing in it. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v3-sec-peptides": (
+        "Wide photograph in a dark spa room: a white American man of about 45 in a thick cream waffle bathrobe closed at the chest sits upright with his eyes closed and a calm face under a rectangular overhead LED light therapy panel. The panel is clearly visible at the top right above him, a grid of small round glowing amber lamps shining down on his hair, face and shoulders through light steam. Near-black brown stone background. The person occupies ONLY the right 40 percent of the frame, framed from the waist up with the head in the upper third and clear space above it; the left 60 percent is calm, softly blurred background with nothing in it. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v3-sec-testosterone": (
+        "Keep this exact same man with the same face, hair, sleeveless cream shirt and brown shorts, on the same terracotta clay tennis court. New wide scene: he stands relaxed at the net post in low golden evening sun, one hand resting on the net, looking off to the left with a slight smile, sun-kissed skin. The person occupies ONLY the right 40 percent of the frame, framed from the waist up with the head in the upper third and clear space above it; the left 60 percent is calm, softly blurred background with nothing in it. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1536x864",
+    ),
+    "care-v3-sec-hair": (
+        "Keep this exact same man with the same face, hair and cream linen shirt. New wide scene in the same golden hour coastal hillside: he looks toward the sun on the left with a relaxed smile, one hand pushing his hair back, wind in his hair, sun-kissed skin. The person occupies ONLY the right 40 percent of the frame, framed from the waist up with the head in the upper third and clear space above it; the left 60 percent is calm, softly blurred background with nothing in it. Realistic skin with pores, fine lines and tiny hairs, no plastic retouching. Photorealistic, 85mm lens. No text, no logos.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -574,7 +609,9 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-icetub-sauna-fit": "care-icetub-sauna.jpg", "care-icetub-bath-fit": "care-icetub-bath.jpg",
         "care-icetub-close": "care-icetub-sauna-fit.jpg",
         "care-icetub-bath-mid": "care-icetub-bath-fit.jpg",
-        "care-v2-hair": "care-hair-manref2.jpg"}
+        "care-v2-hair": "care-hair-manref2.jpg",
+        "care-v3-sec-testosterone": "care-v2-testosterone.jpg", "care-v3-sec-hair": "care-v3-hair.jpg",
+        "care-v3-weight-b": "care-v2-weight.jpg"}
 
 
 def generate(name: str) -> None:
