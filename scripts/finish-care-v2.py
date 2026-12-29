@@ -17,7 +17,7 @@ def save(src, dest, width, box=None):
 
 # Treatment cards
 save("v3-weight-b", "care-weight-v3", 1024, (190, 0, 1024, 1042))
-save("v5-peptides", "care-peptides-v5", 1024)
+save("v6-peptides", "care-peptides-v6", 1024)
 save("v5-testosterone", "care-testosterone-v5", 1024, (0, 0, 1024, 1262))
 save("v2-hair", "care-hair-v2", 1024)
 save("v2-sexual", "care-sexual-v2", 1024, (640, 0, 1331, 864))  # portrait crop of the wide photo
