@@ -650,6 +650,21 @@ JOBS = {
         "Chest-up framing with their hands natural. Real editorial photograph on a full-frame camera with an 85mm lens, neutral white balance, subtle film grain. No text, no logos.",
         "1024x1280",
     ),
+    "care-v7-peptides": (
+        "Keep this exact picture: the same man and woman with the same faces, the same back to back pose, her black off-shoulder top, the same red light panel, light and framing. "
+        "Change only the man's clothing: his t-shirt is gone and his shoulders, upper arm and upper chest are bare, as in a spa or skincare portrait, framed from the upper chest up, arms relaxed and lightly folded at the bottom edge. "
+        "Natural fit build of a man in his late 40s, not a bodybuilder. Real skin with pores, a few freckles and moles, fine hairs, slight unevenness and a soft sheen, with a red rim of light along his shoulder and neck. "
+        "Tasteful, calm, non-sexual editorial portrait. Neutral white balance, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
+    "care-v7-water-wide": (
+        "New wide 16:9 version of this picture with the same woman, the same calm lake and the same sunset mood. She is in the water up to her shoulders on the right third of the frame, wearing a simple dark swimsuit with straps, "
+        "head tilted gently back, eyes closed, wet hair smoothed back, face in profile turned to the left toward the low sun, peaceful natural expression. Her whole head is in frame with clear space above it. "
+        "The left two thirds is open calm water with soft ripples, a hazy dark tree line far away and a soft evening sky, with nothing else in it. "
+        "Low warm sun with gentle natural colour, true skin tones, not orange, slightly dark and moody so white text would read on the left. Realistic wet skin with pores, water droplets and fine hairs. "
+        "Real photograph, 50mm lens, subtle film grain. No birds, no text, no logos.",
+        "1536x864",
+    ),
 }
 
 # Reference images (only when the user asks for one: it can cost more). job name -> file in ../image-masters
@@ -667,7 +682,8 @@ REFS = {"care-peptides-ref1": "ref-peptides.png", "care-skin-ref1": "ref-skin.pn
         "care-v4-sec-sexual": "care-v2-sexual.jpg", "care-v4-sec-peptides": "care-v4-peptides.jpg",
         "care-v4-sec-testosterone": "care-v4-testosterone.jpg",
         "care-v5-peptides": "care-v4-sec-peptides.jpg", "care-v5-testosterone": "care-v4-testosterone.jpg",
-        "care-v5-sec-sexual": "care-v2-sexual.jpg", "care-v6-peptides": "care-v5-peptides.jpg"}
+        "care-v5-sec-sexual": "care-v2-sexual.jpg", "care-v6-peptides": "care-v5-peptides.jpg",
+        "care-v7-peptides": "care-v6-peptides.jpg", "care-v7-water-wide": "ref-hormone-live.jpg"}
 
 
 def generate(name: str) -> None:
