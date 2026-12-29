@@ -51,7 +51,7 @@ export const seal = {
 export const media = {
   heroVideo: "/videos/hero.mp4?v=9", // cut by scripts/edit-hero-video.py from scripts/hero-shots.json
   heroPoster: "/images/stock/hero-poster.webp?v=9",
-  howItWorks: "/images/gen/hiw-calm.jpg",
+  howItWorks: "/images/gen/hiw-grass.jpg",
   footer: "/images/gen/sec-hrt.webp",
   founder: "/images/gen/area-hrt-arms.webp",
 };

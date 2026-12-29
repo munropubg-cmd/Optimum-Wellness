@@ -1,6 +1,5 @@
 """
-Cuts our own studio portrait out of its plain backdrop for the Hormone Therapy stage, warms the blue clothes to suit the brown and gold palette, and makes the soft "How it works"
-background from our lake photo. No AI credits used.
+Cuts our own studio portrait out of its plain backdrop for the Hormone Therapy stage and warms the blue clothes to suit the brown and gold palette. No AI credits used.
 
 Run from site/:  python -I scripts/cut-people.py
 """
@@ -33,8 +32,3 @@ for name, (src, hue, sat, val) in JOBS.items():
     rgb = rgb * (1 - m[..., None]) + cv2.cvtColor(warm, cv2.COLOR_HSV2RGB) * m[..., None]
     img = Image.fromarray(np.dstack([rgb, al * 255]).clip(0, 255).astype(np.uint8), "RGBA")
     img.crop(img.getchannel("A").point(lambda x: 255 if x > 20 else 0).getbbox()).save(f"{OUT}{name}.webp", quality=92)
-
-lake = cv2.cvtColor(np.asarray(Image.open(f"{G}sec-hrt.webp").convert("RGB")), cv2.COLOR_RGB2BGR)[200:, :590]
-lake = cv2.GaussianBlur(cv2.resize(lake, (1920, 1080), interpolation=cv2.INTER_CUBIC), (0, 0), 22).astype(np.float32)
-lake = lake * np.array([0.42, 0.56, 0.68]) * 0.8
-cv2.imwrite("public/images/gen/hiw-calm.jpg", lake.clip(0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])

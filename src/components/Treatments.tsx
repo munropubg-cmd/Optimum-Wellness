@@ -83,8 +83,8 @@ function TreatmentCard({ category, index }: { category: Category; index: number 
         >
           <picture>
             {/* A full-width card uses the area's landscape photo instead of cropping the portrait one */}
-            {aloneOfThree && <source media="(min-width: 1024px)" srcSet={category.still} />}
-            {aloneOfTwo && <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={category.still} />}
+            {aloneOfThree && <source media="(min-width: 1024px)" srcSet={category.cardWide ?? category.still} />}
+            {aloneOfTwo && <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={category.cardWide ?? category.still} />}
             <img
               src={category.card}
               alt=""
