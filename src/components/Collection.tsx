@@ -694,6 +694,8 @@ function SectionBackdrop({ category }: { category: Category }) {
       <div className="absolute inset-0 hidden bg-[radial-gradient(58%_50%_at_10%_16%,rgba(0,0,0,0.5),rgba(0,0,0,0.18)_55%,rgba(0,0,0,0)_80%)] md:block" />
       <div className="absolute inset-0 hidden bg-gradient-to-r from-black/40 via-black/10 via-35% to-transparent to-60% md:block" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-transparent" />
+      {/* The DNA strand passes behind the small line above the cards: a soft shadow keeps that line readable */}
+      {category.id === "peptides" && <div className="absolute inset-0 bg-[radial-gradient(95%_16%_at_15%_57%,rgba(18,13,9,0.85),transparent)] md:bg-[radial-gradient(42%_15%_at_12%_66%,rgba(18,13,9,0.85),transparent)]" />}
     </div>
     </>
   );
