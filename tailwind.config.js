@@ -4,20 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Optimum Wellness palette (brief section 5: navy #1B4F8A, teal #2A9D8F, near black, slate, light blue, white).
-        // Token names are roles, not hues.
-        navy: "#0D2A47", // deep brand navy: primary dark background
-        night: "#0C0E11", // neutral near-black: base behind photos and film, so scrims never tint them
-        steel: "#143A60", // navy, one step lighter: secondary dark background
-        slate: "#4A5568", // slate gray: muted text on light
-        cobalt: "#1F7F74", // deep teal: readable accent on light backgrounds
-        sky: "#8FD3C9", // soft aqua (from the logo): accent on dark backgrounds
-        lime: "#2A9D8F", // brand teal: buttons and signature accents
-        cloud: "#F0F6FF", // brand light blue: light sections and type on dark
-        mist: "#E3EDF9", // alternating light sections
-        haze: "#D6E4F4", // one step deeper
-        ink: "#0A0A0A",
-        ocean: "#1B4F8A", // brand navy (logo wordmark): headings accents, gradients // near black: body type on light
+        // Dark spa palette (revision request, December 2026): dark brown, olive charcoal, cream, gold, dark gold.
+        // Token names are roles kept from the first build, not hues.
+        navy: "#1D1814", // dark brown: main dark background, body headings, text on gold buttons
+        night: "#15110E", // a shade deeper: base behind photos and film
+        steel: "#2E322C", // olive charcoal: alternative dark background
+        slate: "#6A5F54", // warm grey: muted text on light
+        cobalt: "#9A7333", // dark gold: small gold text and icons on cream
+        sky: "#F3DFA8", // pale gold: soft accent on dark
+        lime: "#EBCB82", // gold: buttons and accents (always with dark brown text)
+        cloud: "#F6F2EB", // cream: light sections and type on dark
+        mist: "#EDE6DA", // alternating light panels
+        haze: "#E2D8C8", // one step deeper
+        paper: "#F6F2EB", // cream too: the client wants every light section in this one cream
+        ink: "#1D1814", // body type on light
+        ocean: "#8A662C", // deeper gold for small filled shapes with white text
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

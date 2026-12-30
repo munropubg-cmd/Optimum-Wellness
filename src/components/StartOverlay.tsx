@@ -43,7 +43,7 @@ export function StartOverlay() {
           aria-modal="true"
           aria-label="Start treatment"
           className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-navy text-cloud"
-          style={{ backgroundImage: "radial-gradient(70% 55% at 50% 0%, rgba(42,157,143,0.22), transparent 70%)" }}
+          style={{ backgroundImage: "radial-gradient(70% 55% at 50% 0%, rgba(235,203,130,0.22), transparent 70%)" }}
           data-lenis-prevent
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
@@ -184,7 +184,7 @@ function CategoryView({ index }: { index: number }) {
             title={p.name}
             body={p.compounded ? `${p.kind}. Compounded medications are not FDA-approved.` : p.compoundedForms ? `${p.kind}. Some forms are compounded and not FDA-approved.` : `${p.kind}. Prescription only.`}
             media={
-              <div className="relative h-full w-full bg-[radial-gradient(circle_at_50%_45%,#ffffff,#DCE4F2_75%)]">
+              <div className="relative h-full w-full bg-[radial-gradient(circle_at_50%_45%,#ffffff,#E6DCCB_75%)]">
                 <ProductArt product={p} className="h-full w-full scale-125 transition-transform duration-[1200ms] ease-expo group-hover:scale-[1.35]" />
               </div>
             }

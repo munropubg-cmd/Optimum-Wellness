@@ -180,7 +180,7 @@ function CtaPanel() {
   });
   return (
     <motion.div
-      className="relative isolate grid overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1B4F8A_0%,#1F6FA0_55%,#2A9D8F_130%)] md:grid-cols-2"
+      className="relative isolate grid overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#1D1814_0%,#3B2E22_52%,#A67E3C_125%)] md:grid-cols-2"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={inViewOnce}
@@ -221,15 +221,15 @@ function CtaPanel() {
           style={{ WebkitMaskImage: "linear-gradient(to bottom, #000 80%, transparent)", maskImage: "linear-gradient(to bottom, #000 80%, transparent)" }}
           draggable={false}
         />
-        <motion.div className="absolute left-[4%] top-[12%] w-[210px] rounded-[18px] border border-white/25 bg-white/15 p-4 backdrop-blur-2xl" {...float(0.4)}>
+        <motion.div className="absolute left-[4%] top-[12%] hidden w-[210px] sm:block rounded-[18px] border border-white/25 bg-white/15 p-4 backdrop-blur-2xl" {...float(0.4)}>
           <p className="text-[12px] text-cloud/70">Your order</p>
           <p className="mt-1 text-[14px] font-medium">Shipped discreetly</p>
           <p className="mt-0.5 text-[12px] text-cloud/65">Filled by {partners.pharmacy.name}</p>
         </motion.div>
-        <motion.div className="absolute right-[4%] top-[42%] w-[200px] rounded-[18px] border border-white/25 bg-white/15 p-4 backdrop-blur-2xl" {...float(0.6)}>
+        <motion.div className="absolute right-[4%] top-[58%] w-[200px] sm:top-[42%] rounded-[18px] border border-white/25 bg-white/15 p-4 backdrop-blur-2xl" {...float(0.6)}>
           <p className="text-[12px] text-cloud/70">Provider review</p>
           <p className="mt-1 flex items-center gap-2 text-[14px] font-medium">
-            <span className="h-2 w-2 rounded-full bg-[#7FD8CC]" />
+            <span className="h-2 w-2 rounded-full bg-[#EBCB82]" />
             Intake received
           </p>
         </motion.div>

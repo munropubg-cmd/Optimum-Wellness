@@ -78,7 +78,7 @@ export function AfterRx({
   }, [active, inView, paused]);
 
   return (
-    <section ref={ref} id={id} className={`${tone === "white" ? "bg-white" : "bg-cloud"} py-24 md:py-36 px-site`}>
+    <section ref={ref} id={id} className={`${tone === "white" ? "bg-paper" : "bg-cloud"} py-24 md:py-36 px-site`}>
       {/* Centred header */}
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <FadeUp>
@@ -103,7 +103,7 @@ export function AfterRx({
               <li key={t.title} className={on ? "md:flex-1" : ""}>
                 <div
                   className={`flex h-full flex-col rounded-[22px] border transition-colors duration-500 ${
-                    on ? "border-transparent bg-[#DDF1ED]" : "border-navy/[0.08] bg-white hover:border-navy/20"
+                    on ? "border-transparent bg-[#EFE3CB]" : "border-navy/[0.08] bg-white hover:border-navy/20"
                   }`}
                 >
                   <button

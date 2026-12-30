@@ -11,7 +11,7 @@ const GAP = 8;
 const COPIES = 5; // rendered loops of the slide list, so neighbours always exist on both sides
 
 const Tick = () => (
-  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-white">
+  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-navy">
     <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
       <path d="m2.5 6.2 2.3 2.3 4.7-5" />
     </svg>
@@ -69,7 +69,7 @@ const SLIDES: { title: string; note: string; image: string; focus?: string; ui: 
     ui: (
       <Glass className="w-[290px]">
         <p className="flex items-center gap-2 text-[12px] text-cloud/75">
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-[10px] font-medium text-white">CT</span>
+          <span className="grid h-6 w-6 place-items-center rounded-full bg-lime text-[10px] font-medium text-navy">CT</span>
           Your care team
         </p>
         <p className="mt-2.5 text-[13.5px] leading-snug">Your results are in. Your provider will go over them with you before any treatment decision.</p>

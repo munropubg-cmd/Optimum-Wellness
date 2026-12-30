@@ -70,12 +70,18 @@ function SectionV1({ category, products, onDetails }: SectionProps) {
       viewport={inViewOnce}
     >
       <SectionBackdrop category={category} />
+      {category.id === "peptides" && <DnaStrand />}
 
       <div className="px-site">
         <SectionHeading category={category} />
       </div>
 
-      <ProductSlider category={category} products={products} onDetails={onDetails} />
+      <ProductSlider
+        category={category}
+        products={products}
+        onDetails={onDetails}
+        className={category.id === "peptides" ? "mt-[24rem] md:mt-56" : undefined}
+      />
 
       {/* HRT: after the cards, a centred closing line and the Order Labs button (brief: Order Labs in the HRT section) */}
       {products.length > 1 && (category.note || category.secondary) && (
@@ -211,7 +217,7 @@ function GuideCard({ category, products, index }: { category: Category; products
           </div>
         ))}
         <div className="mx-auto mt-1 flex items-center gap-2 rounded-full bg-cloud px-3.5 py-1.5 text-[12.5px] font-medium text-navy">
-          <span className="grid h-4 w-4 place-items-center rounded-full bg-lime text-white">
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-lime text-navy">
             <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="m2.5 6.2 2.3 2.3 4.7-5" />
             </svg>
@@ -381,7 +387,7 @@ function FeatureCard({ children, className = "", index = 0, style }: { children:
   return (
     <motion.div
       className={`relative overflow-hidden rounded-[28px] border border-cloud/10 backdrop-blur-xl ${className}`}
-      style={{ background: "linear-gradient(180deg, rgba(27,79,138,0.42) 0%, rgba(13,42,71,0.72) 100%)", ...style }}
+      style={{ background: "linear-gradient(180deg, rgba(154,115,51,0.42) 0%, rgba(29,24,20,0.72) 100%)", ...style }}
       variants={{ hidden: { opacity: 0, y: 60 }, show: { opacity: 1, y: 0, transition: { duration: 1.2, ease, delay: 0.25 + index * 0.12 } } }}
     >
       {children}
@@ -389,7 +395,7 @@ function FeatureCard({ children, className = "", index = 0, style }: { children:
   );
 }
 
-const GLOW = "radial-gradient(50% 50% at 50% 70%, rgba(42,157,143,0.55), rgba(42,157,143,0))";
+const GLOW = "radial-gradient(50% 50% at 50% 70%, rgba(235,203,130,0.55), rgba(235,203,130,0))";
 
 /**
  * Weight V2. Top: the two products either side of one large vial. The active product is bright, the other
@@ -541,7 +547,7 @@ function ReviewCard({ index }: { index: number }) {
 
       <div
         className="relative mt-5 h-[400px] w-[min(100%,300px)] overflow-hidden rounded-[24px] border border-cloud/15"
-        style={{ background: "linear-gradient(180deg, rgba(143,211,201,0.22) 0%, rgba(20,58,96,0.85) 70%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(243,223,168,0.22) 0%, rgba(46,50,44,0.85) 70%)" }}
       >
         <div className="relative z-10 px-5 pt-5 text-left">
           <p className="text-center text-[12.5px] text-cloud/70">Your intake</p>
@@ -593,7 +599,7 @@ function ReviewCard({ index }: { index: number }) {
         />
       </div>
 
-      <p className="relative z-10 -mt-8 text-[clamp(2.3rem,3.6vw,3.4rem)] leading-none tracking-[-0.05em] [text-shadow:0_10px_30px_rgba(13,42,71,0.7)]">
+      <p className="relative z-10 -mt-8 text-[clamp(2.3rem,3.6vw,3.4rem)] leading-none tracking-[-0.05em] [text-shadow:0_10px_30px_rgba(29,24,20,0.7)]">
         by a <em className="font-serif text-[1em] tracking-[-0.02em]">provider.</em>
       </p>
 
@@ -634,7 +640,7 @@ function SupportCard({ index, intakeUrl }: { index: number; intakeUrl: string })
           draggable={false}
         />
         <motion.div
-          className="absolute left-1/2 top-[80%] flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cloud/30 bg-cloud/90 py-2 pl-2 pr-4 text-[13.5px] font-medium text-navy shadow-[0_14px_30px_-12px_rgba(13,42,71,0.6)]"
+          className="absolute left-1/2 top-[80%] flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cloud/30 bg-cloud/90 py-2 pl-2 pr-4 text-[13.5px] font-medium text-navy shadow-[0_14px_30px_-12px_rgba(29,24,20,0.6)]"
           style={{ x: "-50%" }}
           variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 1, ease, delay: 1 } } }}
         >
@@ -681,7 +687,7 @@ function SectionBackdrop({ category }: { category: Category }) {
       ref={ref}
       aria-hidden
       // Phones: the photo starts below the heading and fades in, so words never sit on a face.
-      className="absolute inset-x-0 top-[120px] -z-10 h-[74svh] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_66%,transparent)] md:top-0 md:h-[96svh] md:[mask-image:linear-gradient(to_bottom,#000_68%,transparent)]"
+      className={`absolute inset-x-0 ${category.id === "peptides" ? "top-[330px]" : "top-[120px]"} -z-10 h-[74svh] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_66%,transparent)] md:top-0 md:h-[96svh] md:[mask-image:linear-gradient(to_bottom,#000_68%,transparent)]`}
     >
       <motion.div className="absolute inset-[-8%_0]" style={reduce ? undefined : { y }}>
         <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.1 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
@@ -697,6 +703,36 @@ function SectionBackdrop({ category }: { category: Category }) {
     </div>
     </>
   );
+}
+
+/**
+ * The DNA strand from the first preview, in brown and gold. Decoration only, no claims: it turns slowly in the dark part of
+ * the photo, between the heading and the treatment cards, and fades out before it reaches the couple. Phones: it sits above them.
+ */
+function DnaStrand() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute left-[-6%] top-[205px] -z-10 aspect-video w-[112%] mix-blend-screen [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)] md:left-[2%] md:top-[205px] md:w-[56%] md:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_66%,transparent_94%)]"
+    >
+      <LoopVideo src="/videos/sections/dna.mp4" poster="/images/stock/dna-poster.webp" className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_62%,transparent_80%)]" />
+    </div>
+  );
+}
+
+/** A silent decorative loop that plays only while it is on screen, and stays a still for people who prefer less motion. */
+function LoopVideo({ src, poster, className }: { src: string; poster: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduce]);
+  if (reduce) return <img src={poster} alt="" className={className} loading="lazy" />;
+  return <video ref={ref} src={src} poster={poster} className={className} muted loop playsInline preload="none" />;
 }
 
 /** Plays the category's loop only while the section is on screen, to keep the page light. */

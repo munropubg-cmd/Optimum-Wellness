@@ -51,7 +51,7 @@ export function AreaAvatars({ caption = true }: { caption?: boolean }) {
             onClick={() => scrollToTarget(`#${c.id}`)}
             title={c.name}
             aria-label={`See ${c.name}`}
-            className="relative -ml-3 h-14 w-14 overflow-hidden rounded-full border-[3px] border-cloud shadow-[0_8px_20px_-10px_rgba(13,42,71,0.5)] first:ml-0 md:h-16 md:w-16"
+            className="relative -ml-3 h-14 w-14 overflow-hidden rounded-full border-[3px] border-cloud shadow-[0_8px_20px_-10px_rgba(29,24,20,0.5)] first:ml-0 md:h-16 md:w-16"
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             whileHover={{ y: -4, zIndex: 10 }}
@@ -90,7 +90,7 @@ export function About() {
                 onClick={() => scrollToTarget(`#${c.id}`)}
                 title={c.name}
                 aria-label={`See ${c.name}`}
-                className="relative -ml-3 h-16 w-16 overflow-hidden rounded-full border-[3px] border-cloud shadow-[0_8px_20px_-10px_rgba(13,42,71,0.5)] first:ml-0"
+                className="relative -ml-3 h-16 w-16 overflow-hidden rounded-full border-[3px] border-cloud shadow-[0_8px_20px_-10px_rgba(29,24,20,0.5)] first:ml-0"
                 initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 whileHover={{ y: -4, zIndex: 10 }}
@@ -266,8 +266,8 @@ export function CareArt() {
       <motion.path d="M20 82h30l28-13a5 5 0 0 0-4.5-8.9L58 66" {...draw(0.35)} />
       <motion.path
         d="M50 50s-15-8.6-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10.4-15 19-15 19Z"
-        fill="#1F7F74"
-        stroke="#1F7F74"
+        fill="#9A7333"
+        stroke="#9A7333"
         initial={{ scale: 0, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true }}
@@ -292,10 +292,10 @@ export function PharmacyArt() {
     <svg viewBox="0 0 96 96" className="h-24 w-24 text-navy" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <motion.path d="M14 38 48 22l34 16v34L48 88 14 72V38Z" {...draw()} />
       <motion.path d="M14 38l34 16 34-16M48 54v34" strokeOpacity="0.45" {...draw(0.3)} />
-      <motion.path d="M31 30l34 16v12" stroke="#1F7F74" strokeWidth="2" {...draw(0.9)} />
+      <motion.path d="M31 30l34 16v12" stroke="#9A7333" strokeWidth="2" {...draw(0.9)} />
       <motion.g initial={{ y: -18, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: 1.3 }}>
-        <rect x="42" y="2" width="12" height="16" rx="2" stroke="#1F7F74" />
-        <path d="M42 7h12" stroke="#1F7F74" />
+        <rect x="42" y="2" width="12" height="16" rx="2" stroke="#9A7333" />
+        <path d="M42 7h12" stroke="#9A7333" />
       </motion.g>
     </svg>
   );
@@ -309,8 +309,8 @@ export function ClarityArt() {
       {[38, 48, 58].map((y, i) => (
         <motion.path key={y} d={`M30 ${y}h${i === 2 ? 22 : 32}`} strokeOpacity="0.45" {...draw(0.6 + i * 0.15)} />
       ))}
-      <motion.circle cx="66" cy="68" r="13" fill="#1F7F74" stroke="none" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease, delay: 1.1 }} />
-      <motion.path d="M61 68h10M66 63v10" stroke="#F0F6FF" strokeWidth="2" {...draw(1.5)} />
+      <motion.circle cx="66" cy="68" r="13" fill="#9A7333" stroke="none" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease, delay: 1.1 }} />
+      <motion.path d="M61 68h10M66 63v10" stroke="#F6F2EB" strokeWidth="2" {...draw(1.5)} />
     </svg>
   );
 }

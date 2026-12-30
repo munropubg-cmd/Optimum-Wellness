@@ -22,7 +22,7 @@ export function WhyUs() {
   }, [inView]);
 
   return (
-    <section ref={ref} id="why" className="bg-white py-24 md:py-36 px-site">
+    <section ref={ref} id="why" className="bg-paper py-24 md:py-36 px-site">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <FadeUp>
           <Eyebrow>Why Optimum Wellness</Eyebrow>
@@ -33,13 +33,13 @@ export function WhyUs() {
       </div>
 
       <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-5">
-        <Card index={0} tint="#DDF1ED" title="Transparent pricing" body="You'll see what a program costs before you commit. No insurance paperwork to chase and no surprise bills later.">
+        <Card index={0} tint="#EFE3CB" title="Transparent pricing" body="You'll see what a program costs before you commit. No insurance paperwork to chase and no surprise bills later.">
           <PricingUI key={`p${loop}`} play={inView} />
         </Card>
-        <Card index={1} tint="#DFEAF7" title="Medication shipped to you" body={`If your provider prescribes treatment, ${partners.pharmacy.name} ships it to your door in discreet packaging.`}>
+        <Card index={1} tint="#EDE6DA" title="Medication shipped to you" body={`If your provider prescribes treatment, ${partners.pharmacy.name} ships it to your door in discreet packaging.`}>
           <ShippingUI key={`s${loop}`} play={inView} />
         </Card>
-        <Card index={2} tint="#E6E9F4" title="Ongoing provider support" body="Your care team is there for follow-ups and adjustments. Any medication can cause side effects, so tell us how you're feeling.">
+        <Card index={2} tint="#E6E0D2" title="Ongoing provider support" body="Your care team is there for follow-ups and adjustments. Any medication can cause side effects, so tell us how you're feeling.">
           <SupportUI key={`c${loop}`} play={inView} />
         </Card>
       </div>
@@ -63,7 +63,7 @@ export function WhyUs() {
 function Card({ index, tint, title, body, children }: { index: number; tint: string; title: string; body: string; children: ReactNode }) {
   return (
     <motion.article
-      className="flex flex-col rounded-[26px] border border-navy/[0.06] bg-[#F5F8FC] p-3"
+      className="flex flex-col rounded-[26px] border border-navy/[0.06] bg-[#FAF7F1] p-3"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={inViewOnce}
@@ -81,12 +81,12 @@ function Card({ index, tint, title, body, children }: { index: number; tint: str
 }
 
 const Panel = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`w-full max-w-[290px] rounded-[16px] bg-white p-4 shadow-[0_24px_40px_-24px_rgba(13,42,71,0.35)] ${className}`}>{children}</div>
+  <div className={`w-full max-w-[290px] rounded-[16px] bg-white p-4 shadow-[0_24px_40px_-24px_rgba(29,24,20,0.35)] ${className}`}>{children}</div>
 );
 
 const Check = ({ on }: { on: boolean }) => (
   <motion.span
-    className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-white"
+    className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-navy"
     initial={{ scale: 0 }}
     animate={{ scale: on ? 1 : 0 }}
     transition={{ duration: 0.5, ease }}
@@ -112,7 +112,7 @@ function PricingUI({ play }: { play: boolean }) {
           {rows.map(([k, v], i) => (
             <motion.li
               key={k}
-              className="flex items-center gap-3 rounded-[10px] bg-[#F5F8FC] px-3 py-2.5 text-[13px]"
+              className="flex items-center gap-3 rounded-[10px] bg-[#FAF7F1] px-3 py-2.5 text-[13px]"
               initial={{ opacity: 0, x: -14 }}
               animate={play ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, ease, delay: 0.2 + i * 0.45 }}
@@ -153,7 +153,7 @@ function ShippingUI({ play }: { play: boolean }) {
     <Panel>
       <div className="flex items-center justify-between">
         <p className="text-[12px] font-medium text-ink/50">Your order</p>
-        <span className="rounded-full bg-[#DFEAF7] px-2.5 py-1 text-[11px] font-medium text-ocean">Discreet packaging</span>
+        <span className="rounded-full bg-[#EDE6DA] px-2.5 py-1 text-[11px] font-medium text-ocean">Discreet packaging</span>
       </div>
       <div className="relative mt-7 h-10">
         <span className="absolute inset-x-[10%] top-[9px] h-[3px] rounded-full bg-navy/10" />
@@ -180,7 +180,7 @@ function ShippingUI({ play }: { play: boolean }) {
             <motion.span
               className="block text-[11.5px] font-medium"
               initial={{ color: "rgba(10,10,10,0.35)" }}
-              animate={play ? { color: "#0D2A47" } : {}}
+              animate={play ? { color: "#1D1814" } : {}}
               transition={{ duration: 0.4, delay: 0.3 + i * 1.15 }}
             >
               {s}
@@ -222,14 +222,14 @@ function SupportUI({ play }: { play: boolean }) {
         I've had some mild nausea this week. Is that normal?
       </motion.p>
       {phase === 2 && (
-        <motion.span className="flex w-fit gap-1 rounded-[14px] bg-[#F0F3F8] px-3 py-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <motion.span className="flex w-fit gap-1 rounded-[14px] bg-[#F3EDE3] px-3 py-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           {[0, 1, 2].map((d) => (
             <motion.span key={d} className="h-1.5 w-1.5 rounded-full bg-navy/40" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.8, repeat: Infinity, delay: d * 0.15 }} />
           ))}
         </motion.span>
       )}
       <motion.p
-        className="w-fit max-w-[85%] rounded-[14px] rounded-bl-[4px] bg-[#F0F3F8] px-3 py-2 text-[12.5px] leading-snug text-navy"
+        className="w-fit max-w-[85%] rounded-[14px] rounded-bl-[4px] bg-[#F3EDE3] px-3 py-2 text-[12.5px] leading-snug text-navy"
         initial={{ opacity: 0, y: 8 }}
         animate={phase >= 3 ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.5, ease }}

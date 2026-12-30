@@ -57,7 +57,7 @@ export function StepIcon({ index, className = "" }: { index: number; className?:
           <motion.path
             key={i}
             d={s.d}
-            stroke={s.accent ? "#2A9D8F" : "currentColor"}
+            stroke={s.accent ? "#C9A24F" : "currentColor"}
             strokeWidth={1.4}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -72,7 +72,7 @@ export function StepIcon({ index, className = "" }: { index: number; className?:
                 },
               },
             }}
-            fill={s.fill ? "#2A9D8F" : "none"}
+            fill={s.fill ? "#C9A24F" : "none"}
           />
         );
       })}

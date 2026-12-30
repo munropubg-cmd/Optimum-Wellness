@@ -99,10 +99,10 @@ export function Header() {
           </div>
 
           <Link to="/" className="justify-self-center px-2" aria-label="Optimum Wellness home">
-            {/* All white on dark sections, the client's colour logo on light ones. Both are stacked and crossfade. */}
+            {/* Gold shield with a cream name on dark sections, dark brown name on light ones. Both are stacked and crossfade. */}
             <span className="relative block">
               <Logo className={`h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-0" : "opacity-100"}`} />
-              <Logo onDark mono className={`absolute inset-0 h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-100" : "opacity-0"}`} />
+              <Logo onDark className={`absolute inset-0 h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-100" : "opacity-0"}`} />
             </span>
           </Link>
 

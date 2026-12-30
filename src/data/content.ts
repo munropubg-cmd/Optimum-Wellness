@@ -49,8 +49,8 @@ export const seal = {
 };
 
 export const media = {
-  heroVideo: "/videos/hero.mp4?v=10", // one calm scene, looped by scripts/make-hero-loop.py
-  heroPoster: "/images/stock/hero-poster.webp?v=10",
+  heroVideo: "/videos/hero.mp4?v=11", // rotating film, warm grade: scripts/warm-films.py
+  heroPoster: "/images/stock/hero-poster.webp?v=11",
   howItWorks: "/images/how-it-works-bg.jpg",
   footer: "/images/banners/5.jpg",
   founder: "/images/founder-placeholder.webp",
