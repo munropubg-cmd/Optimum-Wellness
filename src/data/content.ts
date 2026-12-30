@@ -49,8 +49,8 @@ export const seal = {
 };
 
 export const media = {
-  heroVideo: "/videos/hero.mp4?v=11", // rotating film, warm grade: scripts/warm-films.py
-  heroPoster: "/images/stock/hero-poster.webp?v=11",
+  heroVideo: "/videos/hero.mp4?v=12", // rotating film, warm grade: scripts/warm-films.py
+  heroPoster: "/images/stock/hero-poster.webp?v=12",
   howItWorks: "/images/how-it-works-bg.jpg",
   footer: "/images/banners/5.jpg",
   founder: "/images/founder-placeholder.webp",
@@ -178,11 +178,12 @@ export const categories: Category[] = [
     summary:
       "Compounded peptide and coenzyme formulations offered through provider-directed programs, after a licensed provider has read your full intake.",
     blurb: "Sermorelin, NAD+, glutathione, BPC-157 and MOTS-c",
-    still: "/images/gen/sec-peptides-v4.webp",
-    card: "/images/gen/care-peptides-v7.webp",
+    video: "/videos/sections/dna.mp4", // the DNA strand on its own, brown and gold (scripts/warm-films.py); decoration only
+    still: "/images/stock/dna-poster.webp",
+    card: "/images/gen/care-peptides-v10.webp",
     cardFocus: "50% 0%",
-    focus: "80% 0%",
-    focusPhone: "62% 0%",
+    focus: "50% 40%",
+    focusPhone: "60% 40%",
     products: [
       {
         slug: "compounded-sermorelin",

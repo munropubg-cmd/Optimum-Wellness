@@ -657,6 +657,16 @@ JOBS = {
         "Tasteful, calm, non-sexual editorial portrait. Neutral white balance, subtle film grain. No text, no logos.",
         "1024x1280",
     ),
+    "care-v10-peptides": (
+        "Vertical editorial portrait of one attractive, healthy woman in her early 40s in a dark spa room. Above and just behind her head hangs a light therapy panel: a dark metal frame holding rows of small round individual LED bulbs, "
+        "each bulb a separate bright glowing dot with its own soft halo, warm amber-gold light. The panel is fully in frame across the top of the picture. "
+        "She wears a cream waffle-knit cotton robe, dark brown hair smoothed back wet, face to the camera, calm confident eyes looking into the lens, fingertips of one hand lightly touching her cheek. "
+        "Centred, framed from the waist up, with her whole head, both shoulders and both arms comfortably inside the frame and dark space on every side. "
+        "The gold light falls from above as a glowing rim on her hair, shoulders and robe, with a gentle neutral key light on her face so her skin keeps its true natural colour. "
+        "Dewy real skin with visible pores, fine lines and a few freckles. Deep near-black warm brown background that fades to darkness toward the bottom. "
+        "Real photograph, 85mm lens, shallow depth of field, subtle film grain. No text, no logos.",
+        "1024x1280",
+    ),
     "care-v7-water-wide": (
         "New wide 16:9 version of this picture with the same woman, the same calm lake and the same sunset mood. She is in the water up to her shoulders on the right third of the frame, wearing a simple dark swimsuit with straps, "
         "head tilted gently back, eyes closed, wet hair smoothed back, face in profile turned to the left toward the low sun, peaceful natural expression. Her whole head is in frame with clear space above it. "
