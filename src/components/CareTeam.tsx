@@ -47,7 +47,7 @@ export function CareTeam() {
             <Eyebrow>The people involved</Eyebrow>
           </FadeUp>
           <h2 className="display mt-6 text-[clamp(2.3rem,4.6vw,4.4rem)] text-navy">
-            <SplitReveal text={"Know exactly who\ncares for *you.*"} />
+            <SplitReveal text={"Know exactly who\ntakes care of *you.*"} />
           </h2>
         </div>
         <FadeUp delay={0.2} className="self-end md:col-span-4 md:col-start-9">
