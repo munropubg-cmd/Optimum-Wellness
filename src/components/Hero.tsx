@@ -91,9 +91,9 @@ export function Hero() {
                 target="_blank"
                 rel="noopener"
                 aria-label={`Start the ${c.name} intake (opens in a new tab)`}
-                className="glass group relative flex h-full items-center gap-3 rounded-[18px] p-2.5 pr-3 lg:gap-2.5 lg:p-2 lg:pr-1.5 transition-colors duration-500 hover:border-cloud/35 hover:bg-cloud/10"
+                className="glass group relative flex h-full items-center gap-3 rounded-[18px] p-2.5 pr-3 lg:gap-2 min-[1400px]:gap-2.5 lg:p-2 lg:pr-1.5 transition-colors duration-500 hover:border-cloud/35 hover:bg-cloud/10"
               >
-                <span className="relative h-[64px] w-[56px] lg:h-[58px] lg:w-[44px] xl:w-[50px] shrink-0 overflow-hidden rounded-[12px] bg-[radial-gradient(circle_at_50%_40%,rgba(246,242,235,0.5),rgba(243,223,168,0.14)_72%)]">
+                <span className="relative h-[64px] w-[56px] lg:h-[58px] lg:w-[38px] min-[1400px]:w-[50px] shrink-0 overflow-hidden rounded-[12px] bg-[radial-gradient(circle_at_50%_40%,rgba(246,242,235,0.5),rgba(243,223,168,0.14)_72%)]">
                   <span className="absolute inset-0 flex items-center justify-center">
                     <ProductArt product={c.products[0]} className="h-[62px] w-[62px] lg:h-[52px] lg:w-[52px] shrink-0 transition-transform duration-700 ease-expo group-hover:-translate-y-0.5 group-hover:scale-110" />
                   </span>
@@ -102,7 +102,7 @@ export function Hero() {
                   {/* Phones and tablets: the care area's full name and a short line, with the arrow in the corner. Desktop: short name and View. */}
                   <span className="block pr-9 text-[15.5px] font-medium leading-tight tracking-[-0.01em] lg:hidden">{c.name}</span>
                   <span className="mt-1 block pr-2 text-[12.5px] leading-snug text-cloud/65 lg:hidden">{c.heroLine}</span>
-                  <span className="hidden whitespace-nowrap text-[13px] font-medium xl:text-[14.5px] leading-tight tracking-[-0.01em] lg:block">{c.short}</span>
+                  <span className="hidden whitespace-nowrap text-[12px] font-medium xl:text-[13px] min-[1400px]:text-[14.5px] leading-tight tracking-[-0.01em] lg:block">{c.short}</span>
                   <span className="mt-1 hidden items-center gap-1.5 text-[12px] text-cloud/60 transition-colors duration-500 group-hover:text-lime lg:flex">
                     Start
                     <Arrow direction="up-right" className="h-2.5 w-2.5 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

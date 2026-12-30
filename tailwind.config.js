@@ -16,7 +16,7 @@ export default {
         cloud: "#F6F2EB", // cream: light sections and type on dark
         mist: "#EDE6DA", // alternating light panels
         haze: "#E2D8C8", // one step deeper
-        paper: "#FCFAF6", // warm white: light sections beside cream
+        paper: "#F6F2EB", // cream too: the client wants every light section in this one cream
         ink: "#1D1814", // body type on light
         ocean: "#8A662C", // deeper gold for small filled shapes with white text
       },

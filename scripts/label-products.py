@@ -1,193 +1,203 @@
 """
-Typesets pharmacy-style labels onto the blank packshots in public/images/products/raw/
-and writes one square, transparent webp per product to public/images/products/labelled/<slug>.webp.
+Product packs in the client's palette (final revision round, December 30, 2026, section 5): dark amber glass, gold or cream
+caps, cream labels with dark brown text. The label carries only the medication name, plus "Compounded" where it applies.
+No brand name, logo or other wording.
 
-Labels carry only: Compounded / Prescription, the medication name, what it is, the form,
-"Rx only" and a decorative barcode. No Optimum Wellness name, logo or website (brief, item 7),
-and no strengths or volumes (those are set by the prescriber).
-
-Run from site/:  python -I scripts/label-products.py [slug ...]
+Reads the blank packshots in public/images/products/raw/ and writes one square, transparent webp per product to
+public/images/products/labelled/<slug>.webp.   Run from site/:  python -I scripts/label-products.py [slug ...]
 """
-import hashlib, pathlib, sys
-from PIL import Image, ImageDraw, ImageFont
+import pathlib, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "public/images/products/raw"
 OUT = ROOT / "public/images/products/labelled"
 FONTS = pathlib.Path("C:/Windows/Fonts")
-F_REG, F_SEMI, F_BOLD = FONTS / "segoeui.ttf", FONTS / "seguisb.ttf", FONTS / "segoeuib.ttf"
+F_SEMI = FONTS / "seguisb.ttf"
 
-WHITE = (255, 255, 255)
-MINT = (143, 211, 201)   # brand sky
-TEAL = (42, 157, 143)    # brand lime / teal
-NAVY = (13, 42, 71)
-SLATE = (74, 85, 104)
+BROWN = (29, 24, 20)
+DARK_GOLD = (138, 100, 40)
+CREAM = np.array([247, 240, 226.0])
+GOLD = np.array([208, 164, 88.0])
+# Luminance of the navy pack -> amber glass
+GLASS = [(0.00, (18, 9, 4)), (0.10, (44, 21, 8)), (0.17, (78, 38, 14)), (0.24, (112, 58, 21)), (0.34, (156, 90, 36)), (0.55, (216, 158, 88)), (1.0, (255, 236, 205))]
+# Same, for card and foil: matte dark brown
+CARD = [(0.00, (18, 13, 9)), (0.12, (48, 34, 24)), (0.24, (74, 53, 37)), (0.45, (128, 100, 76)), (1.0, (250, 240, 225))]
 
-# Label area of each blank pack, in source pixels: (left, top, right, bottom), and the ink set.
+# band: label top and bottom at the pack's centre column (source pixels), traced from the pack unless `sag` fixes its curve.
 PACKS = {
-    "vial":    dict(box=(170, 715, 765, 1430), ink="light", k=1.00),
-    "bottle":  dict(box=(205, 560, 820, 1250), ink="light", k=1.00),
-    "dropper": dict(box=(215, 760, 805, 1300), ink="light", k=0.92),
-    "nasal":   dict(box=(278, 765, 552, 1330), ink="light", k=0.72),
-    "pump":    dict(box=(356, 470, 666, 1360), ink="light", k=0.78),
-    "tube":    dict(box=(285, 330, 760, 1010), ink="light", k=0.92),
-    "jar":     dict(box=(260, 432, 1280, 880), ink="light", k=1.05, wide=True),
-    "blister": dict(box=(150, 105, 870, 375), ink="light", k=0.95, strip=True),
-    "box-a":   dict(box=(262, 360, 710, 1240), ink="dark", k=0.86),
-    "box-b":   dict(box=(262, 360, 710, 1240), ink="dark", k=0.86),
+    "vial": dict(band=(676, 1466), ramp=GLASS, size=112, inset=0.05),
+    "bottle": dict(band=(520, 1395), ramp=GLASS, size=112, inset=0.05),
+    "dropper": dict(band=(700, 1410), ramp=GLASS, size=112, inset=0.04),
+    "nasal": dict(band=(800, 1400), sag=(4, 8), ramp=GLASS, size=92, inset=0.04),
+    "pump": dict(band=(470, 1440), ramp=GLASS, size=80, inset=0.03),
+    "tube": dict(band=(330, 1040), sag=(0, 0), ramp=CARD, size=104, inset=0.1),
+    "jar": dict(band=(468, 822), sag=(10, 16), ramp=GLASS, size=120, inset=0.1),
+    "blister": dict(ramp=CARD, size=88),
+    "box-a": dict(ramp=CARD, size=96),
+    "box-b": dict(ramp=CARD, size=96),
 }
 
-# slug: (pack, name lines, what it is, form line, compounded on this pack)
+# slug: (pack, name lines, compounded)
 PRODUCTS = {
-    "compounded-semaglutide": ("vial", ["Semaglutide"], "GLP-1 receptor agonist", "Injectable vial", True),
-    "compounded-tirzepatide": ("vial", ["Tirzepatide"], "Dual GIP / GLP-1 agonist", "Injectable vial", True),
-    "compounded-sermorelin": ("vial", ["Sermorelin"], "GHRH analog peptide", "Injectable vial", True),
-    "compounded-nad": ("nasal", ["NAD+"], "Coenzyme formulation", "Nasal spray", True),
-    "compounded-glutathione": ("box-a", ["Glutathione"], "Tripeptide formulation", "Troches", True),
-    "compounded-bpc-157": ("vial", ["BPC-157"], "", "", True),
-    "compounded-mots-c": ("vial", ["MOTS-c"], "", "", True),
-    "testosterone-therapy": ("vial", ["Testosterone"], "", "", False),
-    "estradiol": ("blister", ["Estradiol"], "Estrogen hormone", "Oral tablets", False),
-    "progesterone": ("jar", ["Progesterone"], "Progesterone hormone", "Topical cream", True),
-    "biest": ("pump", ["BIEST", "20:80"], "Estriol and estradiol", "Topical cream", True),
-    "finasteride": ("dropper", ["Finasteride"], "5-alpha reductase inhibitor", "Topical drops", True),
-    "minoxidil": ("bottle", ["Minoxidil"], "Oral vasodilator", "Oral tablets", False),
-    "finasteride-minoxidil": ("box-b", ["Finasteride", "Minoxidil"], "Two-ingredient formula", "Capsules", True),
-    "tretinoin": ("tube", ["Tretinoin"], "Topical retinoid", "Topical cream", True),
-    "tretinoin-hyaluronate": ("jar", ["Tretinoin", "Hyaluronate"], "Retinoid and hyaluronate", "Topical cream", True),
-    "azelaic-acid-niacinamide": ("pump", ["Azelaic Acid", "Niacinamide"], "Two-ingredient cream", "Topical cream", True),
-    "sildenafil": ("blister", ["Sildenafil"], "PDE5 inhibitor", "Oral tablets", False),
-    "tadalafil": ("bottle", ["Tadalafil"], "PDE5 inhibitor", "Oral tablets", False),
-    "compounded-pt-141": ("vial", ["PT-141"], "Melanocortin receptor agonist", "Injectable vial", True),
+    "compounded-semaglutide": ("vial", ["Semaglutide"], True),
+    "compounded-tirzepatide": ("vial", ["Tirzepatide"], True),
+    "compounded-sermorelin": ("vial", ["Sermorelin"], True),
+    "compounded-nad": ("nasal", ["NAD+"], True),
+    "compounded-glutathione": ("box-a", ["Glutathione"], True),
+    "compounded-bpc-157": ("vial", ["BPC-157"], True),
+    "compounded-mots-c": ("vial", ["MOTS-c"], True),
+    "testosterone-therapy": ("vial", ["Testosterone"], False),
+    "estradiol": ("blister", ["Estradiol"], False),
+    "progesterone": ("jar", ["Progesterone"], True),
+    "biest": ("pump", ["BIEST", "20:80"], True),
+    "finasteride": ("dropper", ["Finasteride"], True),
+    "minoxidil": ("bottle", ["Minoxidil"], False),
+    "finasteride-minoxidil": ("box-b", ["Finasteride", "Minoxidil"], True),
+    "tretinoin": ("tube", ["Tretinoin"], True),
+    "tretinoin-hyaluronate": ("jar", ["Tretinoin", "Hyaluronate"], True),
+    "azelaic-acid-niacinamide": ("pump", ["Azelaic Acid", "Niacinamide"], True),
+    "sildenafil": ("blister", ["Sildenafil"], False),
+    "tadalafil": ("bottle", ["Tadalafil"], False),
+    "compounded-pt-141": ("vial", ["PT-141"], True),
 }
 
 
-def font(path, size):
-    return ImageFont.truetype(str(path), max(8, int(size)))
+def smooth(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
 
 
-def fit(draw, text, path, size, width, tracking=0.0):
-    """Largest font up to `size` whose text fits `width`."""
-    while size > 8:
-        f = font(path, size)
-        if text_w(draw, text, f, tracking) <= width:
-            return f
-        size -= 1
-    return font(path, 8)
+def ramp(lum, stops):
+    return np.stack([np.interp(lum, [s for s, _ in stops], [c[k] for _, c in stops]) for k in range(3)], -1)
 
 
-def text_w(draw, text, f, tracking=0.0):
+def edge(lum, x0, x1, guess, sign, reach=45):
+    """Label edge per column: strongest lightness step near `guess`, fitted with a parabola so it stays a clean curve."""
+    xs, ys = [], []
+    for x in range(x0 + (x1 - x0) // 10, x1 - (x1 - x0) // 10, 6):
+        col = lum[guess - reach : guess + reach, x - 3 : x + 4].mean(1)
+        g = (np.convolve(col, [1, 1, 1, 1, 1], "valid")[6:] - np.convolve(col, [1, 1, 1, 1, 1], "valid")[:-6]) * sign
+        if g.max() > 0.06:
+            xs.append(x), ys.append(guess - reach + int(g.argmax()) + 5)
+    if len(xs) < 12:
+        return np.poly1d([guess])
+    xs, ys = np.array(xs), np.array(ys)
+    keep = abs(ys - np.median(ys)) < 16
+    fit = np.poly1d(np.polyfit(xs[keep], ys[keep], 2))
+    return fit
+
+
+def recolour(pack):
+    """Blank pack in the new colours, and the label's box (left, top, right, bottom)."""
+    p = PACKS[pack]
+    im = Image.open(RAW / f"{pack}.webp").convert("RGBA")
+    a = np.asarray(im).astype(float)
+    rgb, al = a[..., :3], a[..., 3]
+    lum = rgb @ [0.299, 0.587, 0.114] / 255
+    hsv = np.asarray(im.convert("RGB").convert("HSV")).astype(float)
+    hue, sat = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255
+    blue = smooth(hue, 192, 202) * smooth(sat, 0.22, 0.42)
+    teal = smooth(hue, 145, 158) * (1 - smooth(hue, 192, 202)) * smooth(sat, 0.22, 0.42)
+    # What is left is metal, white plastic, tablets and white card. Metal stays metal, only a little warmer; whites turn cream.
+    white = smooth(lum, 0.60, 0.80)[..., None]
+    grey = lum[..., None] * 255
+    neutral = grey * np.array([1.02, 0.985, 0.93]) * (1 - white) + np.clip(lum[..., None] * CREAM * 1.04, 0, 255) * white
+    out = neutral * (1 - blue - teal)[..., None] + ramp(lum, p["ramp"]) * blue[..., None]
+    out += np.clip(GOLD * (0.42 + 1.35 * lum[..., None]), 0, 255) * teal[..., None]
+
+    H, W = lum.shape
+    if "band" in p:
+        t, b = p["band"]
+        mid = (t + b) // 2
+        solid = np.where(al[mid] > 200)[0]
+        if pack == "nasal":  # the loose cap stands beside the bottle
+            solid = solid[: np.argmax(np.diff(solid) > 3) + 1] if (np.diff(solid) > 3).any() else solid
+        x0, x1 = solid[0], solid[-1]
+        if "sag" in p:
+            u = np.poly1d([2 / (x1 - x0), -(x0 + x1) / (x1 - x0)])
+            top, bot = (np.poly1d([y]) - k * u * u for y, k in zip((t, b), p["sag"]))
+        else:
+            top, bot = edge(lum, x0, x1, t, 1), edge(lum, x0, x1, b, -1)
+        yy, xx = np.mgrid[0:H, 0:W]
+        on = smooth(yy - top(xx), -1, 1) * (1 - smooth(yy - bot(xx), -1, 1)) * (xx <= (x1 + 6 if pack == "nasal" else W))
+        # The pack's own light, so the paper follows the curve: average per column, normalised, softened.
+        prof = lum[max(t, 560) + 60 : b - 60].mean(0) if pack != "jar" else lum[t + 40 : b - 40].mean(0)
+        prof = np.convolve(np.pad(prof, 12, "edge"), np.ones(25) / 25, "valid")
+        shade = np.clip(prof / np.percentile(prof[x0:x1], 80), 0, 1.06) ** 0.62
+        rel = (xx - x0) / (x1 - x0)
+        shade = shade[None, :] * (0.80 + 0.20 * smooth(np.minimum(rel, 1 - rel), 0, 0.13)) 
+        if pack == "tube":  # straight sides that narrow: shade by distance from the tube's own edge, row by row
+            first, last = np.argmax(al > 128, 1)[:, None], W - 1 - np.argmax(al[:, ::-1] > 128, 1)[:, None]
+            rel = np.clip((xx - first) / np.maximum(last - first, 1), 0, 1)
+            shade = 0.80 + 0.18 * smooth(np.minimum(rel, 1 - rel), 0, 0.2)
+        fibre = np.random.default_rng(4).normal(0, 1.2, (H, W))[..., None]
+        paper = np.clip(CREAM * shade[..., None] + fibre, 0, 255)
+        # A hairline of gold at the top and bottom of the label
+        d1, d2 = yy - top(xx), bot(xx) - yy
+        line = np.maximum(smooth(d1, 13, 15) * (1 - smooth(d1, 18, 20)), smooth(d2, 13, 15) * (1 - smooth(d2, 18, 20)))[..., None]
+        paper = paper * (1 - line * 0.75) + GOLD * 0.86 * shade[..., None] * line * 0.75
+        out = out * (1 - on[..., None]) + paper * on[..., None]
+        cx = (x0 + x1) / 2
+        box = (x0, float(top(cx)), x1, float(bot(cx)))
+    elif pack == "blister":
+        yy, xx = np.mgrid[0:H, 0:W]
+        edge_x = np.where(al[220] > 200)[0]
+        box = (int(edge_x[0]) + 42, 104, int(edge_x[-1]) - 42, 340)
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).rounded_rectangle(box, 26, fill=255)
+        on = np.asarray(m.filter(ImageFilter.GaussianBlur(0.8)))[..., None] / 255
+        shade = np.clip(lum[..., None] / np.percentile(lum[120:320, 120:900], 70), 0.95, 1.02)
+        out = out * (1 - on) + np.clip(CREAM * shade, 0, 255) * on
+    else:
+        box = (210, 325, 750, 1300)
+    return Image.fromarray(np.dstack([np.clip(out, 0, 255), al]).round().astype("uint8"), "RGBA"), box
+
+
+def width(d, text, f, tracking=0.0):
+    return sum(d.textlength(c, font=f) for c in text) + tracking * f.size * (len(text) - 1) if tracking else d.textlength(text, font=f)
+
+
+def put(d, cx, y, text, f, fill, tracking=0.0):
+    x = cx - width(d, text, f, tracking) / 2
     if not tracking:
-        return draw.textlength(text, font=f)
-    return sum(draw.textlength(c, font=f) for c in text) + tracking * f.size * (len(text) - 1)
-
-
-def put(draw, xy, text, f, fill, tracking=0.0, anchor_center=None):
-    x, y = xy
-    if anchor_center is not None:
-        x = anchor_center - text_w(draw, text, f, tracking) / 2
-    if not tracking:
-        draw.text((x, y), text, font=f, fill=fill)
-        return
+        return d.text((x, y), text, font=f, fill=fill, anchor="ls")
     for c in text:
-        draw.text((x, y), c, font=f, fill=fill)
-        x += draw.textlength(c, font=f) + tracking * f.size
-
-
-def barcode(draw, x, y, w, h, seed, fill):
-    bits = hashlib.sha1(seed.encode()).digest() * 4
-    cx, i = x, 0
-    while cx < x + w:
-        bw = 1 + bits[i] % 3
-        if i % 2 == 0:
-            draw.rectangle([cx, y, min(cx + bw - 1, x + w), y + h], fill=fill)
-        cx += bw + 1
-        i += 1
+        d.text((x, y), c, font=f, fill=fill, anchor="ls")
+        x += d.textlength(c, font=f) + tracking * f.size
 
 
 def label(slug):
-    pack, lines, what, form, comp = PRODUCTS[slug]
+    pack, lines, comp = PRODUCTS[slug]
     p = PACKS[pack]
-    base = Image.open(RAW / f"{pack}.webp").convert("RGBA")
+    base, (l, t, r, b) = recolour(pack)
     ink = Image.new("RGBA", base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(ink)
-    l, t, r, b = p["box"]
-    W, H = r - l, b - t
-    k = p["k"]
-    cx = (l + r) / 2
-    light = p["ink"] == "light"
-    main = (*WHITE, 246) if light else (*NAVY, 255)
-    soft = (*WHITE, 168) if light else (*SLATE, 235)
-    accent = (*MINT, 255) if light else (*TEAL, 255)
-    eyebrow = "COMPOUNDED" if comp else "PRESCRIPTION"
-
-    if p.get("strip"):
-        # Blister: a single compact header above the teal line.
-        f_e = font(F_SEMI, 22 * k)
-        put(d, (l, t + 18), eyebrow, f_e, accent, tracking=0.22)
-        f_n = fit(d, lines[0], F_SEMI, 84 * k, W * 0.62)
-        d.text((l, t + 52), lines[0], font=f_n, fill=main)
-        f_s = font(F_REG, 26 * k)
-        d.text((l, t + 52 + f_n.size * 1.12), f"{what}  ·  {form}", font=f_s, fill=soft)
-        f_rx = font(F_BOLD, 26 * k)
-        put(d, (r - text_w(d, "Rx only", f_rx), t + 18), "Rx only", f_rx, main)
-        barcode(d, r - 150, t + H - 70, 150, 46, slug, soft)
-    elif p.get("wide"):
-        # Jar: name left, details right, divided by a thin rule.
-        f_e = font(F_SEMI, 24 * k)
-        put(d, (l, t + 40), eyebrow, f_e, accent, tracking=0.22)
-        y = t + 86
-        for ln in lines:
-            f_n = fit(d, ln, F_SEMI, 92 * k, W * 0.55)
-            d.text((l, y), ln, font=f_n, fill=main)
-            y += f_n.size * 1.08
-        d.rectangle([l, y + 22, l + 90, y + 26], fill=accent)
-        f_s = font(F_REG, 30 * k)
-        d.text((l, y + 46), what, font=f_s, fill=soft)
-        dx = l + W * 0.70
-        d.line([dx - 40, t + 50, dx - 40, b - 60], fill=soft, width=2)
-        f_f = font(F_SEMI, 30 * k)
-        d.text((dx, t + 50), form, font=f_f, fill=main)
-        f_rx = font(F_BOLD, 34 * k)
-        d.text((dx, t + 100), "Rx only", font=f_rx, fill=main)
-        d.text((dx, t + 150), "Use only as directed", font=font(F_REG, 24 * k), fill=soft)
-        barcode(d, int(dx), b - 120, 230, 56, slug, soft)
-    else:
-        # Upright packs: centred stack.
-        pad = W * 0.06
-        y = t + H * 0.11
-        f_e = fit(d, eyebrow, F_SEMI, 26 * k, W - 2 * pad, tracking=0.24)
-        put(d, (0, y), eyebrow, f_e, accent, tracking=0.24, anchor_center=cx)
-        y += f_e.size * 2.0
-        for ln in lines:
-            f_n = fit(d, ln, F_SEMI, 104 * k, W - 2 * pad)
-            put(d, (0, y), ln, f_n, main, anchor_center=cx)
-            y += f_n.size * 1.12
-        y += 34 * k
-        d.rectangle([cx - 40 * k, y, cx + 40 * k, y + 5 * k], fill=accent)
-        y += 30 * k
-        f_s = fit(d, what, F_REG, 30 * k, W - 2 * pad)
-        put(d, (0, y), what, f_s, soft, anchor_center=cx)
-        # Footer: form, Rx only, barcode
-        f_f = fit(d, form.upper(), F_SEMI, 24 * k, W - 2 * pad, tracking=0.16)
-        f_rx = font(F_BOLD, 30 * k)
-        bh = 52 * k
-        yb = b - H * 0.05 - bh
-        barcode(d, int(cx - 75 * k), int(yb), int(150 * k), int(bh), slug, soft)
-        yr = yb - f_rx.size * 1.6
-        put(d, (0, yr), "Rx only", f_rx, main, anchor_center=cx)
-        yf = yr - f_f.size * 1.9
-        put(d, (0, yf), form.upper(), f_f, main, tracking=0.16, anchor_center=cx)
-        d.line([l + pad, yf - 22 * k, r - pad, yf - 22 * k], fill=soft, width=max(1, int(2 * k)))
-
-    # Ink only where the pack is opaque, so nothing spills past its edge.
-    alpha = Image.composite(ink.getchannel("A"), Image.new("L", base.size, 0), base.getchannel("A").point(lambda v: 255 if v > 200 else 0))
-    ink.putalpha(alpha)
+    cx, room = (l + r) / 2, (r - l) * (1 - 2 * p.get("inset", 0.09)) - 20
+    if pack == "tube":  # the tube narrows towards the cap
+        room *= 0.86
+    size = p["size"]
+    while max(width(d, s, ImageFont.truetype(str(F_SEMI), size)) for s in lines) > room:
+        size -= 1
+    if pack == "jar" and len(lines) > 1:
+        size = 88
+    name = ImageFont.truetype(str(F_SEMI), size)
+    small = ImageFont.truetype(str(F_SEMI), max(24, round(size * 0.34)))
+    while comp and width(d, "COMPOUNDED", small, 0.18) > room:
+        small = ImageFont.truetype(str(F_SEMI), small.size - 1)
+    lead = size * 1.12
+    block = lead * (len(lines) - 1) + size * 0.72 + (small.size * 0.72 + size * 0.52 if comp else 0)
+    y = (t + b) / 2 - block / 2
+    if comp:
+        put(d, cx, y + small.size * 0.72, "COMPOUNDED", small, (*DARK_GOLD, 255), 0.18)
+        y += small.size * 0.72 + size * 0.52
+    for i, s in enumerate(lines):
+        put(d, cx, y + size * 0.72 + i * lead, s, name, (*BROWN, 250))
     out = Image.alpha_composite(base, ink)
 
     # Square, transparent canvas with the pack centred at a consistent size.
-    bbox = out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
-    out = out.crop(bbox)
+    out = out.crop(out.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
     S, M = 1200, 0.90
     sc = min(S * M / out.width, S * M / out.height)
     out = out.resize((round(out.width * sc), round(out.height * sc)), Image.LANCZOS)
