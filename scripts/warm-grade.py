@@ -58,12 +58,13 @@ def grade(rgb, warmth=5.0, olive=-3.0, amber=0.0, tint=0.0, hue=74, reds=38):
     return to_rgb(L, a2, b2)
 
 
-def cube(path, **kw):
-    """The same grade as a lookup table, for ffmpeg."""
+def cube(path, mix=1.0, **kw):
+    """The same grade as a lookup table, for ffmpeg. mix: how much of the grade to apply."""
     n = 33
     g = np.linspace(0, 1, n)
     b, gr, r = np.meshgrid(g, g, g, indexing="ij")
-    out = grade(np.stack([r, gr, b], -1), **kw).reshape(-1, 3)
+    src = np.stack([r, gr, b], -1)
+    out = (src * (1 - mix) + grade(src, **kw) * mix).reshape(-1, 3)
     pathlib.Path(path).write_text(f"LUT_3D_SIZE {n}\n" + "\n".join("%.5f %.5f %.5f" % tuple(v) for v in out))
 
 

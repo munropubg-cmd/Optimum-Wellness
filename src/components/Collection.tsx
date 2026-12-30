@@ -67,18 +67,12 @@ function SectionV1({ category, products, onDetails }: SectionProps) {
       viewport={inViewOnce}
     >
       <SectionBackdrop category={category} />
-      {category.id === "peptides" && <DnaStrand />}
 
       <div className="px-site">
         <SectionHeading category={category} />
       </div>
 
-      <ProductSlider
-        category={category}
-        products={products}
-        onDetails={onDetails}
-        className={category.id === "peptides" ? "mt-[24rem] md:mt-56" : undefined}
-      />
+      <ProductSlider category={category} products={products} onDetails={onDetails} />
 
       {/* HRT: after the cards, a centred closing line and the Order Labs button (brief: Order Labs in the HRT section) */}
       {products.length > 1 && (category.note || category.secondary) && (
@@ -516,7 +510,7 @@ function SectionBackdrop({ category }: { category: Category }) {
       ref={ref}
       aria-hidden
       // Phones: the photo starts below the heading and fades in, so words never sit on a face.
-      className={`absolute inset-x-0 ${category.id === "peptides" ? "top-[330px]" : "top-[120px]"} -z-10 h-[74svh] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_66%,transparent)] md:top-0 md:h-[96svh] md:[mask-image:linear-gradient(to_bottom,#000_68%,transparent)]`}
+      className="absolute inset-x-0 top-[120px] -z-10 h-[74svh] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_66%,transparent)] md:top-0 md:h-[96svh] md:[mask-image:linear-gradient(to_bottom,#000_68%,transparent)]"
     >
       <motion.div className="absolute inset-[-8%_0]" style={reduce ? undefined : { y }}>
         <motion.div className="h-full w-full" variants={{ hidden: { scale: 1.1 }, show: { scale: 1, transition: { duration: 2.4, ease } } }}>
@@ -529,39 +523,11 @@ function SectionBackdrop({ category }: { category: Category }) {
       <div className="absolute inset-0 hidden bg-[radial-gradient(58%_50%_at_10%_16%,rgba(0,0,0,0.5),rgba(0,0,0,0.18)_55%,rgba(0,0,0,0)_80%)] md:block" />
       <div className="absolute inset-0 hidden bg-gradient-to-r from-black/40 via-black/10 via-35% to-transparent to-60% md:block" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-transparent" />
+      {/* The DNA strand passes behind the small line above the cards: a soft shadow keeps that line readable */}
+      {category.id === "peptides" && <div className="absolute inset-0 bg-[radial-gradient(95%_16%_at_15%_57%,rgba(18,13,9,0.85),transparent)] md:bg-[radial-gradient(42%_15%_at_12%_66%,rgba(18,13,9,0.85),transparent)]" />}
     </div>
     </>
   );
-}
-
-/**
- * The DNA strand from the first preview, in brown and gold. Decoration only, no claims: it turns slowly in the dark part of
- * the photo, between the heading and the treatment cards, and fades out before it reaches the couple. Phones: it sits above them.
- */
-function DnaStrand() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute left-[-6%] top-[205px] -z-10 aspect-video w-[112%] mix-blend-screen [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)] md:left-[2%] md:top-[205px] md:w-[56%] md:[mask-image:linear-gradient(to_right,transparent,#000_14%,#000_66%,transparent_94%)]"
-    >
-      <LoopVideo src="/videos/sections/dna.mp4" poster="/images/stock/dna-poster.webp" className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_62%,transparent_80%)]" />
-    </div>
-  );
-}
-
-/** A silent decorative loop that plays only while it is on screen, and stays a still for people who prefer less motion. */
-function LoopVideo({ src, poster, className }: { src: string; poster: string; className: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, [reduce]);
-  if (reduce) return <img src={poster} alt="" className={className} loading="lazy" />;
-  return <video ref={ref} src={src} poster={poster} className={className} muted loop playsInline preload="none" />;
 }
 
 /** Plays the category's loop only while the section is on screen, to keep the page light. */
