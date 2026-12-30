@@ -17,18 +17,15 @@ const BAR_MIDDLE = 36;
 
 /**
  * Header: one full-width bar at every scroll position; it never changes size. Its content lines up with the site's
- * own gutters (max 1600px). At the top of a page the bar is clear; once the page scrolls it becomes frosted glass.
- * Text and glass follow the section underneath: sections marked data-tone="dark" get smoked glass with white text,
- * everything else gets white glass with navy text.
+ * own gutters (max 1600px). The bar is dark brown on every page with the gold shield and cream name (client palette,
+ * December 30, 2026). Only at the very top of a dark opening section is it clear, so the film runs up behind it.
  */
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const [under, setUnder] = useState<Tone>(pathname === "/" ? "dark" : "light");
-  const tone: Tone = open ? "light" : under;
-  const dark = tone === "dark";
-  const clear = !scrolled || open;
+  const clear = !scrolled && !open && under === "dark";
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -71,17 +68,17 @@ export function Header() {
         {/* The glass is its own layer, so it can fade in without moving or resizing the bar */}
         <span
           aria-hidden
-          className={`absolute inset-0 border-b backdrop-blur-[22px] backdrop-saturate-150 transition-[opacity,background-color,border-color] duration-300 ease-expo ${
+          className={`absolute inset-0 border-b border-white/10 bg-navy/90 backdrop-blur-[22px] backdrop-saturate-150 transition-opacity duration-300 ease-expo ${
             clear ? "opacity-0" : "opacity-100"
-          } ${dark ? "border-white/10 bg-black/25" : "border-navy/[0.07] bg-white/65"}`}
+          }`}
         />
         <div
-          className={`relative grid h-[66px] grid-cols-[1fr_auto_1fr] items-center px-site md:h-[76px] ${dark ? "text-white" : "text-navy"}`}
+          className="relative grid h-[66px] grid-cols-[1fr_auto_1fr] items-center px-site text-cloud md:h-[76px]"
         >
           {/* Left: menu on phones, links from tablet-wide up */}
           <div className="flex items-center justify-self-start">
             <button
-              className={`grid h-[42px] w-[42px] place-items-center rounded-full border transition-colors duration-500 lg:hidden ${dark ? "border-white/30" : "border-navy/20"}`}
+              className="grid h-[42px] w-[42px] place-items-center rounded-full border transition-colors duration-500 lg:hidden border-white/30"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-label="Toggle menu"
@@ -93,23 +90,19 @@ export function Header() {
             </button>
             <nav className="-ml-3.5 hidden items-center lg:flex" aria-label="Primary">
               {leftLinks.map((l) => (
-                <NavLink key={l.href} href={l.href} label={l.label} dark={dark} />
+                <NavLink key={l.href} href={l.href} label={l.label} />
               ))}
             </nav>
           </div>
 
           <Link to="/" className="justify-self-center px-2" aria-label="Optimum Wellness home">
-            {/* Gold shield with a cream name on dark sections, dark brown name on light ones. Both are stacked and crossfade. */}
-            <span className="relative block">
-              <Logo className={`h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-0" : "opacity-100"}`} />
-              <Logo onDark className={`absolute inset-0 h-[26px] max-w-none transition-opacity duration-300 md:h-[32px] ${dark ? "opacity-100" : "opacity-0"}`} />
-            </span>
+            <Logo onDark className="h-[26px] max-w-none md:h-[32px]" />
           </Link>
 
           <div className="flex items-center gap-1 justify-self-end">
             <nav className="hidden items-center lg:flex" aria-label="Secondary">
               {rightLinks.map((l) => (
-                <NavLink key={l.href} href={l.href} label={l.label} dark={dark} />
+                <NavLink key={l.href} href={l.href} label={l.label} />
               ))}
             </nav>
             <Button
@@ -122,7 +115,7 @@ export function Header() {
               variant="lime"
               size="sm"
               arrow={false}
-              className={`ml-1 !h-[42px] !px-4 md:!h-[46px] md:!px-5 ${dark ? "hover:!bg-white hover:!text-navy" : "hover:!bg-navy hover:!text-white"}`}
+              className="ml-1 !h-[42px] !px-4 md:!h-[46px] md:!px-5 hover:!bg-white hover:!text-navy"
             >
               <span className="hidden sm:inline">Start treatment</span>
               <span className="sm:hidden">Start</span>
@@ -170,13 +163,13 @@ export function Header() {
   );
 }
 
-function NavLink({ href, label, dark }: { href: string; label: string; dark: boolean }) {
+function NavLink({ href, label }: { href: string; label: string }) {
   const external = href.startsWith("http");
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
-      className={`rounded-full px-3.5 py-2 text-[14.5px] font-medium tracking-[-0.01em] transition-colors duration-300 ${dark ? "text-white hover:bg-white/15" : "text-navy hover:bg-navy/[0.06]"}`}
+      className="rounded-full px-3.5 py-2 text-[14.5px] font-medium tracking-[-0.01em] text-cloud transition-colors duration-300 hover:bg-white/15"
     >
       {label}
     </a>
