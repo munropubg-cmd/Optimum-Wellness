@@ -570,7 +570,9 @@ function BackgroundMedia({ category }: { category: Category }) {
   const reduce = useReducedMotion();
   // Phones crop these wide photos hard, so an area can set its own focal point there.
   const position = { "--pos": category.focus ?? "50% 50%", "--pos-phone": category.focusPhone ?? category.focus ?? "50% 50%" } as CSSProperties;
-  const cls = "h-full w-full object-cover [object-position:var(--pos-phone)] md:[object-position:var(--pos)]";
+  // Skincare's film moves in close: on desktop it stands further right and fades in, so the heading never crosses her eyes.
+  const aside = category.id === "skincare" ? " md:translate-x-[22%] md:[mask-image:linear-gradient(to_right,transparent,#000_24%)]" : "";
+  const cls = `h-full w-full object-cover [object-position:var(--pos-phone)] md:[object-position:var(--pos)]${aside}`;
 
   useEffect(() => {
     const v = ref.current;

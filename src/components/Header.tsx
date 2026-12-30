@@ -22,7 +22,6 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const light = !solid && !open;
 
   return (
     <>
@@ -30,8 +29,8 @@ export function Header() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1.2, ease, delay: 0.3 }}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-700 ease-expo ${light ? "text-cloud" : "text-navy"} ${
-          solid && !open ? "border-b border-navy/[0.06] bg-cloud/80 backdrop-blur-xl" : "bg-transparent"
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-700 ease-expo text-cloud ${
+          solid || open ? "border-b border-cloud/10 bg-navy/90 backdrop-blur-xl" : "bg-transparent"
         }`}
       >
         <div className="relative grid h-[72px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center md:h-[84px] px-site">
@@ -57,7 +56,7 @@ export function Header() {
           </button>
 
           <Link to="/" className="justify-self-center" aria-label="Optimum Wellness home">
-            <Logo onDark={light} className="h-[22px] max-w-none sm:h-[26px] md:h-[32px]" />
+            <Logo onDark className="h-[22px] max-w-none sm:h-[26px] md:h-[32px]" />
           </Link>
 
           <div className="flex items-center gap-6 justify-self-end">
