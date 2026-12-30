@@ -113,10 +113,10 @@ ${faqHtml(requiredFaqs)}`);
 
   return {
     path: "/",
-    title: "Online Telehealth Care | Optimum Wellness",
+    title: "Personal Telehealth, From Home | Optimum Wellness",
     description:
-      "Telehealth for weight management, hormones, testosterone, peptides, hair, skin and sexual health. One online intake reviewed by a licensed U.S. provider.",
-    jsonLd: [organization, website, { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, url: SITE_URL, name: "Online Telehealth Care", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } }, faqPage(requiredFaqs, "/")],
+      "Private online care for weight, hormones, testosterone, peptides, hair, skin and intimate health. Answer a few questions and a licensed provider reads them.",
+    jsonLd: [organization, website, { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, url: SITE_URL, name: "Personal Telehealth, From Home", isPartOf: { "@id": SITE_ID }, about: { "@id": ORG_ID } }, faqPage(requiredFaqs, "/")],
     body,
   };
 }
@@ -124,7 +124,7 @@ ${faqHtml(requiredFaqs)}`);
 function productDescription(p: Product) {
   // Lowercase the first letter for mid-sentence use, but leave acronyms such as GLP-1 or PDE5 alone.
   const kind = /^[A-Z][a-z]/.test(p.kind) ? p.kind.charAt(0).toLowerCase() + p.kind.slice(1) : p.kind;
-  return `${p.name} is ${article(kind)} ${kind} available through an Optimum Wellness online intake. A licensed U.S. provider decides if it is right for you.`;
+  return `${p.name} is ${article(kind)} ${kind} from Optimum Wellness. Share your history online and a licensed provider decides whether it suits you.`;
 }
 
 function productPage(product: Product, category: Category): PageSeo {
@@ -203,7 +203,7 @@ function faqPageSeo(): PageSeo {
   return {
     path: "/faq",
     title: "Telehealth FAQ | Optimum Wellness",
-    description: "Answers about Optimum Wellness online care: where telehealth is available, how provider review works, compounded medications, labs, shipping and support.",
+    description: "Plain answers from Optimum Wellness on who reads your intake, how prescriptions and labs work, what compounded means, and how your order reaches you.",
     jsonLd: [faqPage(allFaqs, "/faq"), breadcrumbs([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }])],
     body: wrap(`<h1>Frequently asked questions</h1>
 <p>How Optimum Wellness works, who provides your care, and what to know about compounded medications, availability and support.</p>
@@ -274,7 +274,7 @@ export function allPages(): PageSeo[] {
 export const notFoundSeo: PageSeo = {
   path: "/404",
   title: "Page Not Found | Optimum Wellness",
-  description: "This page could not be found. Visit Optimum Wellness for online telehealth care reviewed by licensed U.S. providers.",
+  description: "We could not find that page. Head to the Optimum Wellness homepage to see every care area or contact our team.",
   noindex: true,
   jsonLd: [],
   body: wrap(`<h1>Page not found</h1><p><a href="/">Back to home</a></p>`),
