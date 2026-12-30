@@ -34,7 +34,7 @@ export function Footer() {
             </h2>
             <FadeUp className="col-span-12 md:col-span-4" delay={0.25}>
               <p className="max-w-sm text-[16.5px] leading-relaxed text-cloud/80">
-                Pick a care area and complete a short online intake. A licensed provider reviews it and decides what's clinically appropriate for you.
+                Answer a few health questions when it suits you. A licensed provider reads them and decides which treatment, if any, is right for you.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button

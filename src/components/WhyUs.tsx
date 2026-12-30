@@ -6,18 +6,18 @@ import { Eyebrow } from "./ui";
 
 const principles = [
   {
-    title: "Reviewed by a licensed provider",
-    body: "Nothing is prescribed until a licensed provider has reviewed your intake. They may ask for more information, lab work or a consultation before deciding.",
+    title: "A provider reads it first",
+    body: "Every intake goes to a licensed provider before any prescription is written. They may want more detail, lab results or a conversation before deciding.",
     tag: "Every intake",
   },
   {
-    title: "Honest about compounding",
-    body: "Compounded medications are labeled clearly. They are not FDA-approved, and they are not a generic version of, or a substitute for, any brand-name product.",
+    title: "Open about compounding",
+    body: "Every compounded treatment is marked on its card. Compounded medications are not FDA-approved, and they are not a generic version of, or a substitute for, any brand-name product.",
     tag: "Every product",
   },
   {
-    title: "Clear about side effects",
-    body: "Any prescription medication can cause side effects. Your provider explains what to watch for, and our support team is one email away.",
+    title: "Straight about side effects",
+    body: "Every prescription medication can cause side effects. Your provider tells you what to look out for, and our team is an email away.",
     tag: "Every step",
   },
   {
@@ -64,11 +64,11 @@ export function WhyUs() {
 
         <div className="relative grid w-full grid-cols-12 items-center gap-y-10 pt-16 md:gap-x-8">
           <div className="col-span-12 md:col-span-5">
-            <Eyebrow>Our standards</Eyebrow>
+            <Eyebrow>How we work</Eyebrow>
             <h2 className="display mt-6 text-[clamp(2.2rem,4.2vw,4.1rem)]">
-              Care that tells you
+              Clear answers at
               <br />
-              the whole <em>story.</em>
+              every single <em>step.</em>
             </h2>
 
             <ul className="mt-12 hidden space-y-6 md:block">

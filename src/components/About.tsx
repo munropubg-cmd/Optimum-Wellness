@@ -10,11 +10,11 @@ type Token = string | { pill: "pulse" | "leaf" | "spark" };
 
 // The statement: short and clean, with two small drawn icons sitting between the words (no boxes).
 const STATEMENT: Token[] = [
-  ..."Licensed providers".split(" "),
+  ..."A licensed provider reads your whole story".split(" "),
   { pill: "pulse" },
-  ..."and a U.S. pharmacy, brought together in one private".split(" "),
+  ..."before anything is prescribed, and a U.S. pharmacy".split(" "),
   { pill: "leaf" },
-  ..."online intake from your home.".split(" "),
+  ..."takes care of the rest.".split(" "),
 ];
 
 export function About() {
@@ -51,7 +51,7 @@ export function About() {
               </svg>
             </span>
           </div>
-          <p className="text-[15px] text-slate">Seven areas of care, one place to start</p>
+          <p className="text-[15px] text-slate">Whatever brings you here, begin with a few questions</p>
         </FadeUp>
       </div>
 
@@ -60,22 +60,22 @@ export function About() {
           index={0}
           href="/faq"
           icon={<CareArt />}
-          title="Read by a licensed provider"
-          body={`Every intake is reviewed by a licensed provider affiliated with ${partners.provider.name}, an independent physician group.`}
+          title="Real eyes on your intake"
+          body={`Your answers go to a licensed provider with ${partners.provider.name}, an independent physician group. If something needs a closer look, they'll ask.`}
         />
         <TrustCard
           index={1}
           href="/faq"
           icon={<PharmacyArt />}
-          title="Filled by a U.S. pharmacy"
-          body={`If a prescription is approved, it's fulfilled by ${partners.pharmacy.name} and shipped to you discreetly.`}
+          title="A pharmacy you can name"
+          body={`When a prescription is approved, ${partners.pharmacy.name} prepares it and sends it to your door in plain packaging.`}
         />
         <TrustCard
           index={2}
           href="/#treatments"
           icon={<ClarityArt />}
-          title="Nothing tucked away"
-          body="Plain-language information on every treatment, including what's compounded, possible side effects, and that individual results vary."
+          title="Every detail in the open"
+          body="Each treatment says what it is, whether it's compounded and that side effects are possible. Individual results vary."
         />
       </div>
     </section>

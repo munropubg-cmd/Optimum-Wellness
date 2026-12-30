@@ -47,17 +47,17 @@ export function Founder() {
             <Eyebrow>What we believe</Eyebrow>
           </FadeUp>
           <h2 className="display mt-6 text-[clamp(2.3rem,4.4vw,4.3rem)] text-navy">
-            <SplitReveal text={"Built for people who\nwant more from *care.*"} />
+            <SplitReveal text={"Good care begins\nwith being *heard.*"} />
           </h2>
           <FadeUp delay={0.2}>
             <div className="mt-8 max-w-xl space-y-5 text-[17px] leading-relaxed text-ink/75">
               <p>
-                Getting thoughtful, modern care shouldn't mean waiting rooms, confusing options or fine print you can't find. It should feel
-                as considered as the rest of your routine.
+                Health questions rarely arrive during office hours. We built Optimum Wellness so you can ask yours from home, in your own
+                words, and know that a licensed provider will read every answer.
               </p>
               <p>
-                So Optimum Wellness brings licensed providers, a licensed U.S. pharmacy and clear information together in one place, with
-                every treatment decision left to a licensed provider who has reviewed your history.
+                You always see what a treatment is, who is looking at your intake and what happens next. The medical decisions stay where
+                they belong: with the provider who knows your history.
               </p>
             </div>
             <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-3">

@@ -81,7 +81,7 @@ export function HowItWorks() {
               openStart();
             }}
           >
-            Begin your intake
+            Answer the questions
           </Button>
         </FadeUp>
       </div>

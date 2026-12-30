@@ -407,7 +407,7 @@ function SectionHRT({ category, products, onDetails }: SectionProps) {
           />
           <text fontFamily="Inter, sans-serif" fontSize="31" letterSpacing="0.2" fill="#F6F2EB">
             <textPath href="#hrt-arc-label" startOffset="2%">
-              Guided by your labs
+              Your labs lead here
             </textPath>
           </text>
         </svg>
@@ -433,7 +433,7 @@ function SectionHRT({ category, products, onDetails }: SectionProps) {
           Provider evaluation
         </FloatChip>
         <FloatChip className="right-[3%] top-[16%] md:right-[6%]" delay={1.1} lime>
-          Labs, where appropriate
+          Lab work, if needed
         </FloatChip>
 
         <a
@@ -442,7 +442,7 @@ function SectionHRT({ category, products, onDetails }: SectionProps) {
           rel="noopener"
           className="group absolute bottom-[25%] left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-cloud/30 bg-cloud/15 px-5 py-3 text-[15px] font-medium text-cloud shadow-[0_14px_30px_-10px_rgba(29,24,20,0.5)] backdrop-blur-md transition-colors duration-500 hover:bg-cloud hover:text-navy sm:bottom-[24%]"
         >
-          Is hormone therapy right for me?
+          Could hormone therapy suit me?
           <Arrow className="h-3 w-3 transition-transform duration-500 ease-expo group-hover:translate-x-1" />
         </a>
       </div>

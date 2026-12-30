@@ -10,7 +10,7 @@ const roles: { role: string; name: string; body: string; contact?: ReactNode; ma
   {
     role: "Technology platform",
     name: brand.name,
-    body: "The healthcare technology platform where you explore treatments, complete your intake and reach support. We are not a medical provider or pharmacy.",
+    body: "Our website is where you compare treatments, fill in your intake and get help from our team. We are a technology platform, not a medical provider or pharmacy.",
     contact: (
       <a className="link-underline" href={`mailto:${brand.supportEmail}`}>
         {brand.supportEmail}
@@ -21,7 +21,7 @@ const roles: { role: string; name: string; body: string; contact?: ReactNode; ma
   {
     role: "Medical providers",
     name: partners.provider.name,
-    body: "Licensed providers affiliated with Elite Care Health, an independent physician group, review your intake and make every treatment decision.",
+    body: "An independent physician group. Its affiliated licensed providers read your answers, ask for more if they need it, and make every treatment decision.",
     contact: (
       <a className="link-underline" href={links.patientPortal} target="_blank" rel="noopener">
         Message your provider in the Patient Portal
@@ -32,7 +32,7 @@ const roles: { role: string; name: string; body: string; contact?: ReactNode; ma
   {
     role: "Licensed U.S. 503A pharmacies",
     name: "Pharmacy partners",
-    body: "If a provider prescribes treatment, a licensed U.S. pharmacy prepares your prescription and ships it to you in discreet packaging.",
+    body: "Once a prescription is approved, one of these licensed U.S. pharmacies fills it and sends it to your door in plain packaging.",
     contact: "Vios Compounding Pharmacy, The Pharmacy Hub, and MediVera Compounding Pharmacy",
     mark: <path d="M12 4h8v4h-8zM11 8h10v18a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8ZM11 15h10M16 18v6M13 21h6" />,
   },
@@ -44,7 +44,7 @@ export function CareTeam() {
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
           <FadeUp>
-            <Eyebrow>Behind your care</Eyebrow>
+            <Eyebrow>The people involved</Eyebrow>
           </FadeUp>
           <h2 className="display mt-6 text-[clamp(2.3rem,4.6vw,4.4rem)] text-navy">
             <SplitReveal text={"Know exactly who\ncares for *you.*"} />
@@ -52,7 +52,7 @@ export function CareTeam() {
         </div>
         <FadeUp delay={0.2} className="self-end md:col-span-4 md:col-start-9">
           <p className="max-w-sm text-[16.5px] leading-relaxed text-ink/70">
-            Three separate roles, one connected experience. Here's exactly who handles each part of your care.
+            Online care should never feel anonymous. Here is who does what, from your first answer to your front door.
           </p>
         </FadeUp>
       </div>
